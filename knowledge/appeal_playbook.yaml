@@ -156,7 +156,7 @@ CO-4:
   title: Procedure code problem
   meaning: The procedure code is missing, or inconsistent with a modifier.
   default_action: corrected_claim
-  root_cause: {category: Coding error, owner: Coding team, fixability: preventable,
+  root_cause: {category: Procedure code missing or invalid, owner: Coding team, fixability: preventable,
                prevention: ["Require a procedure code on every outpatient and professional line", "Check modifier rules in the scrubber"]}
   action_rules: []
   arguments: []
@@ -172,7 +172,7 @@ CO-11:
   title: Diagnosis inconsistent with procedure
   meaning: The diagnosis on the claim does not support the procedure billed.
   default_action: corrected_claim
-  root_cause: {category: Coding error, owner: Coding team, fixability: correctable,
+  root_cause: {category: Diagnosis and procedure mismatch, owner: Coding team, fixability: correctable,
                prevention: ["Add diagnosis-to-procedure checks to the scrubber", "Coder review of high-volume codes"]}
   action_rules: []
   arguments: []

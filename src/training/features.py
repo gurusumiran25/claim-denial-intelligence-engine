@@ -49,20 +49,32 @@ def fit_categories(train: pd.DataFrame) -> dict[str, list[str]]:
     return spec
 
 
+def encode(
+    df: pd.DataFrame, spec: dict[str, list[str]], columns: list[str] | None = None
+) -> pd.DataFrame:
+    """Build the model's feature frame from raw columns. Missing columns become NaN."""
+    columns = columns or FEATURES
+    X = pd.DataFrame(index=df.index)
+    for col in columns:
+        if col in CATEGORICAL:
+            levels = spec[col]
+            raw = df[col] if col in df else pd.Series(pd.NA, index=df.index)
+            vals = raw.astype("string").fillna(LEVEL_MISSING)
+            vals = vals.where(vals.isin(levels + [LEVEL_MISSING]), LEVEL_OTHER)
+            X[col] = pd.Categorical(
+                vals.astype(object), categories=levels + [LEVEL_OTHER, LEVEL_MISSING]
+            )
+        else:
+            raw = df[col] if col in df else pd.Series(np.nan, index=df.index)
+            X[col] = pd.to_numeric(raw, errors="coerce").astype("float32")
+    return X
+
+
 def prepare(
     df: pd.DataFrame, spec: dict[str, list[str]]
 ) -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
     """Return the feature frame, the target and the claim amount."""
-    X = pd.DataFrame(index=df.index)
-    for col in CATEGORICAL:
-        levels = spec[col]
-        vals = df[col].astype("string").fillna(LEVEL_MISSING)
-        vals = vals.where(vals.isin(levels + [LEVEL_MISSING]), LEVEL_OTHER)
-        X[col] = pd.Categorical(
-            vals.astype(object), categories=levels + [LEVEL_OTHER, LEVEL_MISSING]
-        )
-    for col in NUMERIC:
-        X[col] = pd.to_numeric(df[col], errors="coerce").astype("float32")
+    X = encode(df, spec)
     y = df[TARGET].to_numpy(dtype="int8")
     amount = pd.to_numeric(df["amount"], errors="coerce").to_numpy(dtype="float64")
     return X, y, amount

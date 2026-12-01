@@ -129,3 +129,9 @@ Format: ID, date, decision, why, alternatives considered. Add one entry for ever
 ### ADR-013 decision on calibration (2026-11-09)
 - Final model (19 features, test period): ROC-AUC 0.7828, PR-AUC 0.4967, recall at top 10% 0.5206. Calibration error is 0.0014 raw and 0.0016 after Platt scaling, so Platt scaling gives no benefit here. Decision: the API and app use the raw LightGBM probabilities; the calibrator stays in the training pipeline for monitoring and for future data.
 - Review queue with the final model: ranking by expected loss catches 90% of denied dollars in the top 10% of claims, against 72% when ranked by probability (net benefit $7.20M vs $5.64M under the placeholder assumptions).
+
+## ADR-016: Serving, app and packaging (2026-11-21)
+- **Decision:** A FastAPI service (`/predict`, `/whatif`, `/rank`, `/health`, `/model`) with strict input validation and the model version in every response. A Streamlit app with six pages reading a committed `demo/` folder (monthly weighted sample, model file, report tables). Drift monitoring with PSI and calibration triggers. Reviewer feedback saved locally. One Docker image for both, and CI that builds the image when `demo/` exists.
+- **Why:** Everything the demo needs is in the repo, so it runs anywhere with no accounts, keys or live database. The weighted sample keeps totals honest. What-if fixes and feedback make it behave like a product, not a notebook.
+- **Environment:** Python 3.11 or newer for the app (Streamlit and recent scikit-learn need it). The older Python 3.10 environment is kept only for dbt and BigQuery.
+- **Limits:** The demo uses a sample, not the full 5M claims. The feedback file is local and temporary on a hosted demo. What-if results are model estimates under the simulated rules. The Docker image is first verified by the CI build.

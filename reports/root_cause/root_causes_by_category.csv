@@ -1,0 +1,10 @@
+root_cause,owner,fixability,denied_claims,denied_dollars,dollars_share
+Authorization not obtained,Front desk and scheduling,preventable,63856,79313200.0,0.35375947609849234
+Documentation does not support necessity,Clinical documentation,correctable,29731,40429950.0,0.1803290994524019
+Late submission,Billing office,preventable,121485,34031680.0,0.1517909917586422
+Missing or invalid claim data,Registration and billing,preventable,153267,29144690.0,0.12999362357656694
+Procedure code missing or invalid,Coding team,preventable,41855,17969180.0,0.08014766397925575
+Diagnosis and procedure mismatch,Coding team,correctable,42020,11924430.0,0.05318635623796727
+Eligibility not verified,Registration,preventable,30721,7822470.0,0.034890445587823636
+Coding and bundling,Coding team,correctable,23721,3561770.0,0.015886509297107256
+Duplicate submission,Billing office,preventable,5,3550.0,1.583401174268152e-05

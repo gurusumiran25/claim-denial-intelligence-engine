@@ -27,8 +27,8 @@ Reasons come from the simulator (ADR-001, ADR-009), so this shows what the pipel
 | Documentation does not support necessity | Clinical documentation | correctable | 29731 | 40,429,950.0000 | 0.1803 |
 | Late submission | Billing office | preventable | 121485 | 34,031,680.0000 | 0.1518 |
 | Missing or invalid claim data | Registration and billing | preventable | 153267 | 29,144,690.0000 | 0.1300 |
-| Coding error | Coding team | preventable | 41855 | 17,969,180.0000 | 0.0801 |
-| Coding error | Coding team | correctable | 42020 | 11,924,430.0000 | 0.0532 |
+| Procedure code missing or invalid | Coding team | preventable | 41855 | 17,969,180.0000 | 0.0801 |
+| Diagnosis and procedure mismatch | Coding team | correctable | 42020 | 11,924,430.0000 | 0.0532 |
 | Eligibility not verified | Registration | preventable | 30721 | 7,822,470.0000 | 0.0349 |
 | Coding and bundling | Coding team | correctable | 23721 | 3,561,770.0000 | 0.0159 |
 | Duplicate submission | Billing office | preventable | 5 | 3,550.0000 | 0.0000 |
@@ -50,6 +50,20 @@ Reasons come from the simulator (ADR-001, ADR-009), so this shows what the pipel
 | F:3100JN | 331 | 831,450.0000 | 2256 | 0.1467 |
 | F:1100TC | 322 | 703,080.0000 | 2261 | 0.1424 |
 | F:2600ZT | 130 | 696,950.0000 | 784 | 0.1658 |
+
+## Providers with the largest excess denials (claim-mix adjusted, 200+ claims)
+| provider_id | claims | denied_claims | expected_denied | excess_denied | z_score | denial_rate | expected_rate |
+|---|---|---|---|---|---|---|---|
+| T:532092265 | 82143 | 12320 | 7,506.6427 | 4,813.3573 | 58.2821 | 0.1500 | 0.0914 |
+| T:175497624 | 8661 | 1175 | 791.4860 | 383.5140 | 14.3011 | 0.1357 | 0.0914 |
+| T:144956522 | 843 | 175 | 77.0376 | 97.9624 | 11.7090 | 0.2076 | 0.0914 |
+| T:217483564 | 8532 | 1090 | 779.6973 | 310.3027 | 11.6582 | 0.1278 | 0.0914 |
+| F:1700JJ | 3709 | 785 | 536.0006 | 248.9994 | 11.6283 | 0.2116 | 0.1445 |
+| F:15016R | 798 | 208 | 115.4158 | 92.5842 | 9.3182 | 0.2607 | 0.1446 |
+| T:322988663 | 14870 | 1681 | 1,358.8958 | 322.1042 | 9.1667 | 0.1130 | 0.0914 |
+| F:3302QH | 2789 | 573 | 404.6035 | 168.3965 | 9.0543 | 0.2054 | 0.1451 |
+| T:673314266 | 19159 | 2099 | 1,750.8463 | 348.1537 | 8.7289 | 0.1096 | 0.0914 |
+| T:034513352 | 1356 | 213 | 123.9181 | 89.0819 | 8.3952 | 0.1571 | 0.0914 |
 
 ## Prevention actions by reason
 | carc_code | reason | owner | fixability | prevention |

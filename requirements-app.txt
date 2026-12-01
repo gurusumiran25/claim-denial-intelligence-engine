@@ -1,0 +1,5 @@
+# Needs Python 3.11 or newer
+# The Streamlit app (also used by the Docker image)
+-r requirements.txt
+streamlit>=1.60
+altair>=5

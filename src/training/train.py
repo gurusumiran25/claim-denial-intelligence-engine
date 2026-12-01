@@ -12,6 +12,7 @@ used for the final numbers.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import warnings
@@ -82,6 +83,15 @@ def lr_frame(X: pd.DataFrame) -> pd.DataFrame:
     for c in LR_CATEGORICAL:
         out[c] = out[c].astype(str)
     return out
+
+
+def dataset_fingerprint(path: Path) -> str:
+    """Short SHA-256 of the feature file, so a result can be tied to the exact data it came from."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()[:12]
 
 
 def git_commit() -> str:
@@ -321,6 +331,8 @@ def run(
     log_row = {
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "commit": git_commit(),
+        "features_rows": len(df),
+        "features_sha256": dataset_fingerprint(features_path),
         "train_rows": len(train),
         "lr_rows": min(lr_rows, len(Xtr)),
         "seed": seed,

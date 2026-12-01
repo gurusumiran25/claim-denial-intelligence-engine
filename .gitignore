@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-app/
 venv/
 .env
 .pytest_cache/
@@ -16,15 +17,22 @@ data/bigquery/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 *.csv
-!reports/*.csv
+!reports/**/*.csv
 *.parquet
 *.zip
+
+# The self-contained demo folder IS committed (small sample, model and report tables)
+!demo/**/*.csv
+!demo/**/*.parquet
+
+# Local app state
+feedback/
 
 # Secrets / cloud
 service-account*.json
 .gcp/
 
-# ML artifacts (trained models are rebuilt or published separately)
+# ML artifacts (trained models are rebuilt; the demo copy under demo/model is committed)
 mlruns/
 models/*
 !models/.gitkeep

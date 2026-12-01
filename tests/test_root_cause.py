@@ -84,3 +84,42 @@ def test_run_writes_report_tables_and_figures(files, tmp_path):
     for name in ("pareto.png", "monthly_mix.png", "provider_concentration.png"):
         assert (out / "figures" / name).exists()
     assert "Root-cause analysis" in (out / "root_cause_report.md").read_text()
+
+
+def test_provider_excess_finds_the_outlier(tmp_path):
+    rng = np.random.default_rng(9)
+    n = 30000
+    provider = np.array([f"P{x}" for x in rng.integers(0, 30, n)])
+    claims = pd.DataFrame(
+        {
+            "claim_id": [f"C{i}" for i in range(n)],
+            "claim_type": rng.choice(["outpatient", "carrier"], n, p=[0.3, 0.7]),
+            "provider_id": provider,
+            "from_dt": pd.Timestamp("2009-01-01"),
+            "amount": 100.0,
+        }
+    )
+    rate = np.where(provider == "P7", 0.40, 0.10)  # one provider denies far more than the rest
+    denied = rng.random(n) < rate
+    labels = pd.DataFrame(
+        {
+            "claim_id": claims["claim_id"],
+            "is_denied": denied.astype(int),
+            "carc_code": np.where(denied, "CO-29", None),
+            "days_to_file": 5,
+            "auth_required": False,
+            "auth_on_file": True,
+        }
+    )
+    c, lab = tmp_path / "c.parquet", tmp_path / "l.parquet"
+    claims.to_parquet(c, index=False)
+    labels.to_parquet(lab, index=False)
+    df, _, _ = rc.load_denied(c, lab)
+    top = rc.provider_excess(df, rc.provider_type_totals(c), min_claims=100, top=5)
+    assert top.iloc[0]["provider_id"] == "P7" and top.iloc[0]["z_score"] > 5
+    assert top["z_score"].is_monotonic_decreasing
+
+
+def test_category_names_are_unique():
+    cats = [e["root_cause"]["category"] for e in load_playbook().values()]
+    assert len(cats) == len(set(cats))

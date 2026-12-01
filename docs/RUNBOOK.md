@@ -1,0 +1,43 @@
+# Runbook
+
+All commands run from the project root with the virtual environment active (prompt starts with `(.venv)`).
+
+## One-time setup
+Use Python 3.11 or newer (the code was tested on 3.12; Streamlit and recent scikit-learn need 3.11+).
+```
+py -3.12 -m venv ..\.venv-app
+..\.venv-app\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt -r requirements-app.txt
+```
+Keep the older Python 3.10 environment (`..\.venv`) only for the BigQuery and dbt path, which also needs `pip install dbt-bigquery google-cloud-bigquery`.
+
+## Run the app and API on the committed demo (no accounts needed)
+```
+streamlit run app/streamlit_app.py
+uvicorn src.serving.api:app --port 8000
+```
+Or with Docker: `docker compose up --build` (app on 8501, API on 8000).
+
+## Rebuild everything from the raw files
+1. Put the 7 DE-SynPUF CSV files in `data/raw/desynpuf/` (see `docs/data_sources.md`).
+2. `python -m ingestion.build_claims_unified` builds `data/processed/claims_unified.parquet`.
+3. `python -m simulator.label_claims` builds `data/processed/claim_labels.parquet`.
+4. Features: either the BigQuery path (`python -m ingestion.export_for_bigquery`, `bq load` three tables, `dbt build`, `python -m src.training.export_features`) or the local path planned in ADR-014.
+5. `python -m src.training.train --drop "dx_group,drg_code"` trains the model and writes `models/` and `reports/`.
+6. `python -m src.analysis.root_cause`, then `python -m src.rag.evaluate`.
+7. `python -m src.serving.make_demo_bundle` refreshes `demo/`.
+
+## Checks
+`ruff format .`, `ruff check .` and `python -m pytest -q` must pass before every commit. CI runs the same checks and builds the Docker image when `demo/` exists.
+
+## Troubleshooting
+| Symptom | Fix |
+|---|---|
+| Prompt has no `(.venv)` or `ModuleNotFoundError` | Activate the environment: `..\.venv\Scripts\activate` |
+| `No demo data found` in the app | Run `python -m src.serving.make_demo_bundle`, or set `APP_DATA_DIR` |
+| API says `model_not_loaded` | Train first, or point `MODELS_DIR` at a folder with `lgbm_denial.txt` and `feature_spec.json` |
+| BigQuery table not found | Sandbox tables expire after 60 days; reload with `bq load --replace` or use the local path |
+| `gcloud` or `bq` not recognized | Close and reopen the terminal or VS Code after installing the Cloud CLI |
+| Port 8501 busy | `streamlit run app/streamlit_app.py --server.port 8502` |
+| Docker image fails on LightGBM | The Dockerfile installs `libgomp1`; rebuild without cache |

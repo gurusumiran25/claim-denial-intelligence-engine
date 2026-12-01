@@ -58,6 +58,44 @@ def load_denied(
     return df, provider_totals, type_totals
 
 
+def provider_type_totals(claims_path: Path) -> pd.DataFrame:
+    """Claims per provider and claim type (used to adjust expected denials for claim mix)."""
+    claims = pq.read_table(claims_path, columns=["claim_id", "provider_id", "claim_type"])
+    t = claims.group_by(["provider_id", "claim_type"]).aggregate([("claim_id", "count")])
+    return t.to_pandas().rename(columns={"claim_id_count": "claims"})
+
+
+def provider_excess(
+    df: pd.DataFrame, ptt: pd.DataFrame, min_claims: int = 200, top: int = 20
+) -> pd.DataFrame:
+    """Providers whose denials most exceed what their claim-type mix predicts (z-score ranked)."""
+    type_claims = ptt.groupby("claim_type")["claims"].sum()
+    type_denied = df.groupby("claim_type").size().reindex(type_claims.index).fillna(0)
+    rate = (type_denied / type_claims).rename("type_rate")
+    ptt = ptt.merge(rate, left_on="claim_type", right_index=True)
+    ptt["expected"] = ptt["claims"] * ptt["type_rate"]
+    ptt["variance"] = ptt["claims"] * ptt["type_rate"] * (1 - ptt["type_rate"])
+    g = ptt.groupby("provider_id").agg(
+        claims=("claims", "sum"), expected_denied=("expected", "sum"), variance=("variance", "sum")
+    )
+    g["denied_claims"] = df.groupby("provider_id").size().reindex(g.index).fillna(0).astype(int)
+    g["excess_denied"] = g["denied_claims"] - g["expected_denied"]
+    g["z_score"] = g["excess_denied"] / np.sqrt(g["variance"].clip(lower=1e-9))
+    g["denial_rate"] = g["denied_claims"] / g["claims"]
+    g["expected_rate"] = g["expected_denied"] / g["claims"]
+    g = g[g["claims"] >= min_claims].sort_values("z_score", ascending=False)
+    cols = [
+        "claims",
+        "denied_claims",
+        "expected_denied",
+        "excess_denied",
+        "z_score",
+        "denial_rate",
+        "expected_rate",
+    ]
+    return g[cols].head(top).reset_index()
+
+
 def pareto(df: pd.DataFrame, by: list[str] | None = None) -> pd.DataFrame:
     """Denial reasons ranked by denied dollars, with claim and dollar shares (and cumulative)."""
     keys = (by or []) + ["carc_code"]
@@ -208,11 +246,13 @@ def run(claims_path: Path, labels_path: Path, out_dir: Path) -> dict:
     mix = monthly_mix(df)
     top_providers, conc = provider_concentration(df, provider_totals)
     by_reason, by_cat = fixability(par, playbook)
+    excess = provider_excess(df, provider_type_totals(claims_path))
 
     par.to_csv(out_dir / "pareto_overall.csv", index=False)
     par_type.to_csv(out_dir / "pareto_by_claim_type.csv", index=False)
     mix.to_csv(out_dir / "monthly_reason_mix.csv", index=False)
     top_providers.to_csv(out_dir / "top_providers.csv", index=False)
+    excess.to_csv(out_dir / "provider_excess.csv", index=False)
     by_reason.to_csv(out_dir / "root_causes_by_reason.csv", index=False)
     by_cat.to_csv(out_dir / "root_causes_by_category.csv", index=False)
     _pareto_chart(par, fig_dir / "pareto.png")
@@ -255,6 +295,9 @@ def run(claims_path: Path, labels_path: Path, out_dir: Path) -> dict:
         "",
         "## Top providers by denied dollars",
         _md(top_providers.head(10)),
+        "",
+        "## Providers with the largest excess denials (claim-mix adjusted, 200+ claims)",
+        _md(excess.head(10)),
         "",
         "## Prevention actions by reason",
         _md(by_reason[["carc_code", "reason", "owner", "fixability", "prevention"]]),

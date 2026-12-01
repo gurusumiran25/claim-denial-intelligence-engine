@@ -1,0 +1,7 @@
+{
+  "created": "2026-11-23",
+  "sample_rows": 59976,
+  "source_rows": 5072824,
+  "model_version": "lgbm-cb86f951",
+  "note": "Evenly sampled by month; use the weight column to scale up. Labels are simulated."
+}

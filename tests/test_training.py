@@ -159,6 +159,9 @@ def test_end_to_end_training(tmp_path):
         drop=("dx_group",),
     )
     assert summary["test_roc_auc"] > 0.68
+    log = pd.read_csv(tmp_path / "reports" / "run_log.csv")
+    assert log.loc[0, "features_rows"] == 24000
+    assert len(str(log.loc[0, "features_sha256"])) == 12
     for name in ("metrics_table.csv", "topk_table.csv", "model_report.md", "run_log.csv"):
         assert (tmp_path / "reports" / name).exists()
     for name in ("gains.png", "shap_summary.png", "calibration.png", "roc_pr.png", "shap_bar.png"):
