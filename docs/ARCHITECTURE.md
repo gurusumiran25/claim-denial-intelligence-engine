@@ -21,9 +21,11 @@ flowchart LR
     K --> L
     L --> M[demo/<br/>sample, model, report tables]
     M --> N[FastAPI service<br/>predict, whatif, rank]
-    M --> O[Streamlit app<br/>6 pages]
+    M --> O[Streamlit app<br/>7 pages]
     P[knowledge/<br/>policy notes + playbook] --> Q[Appeal copilot<br/>offline retrieval]
     Q --> O
+    R[Project documentation] --> S[Ask the Project<br/>offline TF-IDF retrieval]
+    S --> O
 ```
 
 ## Components
@@ -37,7 +39,8 @@ flowchart LR
 | Root cause | `src/analysis/root_cause.py` | Reasons by count and dollars, owners, provider concentration and excess denials |
 | Appeal copilot | `src/rag/`, `knowledge/` | Playbook picks the route, TF-IDF finds policy notes, cite or abstain (ADR-015) |
 | API | `src/serving/api.py` | `/predict`, `/whatif`, `/rank`, `/health`, `/model` with input validation and a model version in every answer |
-| App | `app/` | Overview, risk queue with what-if and feedback, root causes, model and drift, ROI simulator, appeal copilot |
+| App | `app/` | Overview, risk queue with what-if and feedback, root causes, model and drift, ROI simulator, appeal copilot, Ask the Project |
+| Project assistant | `src/project_assistant.py`, `app/pages/7_Project_assistant.py` | Local TF-IDF retrieval over project Markdown with source sections and cite-or-abstain; no LLM or network dependency |
 | Monitoring | `src/monitoring/drift.py` | PSI, monthly calibration gap, retrain triggers |
 
 ## Design choices that matter
