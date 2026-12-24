@@ -43,5 +43,5 @@ jobs:
       - run: pip install -r requirements-dev.txt -r requirements-duckdb.txt
       - name: Validate the local DuckDB dbt profile and project
         run: dbt parse --project-dir dbt_project --profiles-dir dbt_project/profiles_duckdb --target duckdb
-      - name: Exercise DuckDB source loading with synthetic Parquet fixtures
-        run: pytest -q tests/test_local_duckdb_runner.py
+      - name: Exercise DuckDB source loading and full dbt build with synthetic fixtures
+        run: pytest -q tests/test_local_duckdb_runner.py tests/test_local_duckdb_dbt_build.py
