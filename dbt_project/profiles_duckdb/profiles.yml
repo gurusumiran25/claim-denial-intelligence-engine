@@ -1,0 +1,8 @@
+claim_denial:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('CLAIM_DENIAL_DUCKDB_PATH', 'data/local/claims.duckdb') }}"
+      schema: main
+      threads: 4
