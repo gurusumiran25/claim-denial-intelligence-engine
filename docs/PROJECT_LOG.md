@@ -190,3 +190,10 @@ At each milestone the log gets an appended block (a short entry for the findings
 
 - **DuckDB path implemented:** added optional `dbt-duckdb` requirements, a local profile, a runner that stages Parquet inputs into DuckDB and invokes the unchanged dbt models/tests, plus a dedicated CI parse job. The adapter/profile parse is pending CI; the full 5M-row DuckDB build is not yet executed because the raw source files are not committed.
 - **Cleanup:** removed an accidental terminal-output artifact from the repository root.
+
+
+## Update 24 Dec 2026: final CI verification and portfolio correction
+- **Latest CI run #52:** success on commit `e79c46c86539e5923c198649048d25263297cd14`. All three jobs passed: `test` (Ruff check, Ruff format check, **84 pytest tests**), `docker` (image build and API smoke test), and `duckdb-parse` (optional adapter install and dbt profile/project parse).
+- **DuckDB scope clarification:** CI validates adapter/profile parsing only. It does not execute the full local DuckDB transformation against the original multi-million-row inputs. That end-to-end local build remains unverified because the raw inputs are local and excluded from Git.
+- **Portfolio pack corrected:** replaced the stale 79-test note and six-page app description with the verified 84-test result and seven-page app count.
+- **Still outstanding:** run the full local DuckDB build using the original source data, capture final application screenshots, and record the demo walkthrough. These are packaging/verification tasks; real adjudicated payer data and independent validation remain a separate prerequisite for any operational claim.
