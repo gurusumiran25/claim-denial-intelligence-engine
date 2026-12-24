@@ -43,9 +43,7 @@ def test_assistant_retrieves_evidence_and_abstains():
 
 
 def test_blank_question_returns_no_evidence():
-    assistant = ProjectAssistant(
-        [Passage("README.md", "Overview", "Project documentation.")]
-    )
+    assistant = ProjectAssistant([Passage("README.md", "Overview", "Project documentation.")])
     assert assistant.search("   ") == []
 
 
