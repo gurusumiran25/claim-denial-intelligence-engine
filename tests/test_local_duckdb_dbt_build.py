@@ -2,19 +2,16 @@
 
 from __future__ import annotations
 
-import os
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
 
 
 def test_dbt_builds_features_and_runs_data_tests_on_synthetic_sources(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path,
 ) -> None:
     duckdb = pytest.importorskip("duckdb")
-    from scripts.run_local_duckdb import PROFILE_DIR, ROOT, build_features, load_sources
+    from scripts.run_local_duckdb import build_features, load_sources
 
     parquet_dir = tmp_path / "parquet"
     parquet_dir.mkdir()
@@ -80,9 +77,7 @@ def test_dbt_builds_features_and_runs_data_tests_on_synthetic_sources(
         )
         for table in ("claims_unified", "claim_labels", "bene_year"):
             destination = str(parquet_dir / f"{table}.parquet").replace("'", "''")
-            connection.execute(
-                f"copy {table} to '{destination}' (format parquet)"
-            )
+            connection.execute(f"copy {table} to '{destination}' (format parquet)")
     finally:
         connection.close()
 
@@ -90,7 +85,6 @@ def test_dbt_builds_features_and_runs_data_tests_on_synthetic_sources(
     counts = load_sources(parquet_dir, db_path)
     assert counts == {"claims_unified": 4, "claim_labels": 4, "bene_year": 1}
 
-    monkeypatch.setenv("CLAIM_DENIAL_DUCKDB_PATH", str(db_path))
     build_features(db_path)
 
     connection = duckdb.connect(str(db_path), read_only=True)
