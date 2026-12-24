@@ -5,8 +5,8 @@ Running record of what was built, what was found, what was decided and what went
 - **Owner:** M Guru Sumiran
 - **Repo:** github.com/gurusumiran25/claim-denial-intelligence-engine
 - **Started:** 24 Oct 2026
-- **Last updated:** 3 Nov 2026
-- **Overall progress:** about 33% (weighted by effort)
+- **Last updated:** 24 Dec 2026
+- **Overall progress:** core implementation and launch documentation substantially complete; see the current status table below.
 
 ## 1. Status
 
@@ -114,7 +114,7 @@ See `docs/eda_findings.md` (9 findings). Headlines:
 - **Time drift:** denial rate and volume change by year; confirm cause with a mix-by-month query.
 - **Provider feature:** needs smoothing and a fallback for providers with no history.
 - **BigQuery expiry:** tables created 3 Nov 2026 expire after 60 days; the project is due earlier, but keep the `bq load` commands handy.
-- **Not yet done:** dbt, model, RAG, API, app, deployment, demo video, final README.
+- **Still open:** the local DuckDB/dbt feature path promised by ADR-014; a recorded demo/video and final screenshots; independent validation on real adjudicated payer data for any real-world performance claim.
 
 ## 8. Metrics tracker (fill in as results arrive)
 
@@ -178,3 +178,12 @@ At each milestone the log gets an appended block (a short entry for the findings
 - **Route by default playbook:** 70.2% of denied dollars appealable in principle (an upper bound, since evidence must be supplied by a person), 26.3% corrected claim, 3.5% no appeal.
 - **Copilot:** 20 sourced policy notes, 9 reasons in the playbook, 30 hand-written evaluation cases (`reports/rag_eval.md`). The cases share an author with the playbook, so they check the design, not an independent benchmark (ADR-015).
 - **Progress:** about 77%. Next: Week 6 (API, app, Docker, deploy).
+
+
+## Update 24 Dec 2026: Week 6 verification and Week 7 launch work
+- **CI repaired and verified:** the workflow's Docker job condition was moved from a job-level `hashFiles()` expression to step-level conditions. The container smoke test exposed a missing `httpx2` runtime dependency; it was added to `requirements-app.txt`. GitHub Actions runs #22 and #23 completed with both `test` and `docker` jobs green, including pytest, Ruff, Docker build and container benchmark smoke test.
+- **README published:** product description, metrics, architecture, quick start, limitations and repository map are documented.
+- **Ask the Project added:** `src/project_assistant.py` indexes the README, architecture, API, runbook, model card, decisions and evaluation reports using local TF-IDF. Streamlit page `app/pages/7_Project_assistant.py` exposes source-labelled passages and abstains when no evidence clears the relevance threshold. It intentionally does not use an LLM or invent a generated answer.
+- **Portfolio pack added:** `docs/PORTFOLIO_PACK.md` includes the one-page product brief, 3-minute demo script, interview Q&A, resume bullets, LinkedIn post and lessons learned.
+- **Architecture and README updated** to describe seven app pages and the new assistant.
+- **Current outstanding work:** implement and test the local DuckDB adapter/path promised by ADR-014; run the full CI suite after the assistant commits; capture final screenshots and record the demo. Independent real-payer validation is outside this synthetic-data project and is a prerequisite for any real-world performance claim.
