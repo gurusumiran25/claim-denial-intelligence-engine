@@ -3,6 +3,7 @@
 Run from the repository root after installing requirements-app.txt and Playwright:
     python scripts/capture_app_screenshots.py
 """
+
 from __future__ import annotations
 
 import re
