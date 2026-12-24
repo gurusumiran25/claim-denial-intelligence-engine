@@ -31,3 +31,15 @@ jobs:
       - name: Smoke test the image (loads the model and scores through the API code)
         if: hashFiles('demo/manifest.json') != ''
         run: docker run --rm claim-denial-engine python -m src.serving.benchmark --out /tmp/benchmark.md
+
+  duckdb-parse:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-duckdb.txt
+      - name: Validate the local DuckDB dbt profile and project
+        run: dbt parse --project-dir dbt_project --profiles-dir dbt_project/profiles_duckdb --target duckdb
