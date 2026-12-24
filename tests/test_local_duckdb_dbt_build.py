@@ -32,10 +32,26 @@ def test_dbt_builds_features_and_runs_data_tests_on_synthetic_sources(
         connection.executemany(
             "insert into claims_unified values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             [
-                ("A0000001", "outpatient", "B1", "P1", "111", "2008-06-01", "2008-06-01", "250", "99213", None, None, 1, 120.0, 70, 1, True),
-                ("A0000002", "outpatient", "B1", "P1", "111", "2008-11-01", "2008-11-01", "401", "99214", None, None, 1, 180.0, 70, 1, True),
-                ("C0007777", "outpatient", "B1", "P1", "111", "2009-01-01", "2009-01-01", "250", "99213", None, None, 2, 240.0, 71, 1, True),
-                ("A0000004", "carrier", "B1", "P1", "111", "2010-08-01", "2010-08-01", "414", "UNKNOWN", None, None, 1, 90.0, 72, 1, True),
+                (
+                    "A0000001", "outpatient", "B1", "P1", "111",
+                    "2008-06-01", "2008-06-01", "250", "99213",
+                    None, None, 1, 120.0, 70, 1, True,
+                ),
+                (
+                    "A0000002", "outpatient", "B1", "P1", "111",
+                    "2008-11-01", "2008-11-01", "401", "99214",
+                    None, None, 1, 180.0, 70, 1, True,
+                ),
+                (
+                    "C0007777", "outpatient", "B1", "P1", "111",
+                    "2009-01-01", "2009-01-01", "250", "99213",
+                    None, None, 2, 240.0, 71, 1, True,
+                ),
+                (
+                    "A0000004", "carrier", "B1", "P1", "111",
+                    "2010-08-01", "2010-08-01", "414", "UNKNOWN",
+                    None, None, 1, 90.0, 72, 1, True,
+                ),
             ],
         )
         connection.execute(
