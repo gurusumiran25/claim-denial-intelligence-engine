@@ -180,7 +180,7 @@ def main() -> None:
                 page.wait_for_timeout(1500)
                 caption = CAPTIONS.get(
                     label,
-                    f"{label}: explore the corresponding workflow " "and supporting evidence.",
+                    f"{label}: explore the corresponding workflow and supporting evidence.",
                 )
                 show_caption(page, caption)
                 page.wait_for_timeout(22_000)
