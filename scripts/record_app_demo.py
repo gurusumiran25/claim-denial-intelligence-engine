@@ -26,13 +26,32 @@ VIDEO_TEMP = OUTPUT / ".video_tmp"
 VIDEO_FILE = OUTPUT / "claim-denial-engine-walkthrough.webm"
 
 CAPTIONS = {
-    "Overview": "Portfolio overview: a pre-submission claim review prototype built on synthetic CMS DE-SynPUF claims.",
-    "Risk queue": "Risk queue: prioritize by expected financial loss, inspect drivers, and test corrective what-if actions.",
-    "Root causes": "Root causes: compare denial volume with denied-dollar concentration and identify operational themes.",
-    "Model and drift": "Model and drift: review chronological holdout performance, calibration, feature drivers, and drift.",
-    "ROI simulator": "ROI simulator: make review capacity, review cost, and assumed fix rate explicit.",
-    "Appeal copilot": "Appeal copilot: retrieve policy support, verify evidence, and abstain when facts are insufficient.",
-    "Ask the project": "Ask the project: retrieve source-labelled answers from the repository documentation.",
+    "Overview": (
+        "Portfolio overview: a pre-submission claim review prototype built on synthetic "
+        "CMS DE-SynPUF claims."
+    ),
+    "Risk queue": (
+        "Risk queue: prioritize by expected financial loss, inspect drivers, and test "
+        "corrective what-if actions."
+    ),
+    "Root causes": (
+        "Root causes: compare denial volume with denied-dollar concentration and identify "
+        "operational themes."
+    ),
+    "Model and drift": (
+        "Model and drift: review chronological holdout performance, calibration, feature "
+        "drivers, and drift."
+    ),
+    "ROI simulator": (
+        "ROI simulator: make review capacity, review cost, and assumed fix rate explicit."
+    ),
+    "Appeal copilot": (
+        "Appeal copilot: retrieve policy support, verify evidence, and abstain when facts "
+        "are insufficient."
+    ),
+    "Ask the project": (
+        "Ask the project: retrieve source-labelled answers from the repository documentation."
+    ),
 }
 
 
@@ -129,7 +148,8 @@ def main() -> None:
                 claim-risk prioritization, explanations, root causes, ROI, and evidence-grounded
                 appeal drafting.</p>
                 <p style="font-size:18px;color:#ffcf9f;margin-top:40px">
-                Synthetic CMS DE-SynPUF data • Simulated denial labels • Not production validated</p>
+                Synthetic CMS DE-SynPUF data • Simulated denial labels •
+                Not production validated</p>
                 </main></body></html>"""
             )
             page.wait_for_timeout(10_000)
@@ -158,7 +178,10 @@ def main() -> None:
             for label, target in pages:
                 page.goto(target, wait_until="domcontentloaded", timeout=60_000)
                 page.wait_for_timeout(1500)
-                caption = CAPTIONS.get(label, f"{label}: explore the corresponding workflow and supporting evidence.")
+                caption = CAPTIONS.get(
+                    label,
+                    f"{label}: explore the corresponding workflow " "and supporting evidence.",
+                )
                 show_caption(page, caption)
                 page.wait_for_timeout(22_000)
 
@@ -171,7 +194,8 @@ def main() -> None:
                 CI run. Docker/API smoke test, DuckDB/dbt synthetic-fixture integration, and
                 seven-page screenshot capture also passed.</p>
                 <p style="font-size:18px;color:#ffcf9f">Model metrics reflect simulated labels,
-                not real-payer performance. Independent adjudicated-claims validation is required.</p>
+                not real-payer performance. Independent adjudicated-claims validation
+                is required.</p>
                 </main></body></html>"""
             )
             page.wait_for_timeout(10_000)
