@@ -6,6 +6,7 @@ and the Chromium browser:
 
 The output is a WebM screen recording with on-screen captions; it has no narration.
 """
+
 from __future__ import annotations
 
 import shutil
