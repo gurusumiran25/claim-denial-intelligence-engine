@@ -83,7 +83,9 @@ def main() -> None:
                 captured += 1
             browser.close()
         if captured < 7:
-            raise RuntimeError(f"Only captured {captured} pages; expected the home page and six or more app pages.")
+            raise RuntimeError(
+                f"Only captured {captured} pages; expected the home page and six or more app pages."
+            )
         print(f"Captured {captured} screenshots in {OUTPUT}")
     finally:
         process.terminate()
