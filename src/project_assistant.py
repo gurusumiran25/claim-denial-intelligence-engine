@@ -78,7 +78,9 @@ def _split_markdown(source: str, content: str) -> list[Passage]:
     return passages
 
 
-def load_passages(root: Path | None = None, sources: tuple[str, ...] = DEFAULT_SOURCES) -> list[Passage]:
+def load_passages(
+    root: Path | None = None, sources: tuple[str, ...] = DEFAULT_SOURCES
+) -> list[Passage]:
     """Load available project markdown files; missing optional documents are skipped."""
     base = root or ROOT
     passages: list[Passage] = []
