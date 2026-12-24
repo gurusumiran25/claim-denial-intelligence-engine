@@ -3,6 +3,7 @@
 This is deliberately extractive: it retrieves relevant passages and shows their source rather
 than generating unsupported claims. No network, API key, hosted model, or external service is used.
 """
+
 from __future__ import annotations
 
 import re
