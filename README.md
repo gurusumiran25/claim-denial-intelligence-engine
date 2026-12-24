@@ -149,7 +149,7 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, in
 
 ## Project status
 
-Core data engineering, modeling, root-cause analysis, offline appeal copilot, API, seven-page Streamlit application, documentation Q&A, Docker packaging and CI are implemented. GitHub Actions test and Docker jobs pass. Remaining work is mainly a local DuckDB feature-engineering path promised by ADR-014, a recorded demo with final screenshots, and independent validation on real adjudicated claims before any operational use. See [project log](docs/PROJECT_LOG.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
+Core data engineering, modeling, root-cause analysis, offline appeal copilot, API, seven-page Streamlit application, documentation Q&A, Docker packaging and CI are implemented. GitHub Actions test and Docker jobs pass. The local DuckDB/dbt runner is implemented, with adapter/profile parsing added to CI; a full-data local build and recorded demo with final screenshots remain. Independent validation on real adjudicated claims is required before any operational use. See [project log](docs/PROJECT_LOG.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
 
 ## License and author
 
