@@ -59,14 +59,11 @@ if submitted:
             for number, item in enumerate(result["evidence"], start=1):
                 passage = item.passage
                 heading = (
-                    f"{number}. {passage.heading} · {passage.source} · "
-                    f"relevance {item.score:.3f}"
+                    f"{number}. {passage.heading} · {passage.source} · relevance {item.score:.3f}"
                 )
                 with st.expander(heading, expanded=number == 1):
                     st.markdown(passage.text)
-                    st.caption(
-                        f"Source: {passage.source} · section: {passage.heading}"
-                    )
+                    st.caption(f"Source: {passage.source} · section: {passage.heading}")
 
 st.divider()
 st.caption(
