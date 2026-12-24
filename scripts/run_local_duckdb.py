@@ -7,6 +7,7 @@ From the repository root:
 The input Parquet files are exported from the local processed claims and beneficiary CSVs.
 No BigQuery project, credentials, or network warehouse is required.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -61,9 +62,9 @@ def load_sources(parquet_dir: Path, db_path: Path) -> dict[str, int]:
                 f"create or replace table claims_dw.{name} as "
                 f"select * from read_parquet('{escaped}')"
             )
-            counts[name] = connection.execute(
-                f"select count(*) from claims_dw.{name}"
-            ).fetchone()[0]
+            counts[name] = connection.execute(f"select count(*) from claims_dw.{name}").fetchone()[
+                0
+            ]
     finally:
         connection.close()
     return counts
@@ -90,12 +91,9 @@ def report_results(db_path: Path) -> None:
     """Print the resulting feature count and chronological split sizes."""
     connection = duckdb.connect(str(db_path), read_only=True)
     try:
-        count = connection.execute(
-            "select count(*) from main.fct_claim_features"
-        ).fetchone()[0]
+        count = connection.execute("select count(*) from main.fct_claim_features").fetchone()[0]
         splits = connection.execute(
-            "select split, count(*) from main.fct_claim_features "
-            "group by split order by split"
+            "select split, count(*) from main.fct_claim_features group by split order by split"
         ).fetchall()
     finally:
         connection.close()
