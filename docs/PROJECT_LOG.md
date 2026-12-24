@@ -10,7 +10,7 @@ Running record of what was built, what was found, what was decided and what went
 
 ## 1. Status
 
-**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. Latest verified CI run #66 is green on commit `357f4c8`. The run passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, and a DuckDB/dbt integration job that loaded synthetic fixtures and completed a full dbt build. Remaining project-owned work is a full local DuckDB data build against original source files plus final screenshots and a recorded walkthrough. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
+**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. Latest verified CI run #79 is green on commit `3c95b11`. The run passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture integration, and automated screenshot capture/upload for the seven-page Streamlit app. Remaining project-owned work is a full local DuckDB data build against original source files and a recorded walkthrough. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
 
 | Phase | Status |
 |---|---|
@@ -20,7 +20,7 @@ Running record of what was built, what was found, what was decided and what went
 | Week 4: baselines, LightGBM, calibration, SHAP, ROI | Done |
 | Week 5: RAG appeal copilot, root-cause analysis | Done |
 | Week 6: API, seven-page Streamlit app, Docker, CI and packaging | Done (local deployment/demo verified through CI; no public hosting claimed) |
-| Week 7: documentation, project assistant, local DuckDB option and portfolio prep | Mostly done; full local DuckDB run and recorded demo/screenshots remain |
+| Week 7: documentation, project assistant, local DuckDB option and portfolio prep | Mostly done; full local DuckDB run and recorded demo remain |
 
 ## 2. Timeline
 
@@ -208,3 +208,13 @@ At each milestone the log gets an appended block (a short entry for the findings
 - Docker job: image build and API smoke test passed.
 - DuckDB job: optional adapter/profile validation passed and the runner exercised source loading plus a full dbt build using synthetic fixtures. This is not yet a full-data build on the original multi-million-row local source files.
 - Current remaining project-owned delivery tasks: run the full local DuckDB build with original Parquet/CSV inputs, capture final app screenshots, and record the walkthrough. Real adjudicated-payer validation remains a separate prerequisite for real-world performance claims.
+
+
+## Update 24 Dec 2026: CI run #79 and screenshot automation verified
+- **Latest CI run #79:** success on commit `3c95b11`. All four jobs passed: `test`, `docker`, `duckdb-parse`, and `screenshots`.
+- **Test job:** Ruff lint and format checks passed; pytest reported **84 passed, 3 skipped, 4 warnings**.
+- **Docker job:** image build and API smoke test passed.
+- **DuckDB job:** adapter/profile validation passed and the integration tests loaded synthetic fixtures and completed a full dbt build. This does not replace the full-data local build against the original multi-million-row inputs.
+- **Screenshot workflow:** Playwright launched the Streamlit app, captured the seven-page walkthrough, and uploaded the `claim-denial-engine-screenshots` artifact. GitHub reports an artifact size of approximately 683 KB and a 30-day retention period.
+- **Screenshot bug fixed:** Streamlit navigation links were already absolute URLs; the capture script now resolves them with `urllib.parse.urljoin` instead of concatenating the base URL twice.
+- **Current remaining project-owned delivery tasks:** run the full local DuckDB build with the original Parquet/CSV inputs and record the walkthrough. Real adjudicated-payer validation remains a separate prerequisite for real-world performance claims.
