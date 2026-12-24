@@ -1,4 +1,5 @@
 """Offline Q&A over the repository documentation."""
+
 import streamlit as st
 
 from src.project_assistant import build_assistant
