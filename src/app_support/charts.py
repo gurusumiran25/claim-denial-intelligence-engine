@@ -90,7 +90,13 @@ def drivers_bar(drivers: list[dict]) -> alt.Chart:
         .encode(
             y=alt.Y("label:N", sort=alt.EncodingSortField("shap", order="descending"), title=None),
             x=alt.X("shap:Q", title="Effect on risk (log-odds)"),
-            color=alt.Color("direction:N", scale=alt.Scale(range=["#c44e52", "#55a868"])),
+            color=alt.Color(
+                "direction:N",
+                scale=alt.Scale(
+                    domain=["raises risk", "lowers risk"],
+                    range=["#c44e52", "#55a868"],
+                ),
+            ),
         )
         .properties(height=220)
     )
