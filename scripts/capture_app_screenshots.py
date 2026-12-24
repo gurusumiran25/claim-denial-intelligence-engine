@@ -12,6 +12,7 @@ import sys
 import time
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urljoin
 from urllib.request import urlopen
 
 from playwright.sync_api import sync_playwright
@@ -75,7 +76,7 @@ def main() -> None:
                 href = link.get_attribute("href")
                 if not href:
                     continue
-                page.goto(f"{URL}{href}", wait_until="domcontentloaded", timeout=60_000)
+                page.goto(urljoin(f"{URL}/", href), wait_until="domcontentloaded", timeout=60_000)
                 page.wait_for_timeout(1200)
                 page.screenshot(
                     path=str(OUTPUT / f"{captured:02d}-{safe_name(label)}.png"),
