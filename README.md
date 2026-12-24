@@ -1,83 +1,155 @@
 # Claim Denial Intelligence Engine
-![Continuous integration workflow status badge for GitHub Actions](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/workflows/ci.yml/badge.svg)
 
-> Predict which healthcare claims will be denied **before** submission, rank the work queue by **expected dollar loss**, explain **why**, and draft **policy-grounded appeal letters** with an LLM.
+![CI](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)
 
-![status](https://img.shields.io/badge/status-week%201%20of%207-blue) ![python](https://img.shields.io/badge/python-3.10%2B-blue)
+**A pre-submission claim-risk and revenue-cycle decision-support system.** It predicts denial risk, ranks claims by expected financial exposure, explains the drivers, explores corrective what-if actions, identifies denial patterns, and drafts evidence-grounded appeal content with a strict cite-or-abstain rule.
 
-**Live demo:** _coming in Week 6_ | **Demo video:** _coming in Week 6_
+> **Data and evaluation disclaimer:** This project uses public CMS DE-SynPUF synthetic claims and simulated denial labels. It contains no real patient records or employer data. Metrics demonstrate recovery of patterns encoded by the simulator; they are not evidence of real-payer performance or clinical validity.
 
-## Why this project
+## Product walkthrough
 
-Denials cost providers money and rework, and most teams fix them after the fact. This project moves the work earlier: score the claim, show the drivers, prioritize by money at stake, and cut appeal drafting time.
+The Streamlit application has six pages:
 
-## Important note on data
+1. **Overview** — model, portfolio and operational summary.
+2. **Risk queue** — prioritized claims, expected loss, explanations and corrective what-if analysis.
+3. **Root causes** — denial reason and dollar concentration analysis.
+4. **Model and drift** — validation metrics, calibration, feature drivers and drift monitoring.
+5. **ROI simulator** — review-capacity and expected-value scenarios.
+6. **Appeal copilot** — policy-note retrieval, evidence checks and guarded draft generation.
 
-This project uses **public and synthetic data only** (CMS DE-SynPUF, Synthea). No real PHI and no employer data.
-Public claims datasets do not include a real denial flag, so the **denial label is simulated** from documented, versioned rules plus noise (see `simulator/denial_rules.yaml` and `docs/decisions.md`). Results show how well the system recovers realistic denial patterns and prioritizes dollars, not performance on a real payer.
+The FastAPI service exposes `/health`, `/model`, `/predict`, `/whatif` and `/rank`. The committed `demo/` bundle supports an offline-first local demo without cloud credentials or API keys.
 
-## What it will do
+## Results
 
-1. Data pipeline on BigQuery + dbt
-2. Denial prediction (LightGBM) with calibration and SHAP explanations
-3. Expected-loss ranking (probability x claim amount) and ROI simulation
-4. Denial root-cause analysis (reason-code clustering, Pareto)
-5. RAG appeal copilot with cite-or-abstain guardrails
-6. FastAPI + Streamlit app, Docker, CI
+Evaluation uses a chronological split: train on 2008–2009, validate on the first half of 2010, and test on the second half of 2010.
 
-## Architecture (target)
+| Test metric | Logistic regression | LightGBM |
+|---|---:|---:|
+| ROC-AUC | 0.759 | **0.783** |
+| PR-AUC | 0.418 | **0.497** |
+| Recall in top 10% | 0.494 | **0.521** |
+| Brier score | 0.0690 | **0.0626** |
 
+**Business-oriented ranking:** reviewing the top 10% by expected loss captures about **90% of denied dollars**, compared with about **72%** when ranking by denial probability alone. This result is specific to the simulated labels, the test sample and the stated review/fix assumptions.
+
+![ROC and precision-recall curves](reports/figures/roc_pr.png)
+![Calibration curve](reports/figures/calibration.png)
+![SHAP feature importance](reports/figures/shap_bar.png)
+
+Additional evaluation and methodology:
+- [Model card](docs/model_card.md)
+- [Full model report](reports/model_report.md)
+- [Root-cause and EDA findings](docs/eda_findings.md)
+- [RAG evaluation](reports/rag_eval.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[CMS DE-SynPUF] --> B[Python cleaning and labels]
+    B --> C[BigQuery warehouse]
+    C --> D[dbt staging, features and marts]
+    D --> E[Leakage-safe feature table]
+    E --> F[Logistic baseline and LightGBM]
+    F --> G[SHAP, calibration and ROI]
+    G --> H[Demo bundle]
+    H --> I[FastAPI]
+    H --> J[Streamlit]
+    K[Policy notes and playbook] --> L[Offline retrieval and cite-or-abstain]
+    L --> J
 ```
-CMS / Synthea data -> Python ingestion -> BigQuery raw -> dbt (staging, features, marts)
-  -> LightGBM + MLflow -> SHAP -> FastAPI -> Streamlit
-Policy docs -> chunks -> embeddings -> vector store -> RAG -> appeal draft with citations
-```
 
-## Project status
+Key engineering choices:
+- Time-based train/validation/test split; no random shuffling.
+- Historical provider features use a 30-day feedback lag.
+- dbt tests include leakage checks and reconciliation assertions.
+- Expected-loss ranking prioritizes dollars at risk, not probability alone.
+- The appeal copilot abstains when required supporting evidence is missing.
+- Docker packages the offline demo; GitHub Actions runs lint, format, tests and a container smoke test.
 
-| Week | Focus | Status |
-|---|---|---|
-| 1 | Foundation, data profiling, rule drafting | In progress |
-| 2 | BigQuery load + label simulation + EDA | Planned |
-| 3 | dbt feature layer | Planned |
-| 4 | Modeling, calibration, SHAP, ROI | Planned |
-| 5 | RAG appeal copilot + root cause | Planned |
-| 6 | API, app, deploy, packaging | Planned |
-| 7 | Buffer and launch | Planned |
+See [architecture](docs/ARCHITECTURE.md), [decision log](docs/decisions.md), [data dictionary](docs/data_dictionary.md) and [runbook](docs/RUNBOOK.md).
 
 ## Quick start
+
+Requirements: Python 3.11+ and (optionally) Docker.
 
 ```bash
 git clone https://github.com/gurusumiran25/claim-denial-intelligence-engine.git
 cd claim-denial-intelligence-engine
-make setup              # venv + deps + pre-commit
-make toy                # generate fake sample claims (dev only)
-make simulate           # apply draft denial rules to the toy claims
-make test               # run tests
+
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt -r requirements-app.txt
+
+# Terminal 1: Streamlit UI
+streamlit run app/streamlit_app.py
+
+# Terminal 2: API
+uvicorn src.serving.api:app --host 127.0.0.1 --port 8000
 ```
 
-## Repo layout
+Open the Streamlit URL shown in the terminal (normally http://localhost:8501). API docs are at http://127.0.0.1:8000/docs.
 
-```
-docs/         decisions log, data dictionary, data sources, weekly plans
-simulator/    denial rules (YAML) + label simulator
-ingestion/    data loading scripts (+ toy data generator for dev)
-dbt_project/  warehouse models (Week 3)
-src/          features, training, explain, rag, api
-app/          Streamlit app (Week 6)
-notebooks/    EDA and modeling notebooks
-tests/        pytest suite
+### Docker
+
+```bash
+docker compose up --build
 ```
 
-## Results
+The UI is exposed on port 8501 and the API on port 8000. To run the container benchmark smoke test locally:
 
-_To be filled in Week 4 (metrics table, SHAP plots, dollars protected at top-k)._
+```bash
+docker build -t claim-denial-engine .
+docker run --rm claim-denial-engine python -m src.serving.benchmark --out /tmp/benchmark.md
+```
 
-## Limitations
+### Developer checks
 
-- Labels are simulated; absolute metrics are not claims about real payers
-- Synthetic data does not capture every real-world billing behavior
+```bash
+ruff check .
+ruff format --check .
+python -m pytest -q
+```
 
-## Author
+See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, environment setup and troubleshooting.
 
-M. Guru Sumiran | [LinkedIn](https://linkedin.com/in/m-guru-sumiran-2a3a6a291) | [GitHub](https://github.com/gurusumiran25)
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `ingestion/` | CMS data cleaning and warehouse export |
+| `simulator/` | Versioned simulated denial-label rules |
+| `dbt_project/` | Staging, feature and mart models with tests |
+| `src/training/` | Feature export, model training and evaluation |
+| `src/analysis/` | Root-cause and financial concentration analysis |
+| `src/rag/` | Offline policy retrieval, evidence checks and appeal drafting |
+| `src/serving/` | FastAPI, demo bundle and API benchmark |
+| `src/monitoring/` | Drift and monitoring logic |
+| `app/` | Six-page Streamlit application |
+| `demo/` | Small committed offline sample and model bundle |
+| `docs/` | Architecture, decisions, model card, data dictionary and runbook |
+| `reports/` | Evaluation tables, figures and generated findings |
+
+## Limitations and responsible use
+
+- Denial outcomes, filing lag and authorization fields are simulated. The model must not be represented as validated against real payer adjudications.
+- CMS DE-SynPUF is synthetic and does not reproduce all real billing workflows, payer policies or provider behavior.
+- Policy notes are summaries for a demonstration. A qualified revenue-cycle professional must verify current payer rules and source documents before use.
+- The copilot is a drafting aid, not an autonomous appeal submitter. It should not invent clinical facts or citations and must abstain when evidence is insufficient.
+- This is not a production healthcare system. Real PHI would require appropriate legal basis, access controls, encryption, audit trails, security review, validation and operational governance.
+- The demo sample is intentionally smaller than the full cleaned dataset.
+
+## Project status
+
+Core data engineering, modeling, root-cause analysis, offline copilot, API, Streamlit application and Docker packaging are implemented. Final launch work includes CI verification, final screenshots/demo recording, product brief and interview documentation. See [project log](docs/PROJECT_LOG.md) for implementation history and known decisions.
+
+## License and author
+
+See [LICENSE](LICENSE).
+
+**M. Guru Sumiran** · [GitHub](https://github.com/gurusumiran25) · [LinkedIn](https://linkedin.com/in/m-guru-sumiran-2a3a6a291)
