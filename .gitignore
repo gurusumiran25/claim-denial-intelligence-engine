@@ -14,6 +14,7 @@ venv/
 data/raw/*
 data/processed/*
 data/bigquery/*
+data/local/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 *.csv
