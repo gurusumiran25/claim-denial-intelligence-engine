@@ -135,3 +135,9 @@ Format: ID, date, decision, why, alternatives considered. Add one entry for ever
 - **Why:** Everything the demo needs is in the repo, so it runs anywhere with no accounts, keys or live database. The weighted sample keeps totals honest. What-if fixes and feedback make it behave like a product, not a notebook.
 - **Environment:** Python 3.11 or newer for the app (Streamlit and recent scikit-learn need it). The older Python 3.10 environment is kept only for dbt and BigQuery.
 - **Limits:** The demo uses a sample, not the full 5M claims. The feedback file is local and temporary on a hosted demo. What-if results are model estimates under the simulated rules. The Docker image is first verified by the CI build.
+
+
+### ADR-014 implementation update (24 Dec 2026)
+- Added `requirements-duckdb.txt`, a dedicated DuckDB dbt profile, and `scripts/run_local_duckdb.py`.
+- The runner exports the same cleaned claims, labels and beneficiary-year inputs to local Parquet, loads them into DuckDB under the `claims_dw` source schema, then runs the existing dbt project with the DuckDB target. No SQL model fork is introduced.
+- GitHub Actions includes a separate `duckdb-parse` job to validate the optional adapter/profile. A full 5M-row DuckDB execution remains a local data-dependent check because the raw input files are not committed.
