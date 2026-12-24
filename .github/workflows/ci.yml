@@ -22,9 +22,12 @@ jobs:
   docker:
     needs: test
     runs-on: ubuntu-latest
-    if: hashFiles('demo/manifest.json') != ''
+    if: needs.test.result == 'success'
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t claim-denial-engine .
+      - name: Build Docker image
+        if: hashFiles('demo/manifest.json') != ''
+        run: docker build -t claim-denial-engine .
       - name: Smoke test the image (loads the model and scores through the API code)
+        if: hashFiles('demo/manifest.json') != ''
         run: docker run --rm claim-denial-engine python -m src.serving.benchmark --out /tmp/benchmark.md
