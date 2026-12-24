@@ -70,7 +70,7 @@ Key engineering choices:
 - The appeal copilot abstains when required supporting evidence is missing.
 - Docker packages the offline demo; GitHub Actions runs lint, format, tests and a container smoke test.
 
-See [architecture](docs/ARCHITECTURE.md), [decision log](docs/decisions.md), [data dictionary](docs/data_dictionary.md) and [runbook](docs/RUNBOOK.md).
+See [architecture](docs/ARCHITECTURE.md), [decision log](docs/decisions.md), [data dictionary](docs/data_dictionary.md), [runbook](docs/RUNBOOK.md) and the [portfolio pack](docs/PORTFOLIO_PACK.md).
 
 ## Quick start
 
@@ -117,7 +117,7 @@ ruff format --check .
 python -m pytest -q
 ```
 
-See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, environment setup and troubleshooting.
+See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, including the optional local DuckDB/dbt target, environment setup and troubleshooting.
 
 ## Repository map
 
@@ -130,11 +130,12 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, en
 | `src/analysis/` | Root-cause and financial concentration analysis |
 | `src/rag/` | Offline policy retrieval, evidence checks and appeal drafting |
 | `src/project_assistant.py` | Evidence-first Q&A over the project's Markdown documentation |
+| `scripts/run_local_duckdb.py` | Load local Parquet sources and build the dbt feature layer on DuckDB |
 | `src/serving/` | FastAPI, demo bundle and API benchmark |
 | `src/monitoring/` | Drift and monitoring logic |
 | `app/` | Seven-page Streamlit application, including Ask the Project |
 | `demo/` | Small committed offline sample and model bundle |
-| `docs/` | Architecture, decisions, model card, data dictionary and runbook |
+| `docs/` | Architecture, decisions, model card, data dictionary, runbook and portfolio pack |
 | `reports/` | Evaluation tables, figures and generated findings |
 
 ## Limitations and responsible use
