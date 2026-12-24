@@ -1,0 +1,5 @@
+# Optional local warehouse target for the dbt feature models (ADR-014).
+# Install into the Python 3.11+ app environment:
+#   pip install -r requirements-duckdb.txt
+dbt-duckdb==1.12.0
+duckdb>=1.4.4,<2.0
