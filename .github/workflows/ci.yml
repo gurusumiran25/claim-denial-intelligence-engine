@@ -45,3 +45,26 @@ jobs:
         run: dbt parse --project-dir dbt_project --profiles-dir dbt_project/profiles_duckdb --target duckdb
       - name: Exercise DuckDB source loading and full dbt build with synthetic fixtures
         run: pytest -q tests/test_local_duckdb_runner.py tests/test_local_duckdb_dbt_build.py
+
+  screenshots:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt -r requirements-app.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Capture all Streamlit pages
+        run: python scripts/capture_app_screenshots.py
+      - name: Upload portfolio screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: claim-denial-engine-screenshots
+          path: artifacts/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
