@@ -23,7 +23,7 @@ Or with Docker: `docker compose up --build` (app on 8501, API on 8000).
 1. Put the 7 DE-SynPUF CSV files in `data/raw/desynpuf/` (see `docs/data_sources.md`).
 2. `python -m ingestion.build_claims_unified` builds `data/processed/claims_unified.parquet`.
 3. `python -m simulator.label_claims` builds `data/processed/claim_labels.parquet`.
-4. Features: either the BigQuery path (`python -m ingestion.export_for_bigquery`, `bq load` three tables, `dbt build`, `python -m src.training.export_features`) or the local path planned in ADR-014.
+4. Features: use either the BigQuery path (`python -m ingestion.export_for_bigquery`, `bq load` three tables, `dbt build`, `python -m src.training.export_features`) or the local DuckDB path below.
 5. `python -m src.training.train --drop "dx_group,drg_code"` trains the model and writes `models/` and `reports/`.
 6. `python -m src.analysis.root_cause`, then `python -m src.rag.evaluate`.
 7. `python -m src.serving.make_demo_bundle` refreshes `demo/`.
@@ -41,3 +41,18 @@ Or with Docker: `docker compose up --build` (app on 8501, API on 8000).
 | `gcloud` or `bq` not recognized | Close and reopen the terminal or VS Code after installing the Cloud CLI |
 | Port 8501 busy | `streamlit run app/streamlit_app.py --server.port 8502` |
 | Docker image fails on LightGBM | The Dockerfile installs `libgomp1`; rebuild without cache |
+
+
+## Local DuckDB feature path (ADR-014)
+
+This runs the existing dbt models and their SQL tests against DuckDB, without BigQuery credentials.
+
+1. Use the Python 3.11+ project environment and install the optional adapter:
+   `pip install -r requirements-duckdb.txt`
+2. Ensure the cleaned Parquet files exist at `data/processed/claims_unified.parquet` and `data/processed/claim_labels.parquet`, and the three beneficiary CSVs are in `data/raw/desynpuf/`.
+3. From the repository root, run:
+   `python -m scripts.run_local_duckdb`
+4. The runner exports source Parquet files to `data/local/parquet/`, loads `claims_dw` tables into `data/local/claims.duckdb`, and invokes `dbt build` with the DuckDB profile. It prints feature row counts and the train/valid/test split counts.
+5. To reuse already-exported Parquet files, pass `--skip-export`. To choose another database location, pass `--db-path path/to/file.duckdb`.
+
+The local runner uses the same dbt models and data tests as the BigQuery path. The DuckDB adapter/profile is parsed in CI; a full 5M-row local build still depends on the user having the source Parquet/CSV files locally.
