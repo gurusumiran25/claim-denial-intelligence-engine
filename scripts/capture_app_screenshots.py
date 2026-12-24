@@ -60,10 +60,7 @@ def main() -> None:
         wait_for_app(process)
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
-            page = browser.new_page(
-                viewport={"width": 1600, "height": 1000},
-                device_scale_factor=1,
-            )
+            page = browser.new_page(viewport={"width": 1600, "height": 1000}, device_scale_factor=1)
             page.goto(URL, wait_until="domcontentloaded", timeout=60_000)
             page.get_by_text("Claims represented", exact=True).wait_for(timeout=60_000)
             page.screenshot(path=str(OUTPUT / "00-home.png"), full_page=True)
@@ -86,9 +83,7 @@ def main() -> None:
                 captured += 1
             browser.close()
         if captured < 7:
-            raise RuntimeError(
-                f"Only captured {captured} pages; expected the home page and six or more app pages."
-            )
+            raise RuntimeError(f"Only captured {captured} pages; expected the home page and six or more app pages.")
         print(f"Captured {captured} screenshots in {OUTPUT}")
     finally:
         process.terminate()
