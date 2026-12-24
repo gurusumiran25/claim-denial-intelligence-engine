@@ -10,7 +10,7 @@ Running record of what was built, what was found, what was decided and what went
 
 ## 1. Status
 
-**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. The latest verified CI run is #54 (success). Remaining project-owned work is a full local DuckDB data build plus final screenshots and a recorded walkthrough. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
+**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. Latest verified CI run #66 is green on commit `357f4c8`. The run passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, and a DuckDB/dbt integration job that loaded synthetic fixtures and completed a full dbt build. Remaining project-owned work is a full local DuckDB data build against original source files plus final screenshots and a recorded walkthrough. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
 
 | Phase | Status |
 |---|---|
@@ -52,7 +52,7 @@ Running record of what was built, what was found, what was decided and what went
 - BigQuery dataset `claims_dw` (US, sandbox): `claims_unified`, `claim_labels`, `bene_year`
 - Verified: join returns 5,072,824 rows; denial rates match the label report
 
-**Code quality:** latest verified GitHub Actions run #54 passes 84 pytest tests, Ruff lint/format checks, Docker build/API smoke test, and DuckDB/dbt profile parsing.
+**Code quality (verified 24 Dec 2026):** GitHub Actions run #66 passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, and a DuckDB/dbt integration job that exercised source loading and a full dbt build on synthetic fixtures.
 
 ## 4. Findings so far
 
@@ -199,3 +199,12 @@ At each milestone the log gets an appended block (a short entry for the findings
 - **DuckDB scope clarification:** CI validates adapter/profile parsing only. It does not execute the full local DuckDB transformation against the original multi-million-row inputs. That end-to-end local build remains unverified because the raw inputs are local and excluded from Git.
 - **Portfolio pack corrected:** replaced the stale 79-test note and six-page app description with the verified 84-test result and seven-page app count.
 - **Still outstanding:** run the full local DuckDB build using the original source data, capture final application screenshots, and record the demo walkthrough. These are packaging/verification tasks; real adjudicated payer data and independent validation remain a separate prerequisite for any operational claim.
+
+
+## Update 24 Dec 2026: CI run #66 fully green
+- Fixed Ruff formatting in `tests/test_local_duckdb_dbt_build.py` and committed as `357f4c8` (`fix: format synthetic DuckDB dbt integration test`).
+- GitHub Actions run #66 completed successfully: all three jobs (`test`, `docker`, `duckdb-parse`) passed.
+- Test job: Ruff lint and format checks passed; pytest reported **84 passed, 3 skipped, 4 warnings**. The warnings include LightGBM's deprecated `eval_set` argument; they did not fail the run.
+- Docker job: image build and API smoke test passed.
+- DuckDB job: optional adapter/profile validation passed and the runner exercised source loading plus a full dbt build using synthetic fixtures. This is not yet a full-data build on the original multi-million-row local source files.
+- Current remaining project-owned delivery tasks: run the full local DuckDB build with original Parquet/CSV inputs, capture final app screenshots, and record the walkthrough. Real adjudicated-payer validation remains a separate prerequisite for real-world performance claims.
