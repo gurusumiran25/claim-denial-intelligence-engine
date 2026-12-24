@@ -117,7 +117,7 @@ ruff format --check .
 python -m pytest -q
 ```
 
-To capture the seven-page Streamlit walkthrough locally, install Playwright and Chromium, then run `python scripts/capture_app_screenshots.py`. GitHub Actions also captures and uploads the screenshots automatically on each successful test run.
+To capture the seven-page Streamlit walkthrough locally, install Playwright and Chromium, then run `python scripts/capture_app_screenshots.py`. To record a silent, captioned browser walkthrough, run `python scripts/record_app_demo.py`; it writes `artifacts/demo/claim-denial-engine-walkthrough.webm`. GitHub Actions runs both automatically and uploads the screenshot and video artifacts.
 
 See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, including the optional local DuckDB/dbt target, environment setup and troubleshooting.
 
@@ -151,7 +151,7 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, in
 
 ## Project status
 
-Core data engineering, modeling, root-cause analysis, offline appeal copilot, API, seven-page Streamlit application, documentation Q&A, Docker packaging and CI are implemented. Latest verified GitHub Actions run #79 (24 Dec 2026, commit `3c95b11`) passed all four jobs: 84 pytest tests passed, 3 skipped, Ruff lint/format checks passed, Docker build/API smoke test passed, DuckDB/dbt synthetic-fixture integration passed, and the automated seven-page screenshot capture and artifact upload passed. The screenshot artifact `claim-denial-engine-screenshots` is retained by GitHub Actions for 30 days. A full-data local DuckDB build against the original multi-million-row inputs and a recorded demo remain. Independent validation on real adjudicated claims is required before any operational use. See [project log](docs/PROJECT_LOG.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
+Core data engineering, modeling, root-cause analysis, offline appeal copilot, API, seven-page Streamlit application, documentation Q&A, Docker packaging and CI are implemented. Latest verified GitHub Actions run #85 (24 Dec 2026, commit `eecb6c4`) passed all four jobs: 84 pytest tests passed, 3 skipped, Ruff lint/format checks passed, Docker build/API smoke test passed, DuckDB/dbt synthetic-fixture integration passed, seven-page screenshot capture passed, and a silent captioned browser walkthrough was recorded and uploaded. The screenshot and demo-video artifacts are retained by GitHub Actions for 30 days. A full-data local DuckDB build against the original multi-million-row inputs remains; a narrated voiceover is optional. Independent validation on real adjudicated claims is required before any operational use. See [project log](docs/PROJECT_LOG.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
 
 ## License and author
 

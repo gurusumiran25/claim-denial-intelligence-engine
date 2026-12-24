@@ -10,7 +10,7 @@ Running record of what was built, what was found, what was decided and what went
 
 ## 1. Status
 
-**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. Latest verified CI run #79 is green on commit `3c95b11`. The run passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture integration, and automated screenshot capture/upload for the seven-page Streamlit app. Remaining project-owned work is a full local DuckDB data build against original source files and a recorded walkthrough. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
+**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. Latest verified CI run #85 is green on commit `eecb6c4`. The run passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture integration, automated screenshot capture/upload for the seven-page Streamlit app, and automated recording/upload of a silent captioned walkthrough. Remaining project-owned work is a full local DuckDB data build against original source files; a narrated voiceover is optional. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
 
 | Phase | Status |
 |---|---|
@@ -218,3 +218,14 @@ At each milestone the log gets an appended block (a short entry for the findings
 - **Screenshot workflow:** Playwright launched the Streamlit app, captured the seven-page walkthrough, and uploaded the `claim-denial-engine-screenshots` artifact. GitHub reports an artifact size of approximately 683 KB and a 30-day retention period.
 - **Screenshot bug fixed:** Streamlit navigation links were already absolute URLs; the capture script now resolves them with `urllib.parse.urljoin` instead of concatenating the base URL twice.
 - **Current remaining project-owned delivery tasks:** run the full local DuckDB build with the original Parquet/CSV inputs and record the walkthrough. Real adjudicated-payer validation remains a separate prerequisite for real-world performance claims.
+
+
+## Update 24 Dec 2026: automated demo video recorded and verified
+- **Latest CI run #85:** success on commit `eecb6c4`. All four jobs passed: `test`, `docker`, `duckdb-parse`, and `screenshots`.
+- **Automated screen recording:** added `scripts/record_app_demo.py`. Playwright records the app pages in a browser video, with on-screen captions and a persistent synthetic-data disclaimer. The recording is silent (no voice narration).
+- **Artifacts uploaded successfully:**
+  - `claim-denial-engine-screenshots` — approximately 683 KB.
+  - `claim-denial-engine-demo-video` — approximately 23.9 MB.
+  - Both are retained by GitHub Actions for 30 days and can be downloaded from run #85.
+- **Verification:** the recording step and both artifact-upload steps completed successfully. This is an automated visual walkthrough, not a narrated presentation.
+- **Remaining project-owned work:** full-data local DuckDB build against the original Parquet/CSV source files. Narration can be added later if a spoken portfolio video is preferred. Independent adjudicated-payer validation remains a separate prerequisite for real-world performance claims.

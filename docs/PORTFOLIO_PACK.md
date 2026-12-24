@@ -27,13 +27,13 @@ Claim Denial Intelligence Engine is a pre-submission decision-support prototype.
 - 5,072,824 cleaned claim rows from public CMS DE-SynPUF Sample 1.
 - LightGBM test ROC-AUC 0.783 and PR-AUC 0.497 on a chronological holdout.
 - Expected-loss ranking captures about 90% of denied dollars in the top 10% of the test queue, compared with about 72% for probability-only ranking.
-- 48 dbt tests, including leakage checks; GitHub Actions run #79 passed **84 pytest tests (3 skipped)**, Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, and automated seven-page screenshot capture/upload.
+- 48 dbt tests, including leakage checks; GitHub Actions run #85 passed **84 pytest tests (3 skipped)**, Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, automated seven-page screenshot capture/upload, and captioned browser-video recording/upload.
 
 ### Trust and limitations
 Denial labels, filing lag and authorization status are simulated. DE-SynPUF is synthetic. Results show recovery of patterns in this simulator, not real-payer performance. Policy notes are summaries, and the appeal copilot is a drafting aid—not a submission system or legal/clinical authority. A human must verify current payer policy and all supporting records.
 
 ### Current delivery
-FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. GitHub Actions run #79 passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, and screenshot capture/upload. The artifact `claim-denial-engine-screenshots` is available from the run for 30 days. See the README and model card for reproducibility and technical detail.
+FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. GitHub Actions run #85 passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, screenshot capture/upload, and a silent captioned browser walkthrough recording. The artifacts `claim-denial-engine-screenshots` and `claim-denial-engine-demo-video` are available from the run for 30 days. See the README and model card for reproducibility and technical detail.
 
 ## Three-minute demo script
 
@@ -56,7 +56,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 "This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
 
 **2:45–3:00 — Engineering close**
-"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. GitHub Actions run #79 passed 84 pytest tests (3 skipped), Ruff checks, the Docker build and API smoke test, a DuckDB/dbt build using synthetic fixtures, and automated screenshots of all seven app pages. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. GitHub Actions run #85 passed 84 pytest tests (3 skipped), Ruff checks, the Docker build and API smoke test, a DuckDB/dbt build using synthetic fixtures, automated screenshots of all seven app pages, and a silent captioned browser walkthrough recording. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
 
 ## Interview Q&A
 
