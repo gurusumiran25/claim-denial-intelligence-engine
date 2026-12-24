@@ -10,15 +10,17 @@ Running record of what was built, what was found, what was decided and what went
 
 ## 1. Status
 
+**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. The latest verified CI run is #54 (success). Remaining project-owned work is a full local DuckDB data build plus final screenshots and a recorded walkthrough. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
+
 | Phase | Status |
 |---|---|
 | Week 1: repo, CI, data download and profiling, data dictionary, dataset and grain decisions | Done (Synthea deferred, ADR-006) |
 | Week 2: modeling table, simulated labels, BigQuery load, EDA | Done: 10 EDA queries run, findings written |
-| Week 3: dbt feature layer (leakage-safe features) | Next |
-| Week 4: baselines, LightGBM, calibration, SHAP, ROI | Not started |
-| Week 5: RAG appeal copilot, root-cause analysis | Not started |
-| Week 6: API, Streamlit app, Docker, deploy, packaging | Not started |
-| Week 7: buffer, launch, interview prep | Not started |
+| Week 3: dbt feature layer (leakage-safe features) | Done |
+| Week 4: baselines, LightGBM, calibration, SHAP, ROI | Done |
+| Week 5: RAG appeal copilot, root-cause analysis | Done |
+| Week 6: API, seven-page Streamlit app, Docker, CI and packaging | Done (local deployment/demo verified through CI; no public hosting claimed) |
+| Week 7: documentation, project assistant, local DuckDB option and portfolio prep | Mostly done; full local DuckDB run and recorded demo/screenshots remain |
 
 ## 2. Timeline
 
@@ -50,7 +52,7 @@ Running record of what was built, what was found, what was decided and what went
 - BigQuery dataset `claims_dw` (US, sandbox): `claims_unified`, `claim_labels`, `bene_year`
 - Verified: join returns 5,072,824 rows; denial rates match the label report
 
-**Code quality:** 21 automated tests pass; CI runs ruff and pytest on every push.
+**Code quality:** latest verified GitHub Actions run #54 passes 84 pytest tests, Ruff lint/format checks, Docker build/API smoke test, and DuckDB/dbt profile parsing.
 
 ## 4. Findings so far
 
