@@ -1,0 +1,121 @@
+# Portfolio Pack — Claim Denial Intelligence Engine
+
+This pack is written for a portfolio walkthrough and interviews. Keep the synthetic-data caveat visible whenever quoting model results.
+
+## One-page product brief
+
+### Problem
+Revenue-cycle teams have limited pre-submission review capacity. A queue sorted only by denial probability can miss expensive claims, and reviewers need explanations and a defensible next action.
+
+### Product
+Claim Denial Intelligence Engine is a pre-submission decision-support prototype. It scores claim risk, ranks work by expected financial exposure, explains model drivers, tests corrective what-if changes, summarizes denial root causes, and drafts evidence-grounded appeal material.
+
+### Users
+- Revenue-cycle managers deciding where to spend limited review capacity.
+- Claim analysts investigating risk drivers and root causes.
+- Appeals staff preparing a first draft after verifying supporting records.
+
+### Workflow
+1. Load a claim or inspect the ranked risk queue.
+2. Review probability, expected loss, risk band and feature drivers.
+3. Test corrective what-if actions.
+4. Use root-cause and ROI views to understand financial concentration.
+5. Use the appeal copilot only after confirming evidence; it abstains when the facts or policy support are insufficient.
+6. Ask the offline project assistant to retrieve explanations from the project's own documentation.
+
+### Evidence from this prototype
+- 5,072,824 cleaned claim rows from public CMS DE-SynPUF Sample 1.
+- LightGBM test ROC-AUC 0.783 and PR-AUC 0.497 on a chronological holdout.
+- Expected-loss ranking captures about 90% of denied dollars in the top 10% of the test queue, compared with about 72% for probability-only ranking.
+- 48 dbt tests, including leakage checks; 79-test suite count should be updated from the latest green CI log before quoting.
+
+### Trust and limitations
+Denial labels, filing lag and authorization status are simulated. DE-SynPUF is synthetic. Results show recovery of patterns in this simulator, not real-payer performance. Policy notes are summaries, and the appeal copilot is a drafting aid—not a submission system or legal/clinical authority. A human must verify current payer policy and all supporting records.
+
+### Current delivery
+FastAPI, six operational Streamlit pages plus Ask the Project, offline policy retrieval, Docker packaging and GitHub Actions CI. See the README and model card for reproducibility and technical detail.
+
+## Three-minute demo script
+
+**0:00–0:25 — Set the context**
+"This is a pre-submission claim review prototype. It uses public synthetic Medicare claims and simulated denial labels, so I am demonstrating the engineering and decision workflow—not claiming real payer accuracy."
+
+**0:25–1:00 — Risk queue**
+"Here the queue is ranked by expected loss, not probability alone. The aim is to prioritize the claims with the greatest financial exposure. I can open a claim, inspect its risk drivers and compare a what-if correction."
+
+**1:00–1:25 — Root causes and ROI**
+"The root-cause view separates denial volume from denied dollars. The ROI simulator makes review cost, review capacity and fix rate explicit assumptions rather than hiding them in a headline metric."
+
+**1:25–1:55 — Model and drift**
+"The model page reports chronological holdout metrics, calibration and drift. LightGBM reached 0.783 ROC-AUC and 0.497 PR-AUC on the synthetic-label test period. The important business comparison is 90% versus 72% of denied dollars in the top 10% when ranking by expected loss versus probability."
+
+**1:55–2:25 — Appeal copilot**
+"The appeal copilot uses an offline policy-note index and a rule playbook. It only includes arguments with retrieved policy support, and it requires the user to confirm evidence. If evidence is missing, it abstains rather than inventing a letter."
+
+**2:25–2:45 — Ask the project**
+"This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
+
+**2:45–3:00 — Engineering close**
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. Both test and Docker jobs pass in GitHub Actions. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
+
+## Interview Q&A
+
+### 1-minute explanation
+"I built a claim-denial intelligence prototype that turns public synthetic Medicare claims into a leakage-aware modeling and decision-support workflow. It predicts simulated denial risk, ranks claims by expected financial exposure, explains drivers, tests what-if fixes, analyzes root causes and supports evidence-grounded appeal drafting. I focused on temporal validation, reproducibility, tests, API serving, Docker and CI. The key result is that expected-loss ranking captures about 90% of denied dollars in the top 10% of claims versus about 72% for probability ranking. The limitation is explicit: labels and some submission fields are simulated, so this is not evidence of real-payer performance."
+
+### 5-minute topics
+- **Why DE-SynPUF?** Public, large and claim-level; the project is transparent about its synthetic nature and the absence of adjudication outcomes.
+- **Why simulate labels?** The public data does not provide the target. Versioned seeded rules create a reproducible method demonstration, with hidden effects and noise to avoid a trivial reverse mapping.
+- **How did you avoid leakage?** Chronological splits; provider history uses a 90-day lookback ending 30 days before the claim; member history excludes the current day; reason codes and simulator internals are excluded from features; dbt tests verify the windows.
+- **Why LightGBM?** It outperformed the logistic baseline on the chosen test metrics while supporting TreeSHAP explanations.
+- **Why expected loss?** A limited review team should prioritize probability multiplied by claim amount, not probability alone.
+- **Why no LLM by default?** Local TF-IDF and templates are reproducible, cheap and offline; evidence gaps trigger abstention.
+- **What would change for production?** Real adjudication labels, payer-specific policies, independent evaluation, PHI controls, audit logging, monitoring, human workflow integration and formal validation.
+
+### 10-minute deep dives
+1. Data grain, SEGMENT handling, payment-amount caveats and synthetic fields.
+2. Time split, leakage-safe provider history and dbt tests.
+3. Baselines, calibration, ablation and oracle ceiling.
+4. Expected-loss ranking, review-capacity assumptions and sensitivity.
+5. Retrieval grounding, cite-or-abstain behavior and evaluation independence.
+6. API validation, demo bundle, Docker, CI and operational limitations.
+
+## Resume bullets
+
+- Built an end-to-end healthcare claims analytics prototype on 5.07M cleaned CMS DE-SynPUF claims, covering ingestion, simulated-label generation, BigQuery/dbt feature engineering, modeling and decision support.
+- Developed a leakage-aware LightGBM pipeline with chronological validation, provider-history features, SHAP explanations and calibration checks; achieved 0.783 ROC-AUC and 0.497 PR-AUC on a synthetic-label holdout.
+- Implemented expected-loss claim prioritization that captured about 90% of simulated denied dollars in the top 10% of claims, versus about 72% for probability-only ranking under documented assumptions.
+- Delivered FastAPI scoring endpoints, a multi-page Streamlit application, offline evidence-grounded appeal drafting, Docker packaging and GitHub Actions CI with passing test and container smoke-test jobs.
+
+## LinkedIn project post
+
+I built a Claim Denial Intelligence Engine: an end-to-end analytics prototype for prioritizing healthcare claims before submission.
+
+The system combines:
+- A leakage-aware feature pipeline with BigQuery and dbt
+- Logistic regression and LightGBM model comparison
+- SHAP-based explanations and calibration checks
+- Expected-loss ranking to prioritize financial exposure
+- Root-cause analysis, what-if scenarios and an evidence-grounded appeal copilot
+- FastAPI, Streamlit, Docker and GitHub Actions CI
+
+One result stood out: in the synthetic-label test set, ranking by expected loss captured about 90% of denied dollars in the top 10% of claims, compared with about 72% when ranking by probability alone.
+
+Important caveat: the public DE-SynPUF data is synthetic, and denial labels plus some submission fields are simulated. These results demonstrate the workflow and methodology, not real-payer performance.
+
+The biggest learning was that a useful analytics product needs more than a model: data quality, leakage controls, explainability, business assumptions, evidence and operational reliability all matter.
+
+Repository: https://github.com/gurusumiran25/claim-denial-intelligence-engine
+
+## Lessons learned
+
+1. Profile raw data before deciding its grain. The carrier files were already claim-level with wide service-line columns.
+2. Keep labels separate from features. Simulator internals and denial reason codes never belong in the model input.
+3. Use time-based splits for workflows that predict future events.
+4. Historical provider features need both a lookback window and a feedback lag.
+5. Accuracy is not the business objective when reviewers have limited capacity; evaluate dollars captured at top-k.
+6. Calibration, ranking quality and business value answer different questions.
+7. A retrieval system should expose sources and abstain when evidence is weak.
+8. CI must test the shipped container, not only the Python source environment.
+9. Document assumptions beside metrics. A strong number without its data-generating process is misleading.
+10. The largest remaining credibility improvement is independent validation on real adjudicated payer data, not adding a more complex model.
