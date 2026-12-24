@@ -61,10 +61,19 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Capture all Streamlit pages
         run: python scripts/capture_app_screenshots.py
+      - name: Record captioned portfolio walkthrough
+        run: python scripts/record_app_demo.py
       - name: Upload portfolio screenshots
         uses: actions/upload-artifact@v4
         with:
           name: claim-denial-engine-screenshots
           path: artifacts/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload demo video
+        uses: actions/upload-artifact@v4
+        with:
+          name: claim-denial-engine-demo-video
+          path: artifacts/demo/claim-denial-engine-walkthrough.webm
           if-no-files-found: error
           retention-days: 30
