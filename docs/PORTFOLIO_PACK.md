@@ -27,13 +27,13 @@ Claim Denial Intelligence Engine is a pre-submission decision-support prototype.
 - 5,072,824 cleaned claim rows from public CMS DE-SynPUF Sample 1.
 - LightGBM test ROC-AUC 0.783 and PR-AUC 0.497 on a chronological holdout.
 - Expected-loss ranking captures about 90% of denied dollars in the top 10% of the test queue, compared with about 72% for probability-only ranking.
-- 48 dbt tests, including leakage checks; the latest green GitHub Actions run passed **84 automated tests**.
+- 48 dbt tests, including leakage checks; GitHub Actions run #66 passed **84 pytest tests (3 skipped)**, Ruff lint/format checks, Docker build/API smoke test, and a DuckDB/dbt fixture build.
 
 ### Trust and limitations
 Denial labels, filing lag and authorization status are simulated. DE-SynPUF is synthetic. Results show recovery of patterns in this simulator, not real-payer performance. Policy notes are summaries, and the appeal copilot is a drafting aid—not a submission system or legal/clinical authority. A human must verify current payer policy and all supporting records.
 
 ### Current delivery
-FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging and GitHub Actions CI. The latest CI run passed 84 tests, the Docker build and API smoke test, and DuckDB/dbt profile parsing. See the README and model card for reproducibility and technical detail.
+FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging and GitHub Actions CI. GitHub Actions run #66 passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, and a DuckDB/dbt build using synthetic fixtures. See the README and model card for reproducibility and technical detail.
 
 ## Three-minute demo script
 
@@ -56,7 +56,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 "This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
 
 **2:45–3:00 — Engineering close**
-"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. The latest GitHub Actions run passed 84 tests, Ruff checks, the Docker build and API smoke test, and DuckDB/dbt profile parsing. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. GitHub Actions run #66 passed 84 pytest tests (3 skipped), Ruff checks, the Docker build and API smoke test, and a DuckDB/dbt build using synthetic fixtures. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
 
 ## Interview Q&A
 
