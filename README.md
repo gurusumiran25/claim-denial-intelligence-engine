@@ -10,7 +10,7 @@
 
 ## Product walkthrough
 
-The Streamlit application has six pages:
+The Streamlit application has seven pages:
 
 1. **Overview** — model, portfolio and operational summary.
 2. **Risk queue** — prioritized claims, expected loss, explanations and corrective what-if analysis.
@@ -18,8 +18,9 @@ The Streamlit application has six pages:
 4. **Model and drift** — validation metrics, calibration, feature drivers and drift monitoring.
 5. **ROI simulator** — review-capacity and expected-value scenarios.
 6. **Appeal copilot** — policy-note retrieval, evidence checks and guarded draft generation.
+7. **Ask the project** — offline TF-IDF retrieval over project documentation, with source sections and cite-or-abstain behavior.
 
-The FastAPI service exposes `/health`, `/model`, `/predict`, `/whatif` and `/rank`. The committed `demo/` bundle supports an offline-first local demo without cloud credentials or API keys.
+The FastAPI service exposes `/health`, `/model`, `/predict`, `/whatif` and `/rank`. The committed `demo/` bundle supports an offline-first local demo without cloud credentials or API keys. The Ask the Project page searches the repository's Markdown documentation locally and does not require an LLM or network access.
 
 ## Results
 
@@ -128,9 +129,10 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, en
 | `src/training/` | Feature export, model training and evaluation |
 | `src/analysis/` | Root-cause and financial concentration analysis |
 | `src/rag/` | Offline policy retrieval, evidence checks and appeal drafting |
+| `src/project_assistant.py` | Evidence-first Q&A over the project's Markdown documentation |
 | `src/serving/` | FastAPI, demo bundle and API benchmark |
 | `src/monitoring/` | Drift and monitoring logic |
-| `app/` | Six-page Streamlit application |
+| `app/` | Seven-page Streamlit application, including Ask the Project |
 | `demo/` | Small committed offline sample and model bundle |
 | `docs/` | Architecture, decisions, model card, data dictionary and runbook |
 | `reports/` | Evaluation tables, figures and generated findings |
@@ -146,7 +148,7 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, en
 
 ## Project status
 
-Core data engineering, modeling, root-cause analysis, offline copilot, API, Streamlit application and Docker packaging are implemented. Final launch work includes CI verification, final screenshots/demo recording, product brief and interview documentation. See [project log](docs/PROJECT_LOG.md) for implementation history and known decisions.
+Core data engineering, modeling, root-cause analysis, offline appeal copilot, API, seven-page Streamlit application, documentation Q&A, Docker packaging and CI are implemented. GitHub Actions test and Docker jobs pass. Remaining work is mainly a local DuckDB feature-engineering path promised by ADR-014, a recorded demo with final screenshots, and independent validation on real adjudicated claims before any operational use. See [project log](docs/PROJECT_LOG.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
 
 ## License and author
 
