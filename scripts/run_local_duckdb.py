@@ -10,6 +10,7 @@ No BigQuery project, credentials, or network warehouse is required.
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -50,7 +51,8 @@ def load_sources(parquet_dir: Path, db_path: Path) -> dict[str, int]:
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
     counts: dict[str, int] = {}
-    with duckdb.connect(str(db_path)) as connection:
+    connection = duckdb.connect(str(db_path))
+    try:
         connection.execute("create schema if not exists claims_dw")
         for name in TABLES:
             source = (parquet_dir / f"{name}.parquet").resolve()
@@ -62,6 +64,8 @@ def load_sources(parquet_dir: Path, db_path: Path) -> dict[str, int]:
             counts[name] = connection.execute(
                 f"select count(*) from claims_dw.{name}"
             ).fetchone()[0]
+    finally:
+        connection.close()
     return counts
 
 
@@ -77,11 +81,29 @@ def build_features(db_path: Path) -> None:
         "--target",
         "duckdb",
     ]
-    import os
-
     env = os.environ.copy()
     env["CLAIM_DENIAL_DUCKDB_PATH"] = str(db_path.resolve())
     subprocess.run(command, cwd=ROOT, env=env, check=True)
+
+
+def report_results(db_path: Path) -> None:
+    """Print the resulting feature count and chronological split sizes."""
+    connection = duckdb.connect(str(db_path), read_only=True)
+    try:
+        count = connection.execute(
+            "select count(*) from main.fct_claim_features"
+        ).fetchone()[0]
+        splits = connection.execute(
+            "select split, count(*) from main.fct_claim_features "
+            "group by split order by split"
+        ).fetchall()
+    finally:
+        connection.close()
+
+    print(f"Built main.fct_claim_features: {count:,} rows")
+    print("Split counts:")
+    for split, rows in splits:
+        print(f"  {split}: {rows:,}")
 
 
 def main() -> None:
@@ -103,15 +125,7 @@ def main() -> None:
         print(f"  claims_dw.{name}: {count:,} rows")
 
     build_features(args.db_path)
-    with duckdb.connect(str(args.db_path), read_only=True) as connection:
-        count = connection.execute("select count(*) from main.fct_claim_features").fetchone()[0]
-        splits = connection.execute(
-            "select split, count(*) from main.fct_claim_features group by split order by split"
-        ).fetchall()
-    print(f"Built main.fct_claim_features: {count:,} rows")
-    print("Split counts:")
-    for split, rows in splits:
-        print(f"  {split}: {rows:,}")
+    report_results(args.db_path)
 
 
 if __name__ == "__main__":
