@@ -71,6 +71,7 @@ def test_unknown_coverage_does_not_trigger_inactive_rule():
     labeled = simulate(df, target_rate=0.10)
     assert labeled.attrs["trigger_counts"]["coverage_inactive"] == 0
 
+
 def test_print_report_handles_unknown_coverage(tmp_path, capsys):
     df = add_submission_fields(make_claims(500))
     df["coverage_active"] = pd.Series(pd.NA, index=df.index, dtype="boolean")
@@ -79,6 +80,7 @@ def test_print_report_handles_unknown_coverage(tmp_path, capsys):
     output = capsys.readouterr().out
     assert "coverage unknown: 100.00%" in output
     assert "coverage inactive: 0.00%" in output
+
 
 def test_roc_auc_helper():
     y = np.array([0, 0, 0, 1, 1, 1])
