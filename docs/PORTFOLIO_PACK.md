@@ -126,3 +126,15 @@ Repository: https://github.com/gurusumiran25/claim-denial-intelligence-engine
 8. CI must test the shipped container, not only the Python source environment.
 9. Document assumptions beside metrics. A strong number without its data-generating process is misleading.
 10. The largest remaining credibility improvement is independent validation on real adjudicated payer data, not adding a more complex model.
+
+
+## Live deployment verification — 25 Dec 2026
+
+The project owner deployed and manually verified both Render services as Live:
+
+- Streamlit application: https://claim-denial-engine-app.onrender.com
+- FastAPI service: https://claim-denial-engine-api.onrender.com
+
+The Project Assistant initially failed because the container image did not include its Markdown documentation corpus. The Dockerfile was corrected to copy `README.md` and `docs/`, and `.dockerignore` was corrected so documentation is included in the Docker build context. GitHub Actions CI #122 passed on commit `594c707` (test, Docker/API smoke, DuckDB/dbt fixture integration, screenshots and demo recording). The project owner then confirmed that the deployed Project Assistant works.
+
+This establishes a working portfolio deployment, not production validation. Denial labels remain simulated and CMS DE-SynPUF is synthetic. Real adjudicated-payer validation, security/privacy review, durable feedback storage, production monitoring and operational governance remain outside the verified scope.
