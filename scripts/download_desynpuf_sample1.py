@@ -1,7 +1,8 @@
-"""Download and extract the seven CMS DE-SynPUF Sample 1 source files.
+"""Download the seven retrievable CMS DE-SynPUF Sample 1 source files.
 
-CMS hosts the beneficiary, inpatient and outpatient ZIPs on cms.gov, while
-carrier ZIPs are hosted on downloads.cms.gov. Raw data remain gitignored.
+CMS currently links the 2010 Sample 1 beneficiary file to Sample 20; this
+script deliberately does not mix that mismatched file into Sample 1. Raw data
+remain gitignored. PDE is downloaded for completeness but is not a model input.
 """
 from __future__ import annotations
 
@@ -24,9 +25,6 @@ FILES = {
     "DE1_0_2009_Beneficiary_Summary_File_Sample_1.csv": (
         CMS_DOWNLOADS + "DE1_0_2009_Beneficiary_Summary_File_Sample_1.zip"
     ),
-    "DE1_0_2010_Beneficiary_Summary_File_Sample_1.csv": (
-        CMS_DOWNLOADS + "DE1_0_2010_Beneficiary_Summary_File_Sample_1.zip"
-    ),
     "DE1_0_2008_to_2010_Inpatient_Claims_Sample_1.csv": (
         CMS_DOWNLOADS + "DE1_0_2008_to_2010_Inpatient_Claims_Sample_1.zip"
     ),
@@ -40,6 +38,10 @@ FILES = {
     "DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.csv": (
         "https://downloads.cms.gov/files/"
         "DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip"
+    ),
+    "DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_1.csv": (
+        "https://downloads.cms.gov/files/"
+        "DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_1.zip"
     ),
 }
 
@@ -86,7 +88,11 @@ def main() -> None:
     missing = [name for name in FILES if not (RAW / name).is_file()]
     if missing:
         raise FileNotFoundError(f"Missing required CMS CSVs: {missing}")
-    print(f"Verified all {len(FILES)} CMS Sample 1 CSV inputs.")
+    print(
+        f"Verified {len(FILES)} retrievable CMS Sample 1 CSV inputs. "
+        "CMS does not currently expose the 2010 Sample 1 beneficiary file; "
+        "the download page links to Sample 20, which is intentionally excluded."
+    )
 
 
 if __name__ == "__main__":
