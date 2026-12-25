@@ -2,7 +2,14 @@
 
 This pack is written for a portfolio walkthrough and interviews. Keep the synthetic-data caveat visible whenever quoting model results.
 
-## Latest full-data verification (25 Dec 2026)\n\n- CI run #96 passed all four jobs: 84 pytest passed, 3 skipped; Ruff, Docker/API smoke test, DuckDB/dbt fixture integration, screenshots and silent captioned walkthrough all passed.\n- Full CMS DuckDB run #6 completed and uploaded a 606 MB artifact. Manifest counts: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows.\n- CMS currently exposes seven retrievable Sample 1 CSVs. The 2010 Sample 1 beneficiary file is unavailable; Sample 20 was not mixed into Sample 1. Claims without a matching beneficiary-year record must have unknown coverage, not inactive coverage. A correctness fix and rerun are underway to enforce this distinction.\n\n## One-page product brief
+## Latest full-data verification (25 Dec 2026)
+
+- Latest CI run #107 passed: 87 pytest passed, 3 skipped; Ruff, Docker/API smoke, DuckDB/dbt fixture integration, screenshots and silent captioned walkthrough all passed.
+- Full CMS DuckDB run #10 passed and uploaded a 602 MB artifact: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Artifact expires 8 Jan 2027.
+- Coverage semantics are now explicit: 55.87% unknown, 0.45% known inactive and 1.03% inactive among known-coverage claims. Unknown coverage is NULL and does not trigger the inactive-coverage denial rule.
+- CMS currently exposes seven retrievable Sample 1 CSVs. The 2010 Sample 1 beneficiary file is unavailable; Sample 20 was not mixed into Sample 1.
+
+## One-page product brief
 
 ### Problem
 Revenue-cycle teams have limited pre-submission review capacity. A queue sorted only by denial probability can miss expensive claims, and reviewers need explanations and a defensible next action.
@@ -24,16 +31,16 @@ Claim Denial Intelligence Engine is a pre-submission decision-support prototype.
 6. Ask the offline project assistant to retrieve explanations from the project's own documentation.
 
 ### Evidence from this prototype
-- 5,072,824 cleaned claim rows from public CMS DE-SynPUF Sample 1.
+- 5,073,307 cleaned claim rows from public CMS DE-SynPUF Sample 1 (full-data DuckDB build).
 - LightGBM test ROC-AUC 0.783 and PR-AUC 0.497 on a chronological holdout.
 - Expected-loss ranking captures about 90% of denied dollars in the top 10% of the test queue, compared with about 72% for probability-only ranking.
-- 48 dbt tests, including leakage checks; GitHub Actions run #85 passed **84 pytest tests (3 skipped)**, Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, automated seven-page screenshot capture/upload, and captioned browser-video recording/upload.
+- 48 dbt tests, including leakage checks; GitHub Actions run #107 passed **87 pytest tests (3 skipped)**, Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, automated seven-page screenshot capture/upload, and captioned browser-video recording/upload.
 
 ### Trust and limitations
 Denial labels, filing lag and authorization status are simulated. DE-SynPUF is synthetic. Results show recovery of patterns in this simulator, not real-payer performance. Policy notes are summaries, and the appeal copilot is a drafting aid—not a submission system or legal/clinical authority. A human must verify current payer policy and all supporting records.
 
 ### Current delivery
-FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. GitHub Actions run #85 passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, screenshot capture/upload, and a silent captioned browser walkthrough recording. The artifacts `claim-denial-engine-screenshots` and `claim-denial-engine-demo-video` are available from the run for 30 days. See the README and model card for reproducibility and technical detail.
+FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. GitHub Actions run #107 passed 87 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture build, screenshot capture/upload, and a silent captioned browser walkthrough recording. The artifacts `claim-denial-engine-screenshots` and `claim-denial-engine-demo-video` are available from the run for 30 days. See the README and model card for reproducibility and technical detail.
 
 ## Three-minute demo script
 
@@ -56,7 +63,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 "This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
 
 **2:45–3:00 — Engineering close**
-"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. GitHub Actions run #85 passed 84 pytest tests (3 skipped), Ruff checks, the Docker build and API smoke test, a DuckDB/dbt build using synthetic fixtures, automated screenshots of all seven app pages, and a silent captioned browser walkthrough recording. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. GitHub Actions run #107 passed 87 pytest tests (3 skipped), Ruff checks, the Docker build and API smoke test, a DuckDB/dbt build using synthetic fixtures, automated screenshots of all seven app pages, and a silent captioned browser walkthrough recording. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
 
 ## Interview Q&A
 
