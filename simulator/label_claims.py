@@ -105,7 +105,14 @@ def print_report(labeled: pd.DataFrame, out: Path) -> None:
     print(f"auth required: {labeled['auth_required'].mean():.2%}")
     missing_auth = (labeled["auth_required"] & ~labeled["auth_on_file"]).mean()
     print(f"authorization missing: {missing_auth:.2%}")
-    print(f"coverage inactive: {(~labeled['coverage_active']).mean():.2%}")
+    coverage = labeled["coverage_active"].astype("boolean")
+    known_coverage = coverage.notna()
+    inactive_count = int(coverage.eq(False).sum())
+    unknown_count = int((~known_coverage).sum())
+    print(f"coverage inactive: {inactive_count / n:.2%} of all claims")
+    print(f"coverage unknown: {unknown_count / n:.2%} of all claims")
+    if known_coverage.any():
+        print(f"coverage inactive among known: {inactive_count / int(known_coverage.sum()):.2%}")
     print("\nclaims triggering each rule (share of all claims):")
     for name, count in labeled.attrs["trigger_counts"].items():
         print(f"  {name:<26}{count:>10,}  {count / n:>8.2%}")
