@@ -2,7 +2,7 @@
 
 This pack is written for a portfolio walkthrough and interviews. Keep the synthetic-data caveat visible whenever quoting model results.
 
-## One-page product brief
+## Latest full-data verification (25 Dec 2026)\n\n- CI run #96 passed all four jobs: 84 pytest passed, 3 skipped; Ruff, Docker/API smoke test, DuckDB/dbt fixture integration, screenshots and silent captioned walkthrough all passed.\n- Full CMS DuckDB run #6 completed and uploaded a 606 MB artifact. Manifest counts: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows.\n- CMS currently exposes seven retrievable Sample 1 CSVs. The 2010 Sample 1 beneficiary file is unavailable; Sample 20 was not mixed into Sample 1. Claims without a matching beneficiary-year record must have unknown coverage, not inactive coverage. A correctness fix and rerun are underway to enforce this distinction.\n\n## One-page product brief
 
 ### Problem
 Revenue-cycle teams have limited pre-submission review capacity. A queue sorted only by denial probability can miss expensive claims, and reviewers need explanations and a defensible next action.
