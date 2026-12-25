@@ -229,3 +229,12 @@ At each milestone the log gets an appended block (a short entry for the findings
   - Both are retained by GitHub Actions for 30 days and can be downloaded from run #85.
 - **Verification:** the recording step and both artifact-upload steps completed successfully. This is an automated visual walkthrough, not a narrated presentation.
 - **Remaining project-owned work:** full-data local DuckDB build against the original Parquet/CSV source files. Narration can be added later if a spoken portfolio video is preferred. Independent adjudicated-payer validation remains a separate prerequisite for real-world performance claims.
+
+
+## Update 25 Dec 2026: full CMS Sample 1 DuckDB build verified
+- CI run #96 passed all four jobs on commit `a090d29`: 84 pytest passed, 3 skipped; Ruff lint/format, Docker build/API smoke test, DuckDB/dbt fixture integration, screenshot capture and silent captioned walkthrough passed.
+- Full CMS workflow run #6 completed successfully. Its manifest reports **5,073,307** rows in `claims_unified`, **5,073,307** simulated labels and **5,073,307** dbt feature rows. Split counts: train 3,844,016; valid 808,694; test 420,597. A 606,079,715-byte artifact was uploaded with the manifest, Parquet files and DuckDB database (expires 8 Jan 2027).
+- The artifact's raw-file manifest confirms seven retrievable Sample 1 CSVs: beneficiary files for 2008 and 2009, inpatient/outpatient, carrier 1A/1B and PDE. The 2010 Sample 1 beneficiary file is unavailable; the CMS page points to Sample 20, which is deliberately excluded.
+- Code review found that the missing beneficiary-year case was described as unknown but was encoded as `coverage_active = false`. This could mislabel unavailable evidence as inactive coverage. Fixed ingestion to preserve missing beneficiary-year coverage as nullable/unknown and added a regression test for a missing 2010 beneficiary file.
+- Follow-up CI runs #97–#99 and full-data run #7 were triggered by the correction and documentation updates. Their final results are pending at this log entry.
+- Synthetic labels and DE-SynPUF's synthetic nature remain material limitations. Independent validation on adjudicated payer claims is required before any real-world performance claim.
