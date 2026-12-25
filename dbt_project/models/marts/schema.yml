@@ -58,8 +58,10 @@ models:
       - name: sex
         description: Member sex code. Role feature.
       - name: coverage_active
-        description: 1 when the member had coverage on the service date (from beneficiary files). Role feature.
-        tests: [not_null]
+        description: >
+          Nullable coverage indicator. True/false when a matching beneficiary-year record exists;
+          null when the corresponding beneficiary-year source file is unavailable or the member
+          is absent. Unknown coverage must not be interpreted as inactive.
       - name: chronic_count_prior_year
         description: Chronic conditions in the previous calendar year; null for 2008 claims. Role feature.
       - name: member_claims_prior_90d
