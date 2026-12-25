@@ -249,3 +249,15 @@ At each milestone the log gets an appended block (a short entry for the findings
 - Artifact: 602,050,576 bytes (~602 MB), artifact ID `17844669963`, expires 8 Jan 2027.
 - Correction history: nullable coverage was propagated through ingestion, simulator rule triggering, simulator reporting and dbt schema tests. Regression tests assert unknown coverage does not trigger inactive coverage and reporting handles all-unknown input.
 - CMS source constraint remains: seven retrievable Sample 1 files; the 2010 Sample 1 beneficiary file is unavailable and Sample 20 was not substituted.
+
+
+## 10. Render deployment and Project Assistant verification — 25 Dec 2026
+
+- Both Render services were deployed from the GitHub repository and confirmed **Live** by the project owner:
+  - Streamlit: https://claim-denial-engine-app.onrender.com
+  - FastAPI: https://claim-denial-engine-api.onrender.com
+- Startup command issue was resolved by using Python module invocation in the Render service start commands. The successful Streamlit deployment log showed Uvicorn starting on the Render-provided port and Streamlit reporting that the app was live. FastAPI's Render dashboard showed the service Live on commit `ea60263`.
+- A live Project Assistant error was traced to missing documentation in the Docker image: `README.md` was not copied and `.dockerignore` excluded `docs/`. The Dockerfile now copies both sources and `.dockerignore` permits docs in the build context.
+- The fix was verified by CI #122 on commit `594c707`: test, screenshots/demo recording, DuckDB/dbt fixture integration, and Docker build/API smoke-test jobs all passed. CI #121 failed on the intermediate commit before the `.dockerignore` correction; CI #122 is the succeeding verification.
+- The project owner subsequently refreshed and tested the deployed Project Assistant and confirmed that it works.
+- Remaining limitations: the denial labels are simulated and the CMS DE-SynPUF source is synthetic. Real adjudicated-payer validation, security/privacy review, production-grade persistence/monitoring and operational governance remain future requirements before real-world use.
