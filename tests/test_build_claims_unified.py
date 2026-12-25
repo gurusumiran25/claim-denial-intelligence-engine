@@ -159,9 +159,18 @@ def test_coverage_logic(built):
     assert bool(df.loc["I1", "coverage_active"]) is True
     assert bool(df.loc["I2", "coverage_active"]) is True  # Part A months > 0
     assert bool(df.loc["O1", "coverage_active"]) is False  # Part B months = 0
-    assert bool(df.loc["O2", "coverage_active"]) is False  # member not in beneficiary files
+    assert pd.isna(df.loc["O2", "coverage_active"])  # missing member record means unknown
     assert bool(df.loc["C1", "coverage_active"]) is True
     assert bool(df.loc["C2", "coverage_active"]) is False  # claim after death date
+
+
+def test_missing_beneficiary_year_is_unknown(raw: Path, tmp_path: Path):
+    (raw / "DE1_0_2010_Beneficiary_Summary_File_Sample_1.csv").unlink()
+    out = tmp_path / "claims_missing_2010_bene.parquet"
+    build(raw, out)
+    df = pd.read_parquet(out).set_index("claim_id")
+    assert pd.isna(df.loc["C4", "coverage_active"])
+    assert bool(df.loc["C1", "coverage_active"]) is True
 
 
 def test_age_and_schema(built):
