@@ -20,7 +20,7 @@ uvicorn src.serving.api:app --port 8000
 Or with Docker: `docker compose up --build` (app on 8501, API on 8000).
 
 ## Rebuild everything from the raw files
-1. Put the 7 DE-SynPUF CSV files in `data/raw/desynpuf/` (see `docs/data_sources.md`).
+1. Put the 7 retrievable DE-SynPUF Sample 1 CSV files in `data/raw/desynpuf/` (see `docs/data_sources.md`). The 2010 Sample 1 beneficiary file is currently unavailable from CMS; do not substitute the Sample 20 file. Claims for a year without a matching beneficiary-year record must retain unknown coverage (`NULL`), not be classified as inactive.
 2. `python -m ingestion.build_claims_unified` builds `data/processed/claims_unified.parquet`.
 3. `python -m simulator.label_claims` builds `data/processed/claim_labels.parquet`.
 4. Features: use either the BigQuery path (`python -m ingestion.export_for_bigquery`, `bq load` three tables, `dbt build`, `python -m src.training.export_features`) or the local DuckDB path below.
@@ -49,7 +49,7 @@ This runs the existing dbt models and their SQL tests against DuckDB, without Bi
 
 1. Use the Python 3.11+ project environment and install the optional adapter:
    `pip install -r requirements-duckdb.txt`
-2. Ensure the cleaned Parquet files exist at `data/processed/claims_unified.parquet` and `data/processed/claim_labels.parquet`, and the three beneficiary CSVs are in `data/raw/desynpuf/`.
+2. Ensure the cleaned Parquet files exist at `data/processed/claims_unified.parquet` and `data/processed/claim_labels.parquet`, and the available 2008 and 2009 beneficiary CSVs are in `data/raw/desynpuf/`. The unavailable 2010 beneficiary year remains unknown for coverage.
 3. From the repository root, run:
    `python -m scripts.run_local_duckdb`
 4. The runner exports source Parquet files to `data/local/parquet/`, loads `claims_dw` tables into `data/local/claims.duckdb`, and invokes `dbt build` with the DuckDB profile. It prints feature row counts and the train/valid/test split counts.
@@ -59,7 +59,7 @@ The local runner uses the same dbt models and data tests as the BigQuery path. T
 
 ## Automated full-data CMS Sample 1 build (GitHub Actions)
 
-The repository includes a manually triggered workflow at **Actions → Full CMS DE-SynPUF DuckDB Build → Run workflow**. It downloads the seven required Sample 1 ZIPs from the CMS download host, validates and extracts their CSVs into the gitignored raw-data directory, builds the unified claims and deterministic simulated denial labels, then runs the same DuckDB/dbt feature pipeline described above.
+The repository includes a manually triggered workflow at **Actions → Full CMS DE-SynPUF DuckDB Build → Run workflow**. It downloads the seven currently retrievable Sample 1 ZIPs from the CMS download hosts, validates and extracts their CSVs into the gitignored raw-data directory, builds the unified claims and deterministic simulated denial labels, then runs the same DuckDB/dbt feature pipeline described above.
 
 The run can take several hours and depends on GitHub-hosted runner disk and memory limits. It uploads a 14-day artifact containing the build manifest, processed Parquet files, and DuckDB database. A successful run is the evidence required before marking the full-data path as verified; the regular CI DuckDB fixture tests do not substitute for it.
 
