@@ -76,9 +76,14 @@ def build_bene_year(raw: Path) -> pd.DataFrame:
     parts = []
     for year in YEARS:
         path = raw / f"DE1_0_{year}_Beneficiary_Summary_File_Sample_1.csv"
+        if not path.is_file():
+            print(f"Beneficiary file unavailable for {year}; omitting that member-year slice.")
+            continue
         df = pd.read_csv(path, usecols=list(BENE_RENAME), dtype=str).rename(columns=BENE_RENAME)
         df.insert(1, "year", year)
         parts.append(df)
+    if not parts:
+        raise FileNotFoundError(f"No beneficiary summary CSVs found in {raw}")
     df = pd.concat(parts, ignore_index=True)
     for c in DATE_COLS:
         df[c] = pd.to_datetime(df[c], format="%Y%m%d", errors="coerce")
