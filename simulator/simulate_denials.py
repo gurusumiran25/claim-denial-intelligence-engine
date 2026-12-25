@@ -61,7 +61,9 @@ def _trigger_matrix(df: pd.DataFrame, cfg: dict, rng: np.random.Generator) -> pd
     known_procedure = df["procedure_code"].astype(str) != "UNKNOWN"
     t["duplicate_claim"] = df.duplicated(subset=dup_key, keep="first") & known_procedure.to_numpy()
 
-    t["coverage_inactive"] = ~df["coverage_active"].astype(bool)
+    # Unknown coverage is not evidence of inactive coverage and must not trigger this rule.
+    coverage_active = df["coverage_active"].astype("boolean")
+    t["coverage_inactive"] = coverage_active.eq(False).fillna(False)
 
     q = rules["high_amount_review"]["params"]["amount_quantile"]
     cutoff = df.groupby("claim_type", observed=True)["amount"].transform(lambda s: s.quantile(q))
