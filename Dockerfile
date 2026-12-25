@@ -19,6 +19,9 @@ COPY app ./app
 COPY knowledge ./knowledge
 COPY demo ./demo
 COPY .streamlit ./.streamlit
+# The Project Assistant indexes these committed Markdown sources at runtime.
+COPY README.md ./README.md
+COPY docs ./docs
 
 ENV APP_DATA_DIR=/app/demo \
     MODELS_DIR=/app/demo/model \
