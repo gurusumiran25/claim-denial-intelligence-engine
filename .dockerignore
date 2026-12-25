@@ -9,8 +9,6 @@ __pycache__
 data
 models
 reports
-docs
-tests
 scripts
 notebooks
 dbt_project
