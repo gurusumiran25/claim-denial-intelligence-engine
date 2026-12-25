@@ -5,12 +5,12 @@ Running record of what was built, what was found, what was decided and what went
 - **Owner:** M Guru Sumiran
 - **Repo:** github.com/gurusumiran25/claim-denial-intelligence-engine
 - **Started:** 24 Oct 2026
-- **Last updated:** 24 Dec 2026
+- **Last updated:** 25 Dec 2026
 - **Overall progress:** core implementation and launch documentation substantially complete; see the current status table below.
 
 ## 1. Status
 
-**Current delivery state (24 Dec 2026):** core application and engineering implementation are complete. Latest verified CI run #85 is green on commit `eecb6c4`. The run passed 84 pytest tests (3 skipped), Ruff lint/format checks, Docker build/API smoke test, DuckDB/dbt synthetic-fixture integration, automated screenshot capture/upload for the seven-page Streamlit app, and automated recording/upload of a silent captioned walkthrough. Remaining project-owned work is a full local DuckDB data build against original source files; a narrated voiceover is optional. Real adjudicated-payer validation is outside this synthetic portfolio build and is required before any real-world performance claim.
+**Current delivery state (25 Dec 2026):** the full CMS Sample 1 DuckDB build is now green (run #10, commit `8810480`) and the latest CI is green (run #107, commit `f9c4f49`). CI passed 87 pytest tests (3 skipped), Ruff lint/format, Docker/API smoke, DuckDB/dbt fixture integration and automated app screenshots/walkthrough jobs. The full-data run built 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows; its 602,050,576-byte artifact is retained through 8 Jan 2027. Coverage is nullable: 55.87% unknown, 0.45% known inactive, and 1.03% inactive among known-coverage claims. Unknown coverage is not treated as inactive. The full build is complete; real adjudicated-payer validation remains outside this synthetic portfolio build and is required before any real-world performance claim.
 
 | Phase | Status |
 |---|---|
@@ -238,3 +238,14 @@ At each milestone the log gets an appended block (a short entry for the findings
 - Code review found that the missing beneficiary-year case was described as unknown but was encoded as `coverage_active = false`. This could mislabel unavailable evidence as inactive coverage. Fixed ingestion to preserve missing beneficiary-year coverage as nullable/unknown and added a regression test for a missing 2010 beneficiary file.
 - Follow-up CI runs #97–#99 and full-data run #7 were triggered by the correction and documentation updates. Their final results are pending at this log entry.
 - Synthetic labels and DE-SynPUF's synthetic nature remain material limitations. Independent validation on adjudicated payer claims is required before any real-world performance claim.
+
+
+## 9. Full-data DuckDB milestone — 25 Dec 2026
+
+- Full CMS DE-SynPUF Sample 1 DuckDB build #10 passed on commit `8810480`: [GitHub Actions run](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/51776388517).
+- Latest CI #107 passed on commit `f9c4f49`: 87 passed, 3 skipped; Ruff lint/format, Docker/API smoke, DuckDB/dbt fixture integration, screenshots and walkthrough jobs passed: [GitHub Actions run](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/51776392033).
+- Full data counts: 5,600,068 raw rows; 5,073,307 kept claims; 5,073,307 simulated labels; 5,073,307 dbt feature rows.
+- Coverage semantics: 55.87% unknown, 0.45% known inactive; inactive among known coverage is 1.03%. Missing beneficiary-year evidence remains NULL and cannot trigger the inactive-coverage denial rule.
+- Artifact: 602,050,576 bytes (~602 MB), artifact ID `17844669963`, expires 8 Jan 2027.
+- Correction history: nullable coverage was propagated through ingestion, simulator rule triggering, simulator reporting and dbt schema tests. Regression tests assert unknown coverage does not trigger inactive coverage and reporting handles all-unknown input.
+- CMS source constraint remains: seven retrievable Sample 1 files; the 2010 Sample 1 beneficiary file is unavailable and Sample 20 was not substituted.
