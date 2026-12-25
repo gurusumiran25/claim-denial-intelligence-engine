@@ -206,10 +206,14 @@ def add_member_fields(
     in_file = df["_merge"] == "both"
     months = np.where(df["claim_type"].eq("inpatient"), df["hi_mons"], df["smi_mons"])
     alive = df["death_dt"].isna() | (df["death_dt"] >= df["from_dt"])
-    df["coverage_active"] = (in_file & (months > 0) & alive).to_numpy()
+    # Missing beneficiary-year data means coverage is unknown, not inactive.
+    coverage = pd.Series(pd.NA, index=df.index, dtype="boolean")
+    known = in_file.to_numpy()
+    coverage.loc[known] = (months[known] > 0) & alive.to_numpy()[known]
+    df["coverage_active"] = coverage
     df["age_at_claim"] = (df["from_dt"] - df["birth_dt"]).dt.days / 365.25
     counts["not_in_beneficiary_file"] += int((~in_file).sum())
-    counts["coverage_inactive"] += int((~df["coverage_active"]).sum())
+    counts["coverage_inactive"] += int(coverage.eq(False).sum())
     return df[SCHEMA.names]
 
 
