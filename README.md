@@ -158,3 +158,8 @@ Core application, data engineering, modeling, API, seven-page Streamlit applicat
 See [LICENSE](LICENSE).
 
 **M. Guru Sumiran** · [GitHub](https://github.com/gurusumiran25) · [LinkedIn](https://linkedin.com/in/m-guru-sumiran-2a3a6a291)
+
+
+## Deployment
+
+A Render Blueprint is provided in [`render.yaml`](render.yaml) for separate Streamlit and FastAPI services. Follow the [deployment and verification guide](docs/DEPLOYMENT.md). Deployment requires connecting the repository and approving the Blueprint in your Render account.
