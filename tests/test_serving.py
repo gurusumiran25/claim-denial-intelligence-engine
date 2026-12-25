@@ -96,6 +96,12 @@ def test_health_and_model_endpoints(client):
     assert m["model_version"] == h["model_version"] and len(m["features"]) == 19
 
 
+def test_readiness_requires_loaded_model(client, tmp_path):
+    assert client.get("/ready").status_code == 200
+    with TestClient(create_app(tmp_path / "missing-model")) as c:
+        assert c.get("/ready").status_code == 503
+
+
 def test_predict_endpoint(client):
     r = client.post(
         "/predict", json={"claim_id": "A1", "features": claim(days_to_file=250), "explain": True}
