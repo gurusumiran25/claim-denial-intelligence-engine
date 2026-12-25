@@ -63,7 +63,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 "This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
 
 **2:45–3:00 — Engineering close**
-"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. GitHub Actions run #107 passed 87 pytest tests (3 skipped), Ruff checks, the Docker build and API smoke test, a DuckDB/dbt build using synthetic fixtures, automated screenshots of all seven app pages, and a silent captioned browser walkthrough recording. The next step before real-world use is validation on adjudicated payer data and payer-specific governance."
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. The latest documentation CI runs #123–#125 all passed after the live-deployment and Project Assistant fixes were recorded; CI #122 also passed the corrected Docker build/API smoke test, pytest, Ruff, DuckDB/dbt fixture integration, screenshots and demo recording. The full CMS DuckDB run #10 separately processed 5,073,307 claims, labels and feature rows. The next step before real-world use is independent validation on adjudicated payer data and payer-specific governance."
 
 ## Interview Q&A
 
@@ -89,7 +89,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 
 ## Resume bullets
 
-- Built an end-to-end healthcare claims analytics prototype on 5.07M cleaned CMS DE-SynPUF claims, covering ingestion, simulated-label generation, BigQuery/dbt feature engineering, modeling and decision support.
+- Built an end-to-end healthcare claims analytics prototype on 5.07M cleaned CMS DE-SynPUF claims, covering ingestion, simulated-label generation, DuckDB/dbt feature engineering, modeling and decision support.
 - Developed a leakage-aware LightGBM pipeline with chronological validation, provider-history features, SHAP explanations and calibration checks; achieved 0.783 ROC-AUC and 0.497 PR-AUC on a synthetic-label holdout.
 - Implemented expected-loss claim prioritization that captured about 90% of simulated denied dollars in the top 10% of claims, versus about 72% for probability-only ranking under documented assumptions.
 - Delivered FastAPI scoring endpoints, a multi-page Streamlit application, offline evidence-grounded appeal drafting, Docker packaging and GitHub Actions CI with passing test and container smoke-test jobs.
