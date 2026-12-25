@@ -1,0 +1,36 @@
+# Render Blueprint: deploy the Streamlit UI and FastAPI service separately.
+# Connect this repository in Render via New -> Blueprint, then deploy the plan.
+services:
+  - type: web
+    name: claim-denial-engine-app
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: /bin/sh -c "streamlit run app/streamlit_app.py --server.address=0.0.0.0 --server.port=$PORT --server.headless=true"
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: APP_DATA_DIR
+        value: /app/demo
+      - key: MODELS_DIR
+        value: /app/demo/model
+
+  - type: web
+    name: claim-denial-engine-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: /bin/sh -c "uvicorn src.serving.api:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: APP_DATA_DIR
+        value: /app/demo
+      - key: MODELS_DIR
+        value: /app/demo/model
