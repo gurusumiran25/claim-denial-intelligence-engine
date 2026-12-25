@@ -93,6 +93,9 @@ def load_beneficiaries(raw: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     parts = []
     for year in YEARS:
         path = raw / f"DE1_0_{year}_Beneficiary_Summary_File_Sample_1.csv"
+        if not path.is_file():
+            print(f"Beneficiary file unavailable for {year}; coverage fields will be unknown.")
+            continue
         df = pd.read_csv(path, usecols=cols, dtype=str)
         df["year"] = year
         parts.append(df)
