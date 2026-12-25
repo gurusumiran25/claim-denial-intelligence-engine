@@ -26,7 +26,7 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     dockerCommand: /bin/sh -c "uvicorn src.serving.api:app --host 0.0.0.0 --port $PORT"
-    healthCheckPath: /health
+    healthCheckPath: /ready
     envVars:
       - key: PYTHONUNBUFFERED
         value: "1"
