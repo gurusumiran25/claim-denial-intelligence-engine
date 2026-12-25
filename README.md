@@ -20,7 +20,7 @@ The Streamlit application has seven pages:
 6. **Appeal copilot** — policy-note retrieval, evidence checks and guarded draft generation.
 7. **Ask the project** — offline TF-IDF retrieval over project documentation, with source sections and cite-or-abstain behavior.
 
-The FastAPI service exposes `/health`, `/model`, `/predict`, `/whatif` and `/rank`. The committed `demo/` bundle supports an offline-first local demo without cloud credentials or API keys. The Ask the Project page searches the repository's Markdown documentation locally and does not require an LLM or network access.
+The FastAPI service exposes `/health`, `/ready`, `/model`, `/predict`, `/whatif` and `/rank`. The committed `demo/` bundle supports an offline-first local demo without cloud credentials or API keys. The Ask the Project page searches the repository's Markdown documentation locally and does not require an LLM or network access.
 
 ## Results
 
@@ -151,7 +151,7 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, in
 
 ## Project status
 
-Core application, data engineering, modeling, API, seven-page Streamlit application, offline appeal copilot, Docker packaging and automated demo deliverables are implemented. On 25 Dec 2026, latest CI run #107 passed: **87 pytest passed, 3 skipped**, Ruff lint/format, Docker/API smoke, DuckDB/dbt fixture integration, screenshot and walkthrough jobs. Full CMS DuckDB run #10 also passed: **5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows** were built and uploaded in a 602 MB artifact (available through 8 Jan 2027). Coverage is correctly nullable: 55.87% unknown, 0.45% known inactive, and 1.03% inactive among claims with known coverage. Unknown coverage is not treated as inactive by the simulator. The seven retrievable Sample 1 files include beneficiary data for 2008 and 2009; CMS's 2010 Sample 1 beneficiary file is unavailable and Sample 20 was deliberately not substituted. Denial labels remain simulated, and independent validation on real adjudicated claims is required before any real-world performance claim. See [project log](docs/PROJECT_LOG.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
+Core application, data engineering, modeling, API, seven-page Streamlit application, offline appeal copilot, Docker packaging and automated demo deliverables are implemented. On 25 Dec 2026, CI runs #114–#116 passed after adding model-aware API readiness (`/ready`) and its regression test. The earlier full CI milestone #107 passed **87 pytest tests, with 3 skipped**, plus Ruff lint/format, Docker/API smoke, DuckDB/dbt fixture integration, screenshot and walkthrough jobs. Full CMS DuckDB run #10 also passed: **5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows** were built and uploaded in a 602 MB artifact (available through 8 Jan 2027). Coverage is correctly nullable: 55.87% unknown, 0.45% known inactive, and 1.03% inactive among claims with known coverage. Unknown coverage is not treated as inactive by the simulator. The seven retrievable Sample 1 files include beneficiary data for 2008 and 2009; CMS's 2010 Sample 1 beneficiary file is unavailable and Sample 20 was deliberately not substituted. Denial labels remain simulated, and independent validation on real adjudicated claims is required before any real-world performance claim. See [project log](docs/PROJECT_LOG.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
 
 ## License and author
 
