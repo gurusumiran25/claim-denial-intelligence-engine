@@ -2,6 +2,16 @@ name: Full CMS DE-SynPUF DuckDB Build
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/full-cms-duckdb.yml'
+      - 'scripts/download_desynpuf_sample1.py'
+      - 'ingestion/**'
+      - 'simulator/**'
+      - 'scripts/run_local_duckdb.py'
+      - 'dbt_project/**'
+      - 'requirements*.txt'
 
 permissions:
   contents: read
