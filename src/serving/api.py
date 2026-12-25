@@ -85,6 +85,14 @@ def create_app(models_dir: Path | None = None) -> FastAPI:
             status="ok", model_version=bundle.version, features=len(bundle.features)
         )
 
+    @app.get("/ready")
+    def readiness(request: Request) -> dict:
+        """Return success only when the model bundle is loaded and serving."""
+        bundle = request.app.state.bundle
+        if bundle is None:
+            raise HTTPException(status_code=503, detail="model not loaded")
+        return {"status": "ready", "model_version": bundle.version}
+
     @app.get("/model")
     def model_info(request: Request) -> dict:
         bundle = bundle_of(request)
