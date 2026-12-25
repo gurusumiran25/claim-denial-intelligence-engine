@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from simulator.label_claims import KEEP_COLS, add_submission_fields, roc_auc, run
+from simulator.label_claims import KEEP_COLS, add_submission_fields, print_report, roc_auc, run
 from simulator.simulate_denials import simulate
 
 
@@ -64,6 +64,21 @@ def test_run_writes_label_table(tmp_path):
     assert 0.07 < labels["is_denied"].mean() < 0.13
     assert labels.loc[labels["is_denied"] == 1, "carc_code"].notna().all()
 
+
+def test_unknown_coverage_does_not_trigger_inactive_rule():
+    df = add_submission_fields(make_claims(500))
+    df["coverage_active"] = pd.Series(pd.NA, index=df.index, dtype="boolean")
+    labeled = simulate(df, target_rate=0.10)
+    assert labeled.attrs["trigger_counts"]["coverage_inactive"] == 0
+
+def test_print_report_handles_unknown_coverage(tmp_path, capsys):
+    df = add_submission_fields(make_claims(500))
+    df["coverage_active"] = pd.Series(pd.NA, index=df.index, dtype="boolean")
+    labeled = simulate(df, target_rate=0.10)
+    print_report(labeled, tmp_path / "labels.parquet")
+    output = capsys.readouterr().out
+    assert "coverage unknown: 100.00%" in output
+    assert "coverage inactive: 0.00%" in output
 
 def test_roc_auc_helper():
     y = np.array([0, 0, 0, 1, 1, 1])
