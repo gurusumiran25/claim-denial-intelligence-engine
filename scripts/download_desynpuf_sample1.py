@@ -4,6 +4,7 @@ CMS currently links the 2010 Sample 1 beneficiary file to Sample 20; this
 script deliberately does not mix that mismatched file into Sample 1. Raw data
 remain gitignored. PDE is downloaded for completeness but is not a model input.
 """
+
 from __future__ import annotations
 
 import io
@@ -32,16 +33,13 @@ FILES = {
         CMS_DOWNLOADS + "DE1_0_2008_to_2010_Outpatient_Claims_Sample_1.zip"
     ),
     "DE1_0_2008_to_2010_Carrier_Claims_Sample_1A.csv": (
-        "https://downloads.cms.gov/files/"
-        "DE1_0_2008_to_2010_Carrier_Claims_Sample_11A.csv.zip"
+        "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_11A.csv.zip"
     ),
     "DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.csv": (
-        "https://downloads.cms.gov/files/"
-        "DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip"
+        "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Carrier_Claims_Sample_1B.zip"
     ),
     "DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_1.csv": (
-        "https://downloads.cms.gov/files/"
-        "DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_1.zip"
+        "https://downloads.cms.gov/files/DE1_0_2008_to_2010_Prescription_Drug_Events_Sample_1.zip"
     ),
 }
 
