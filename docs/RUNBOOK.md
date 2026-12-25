@@ -56,3 +56,11 @@ This runs the existing dbt models and their SQL tests against DuckDB, without Bi
 5. To reuse already-exported Parquet files, pass `--skip-export`. To choose another database location, pass `--db-path path/to/file.duckdb`.
 
 The local runner uses the same dbt models and data tests as the BigQuery path. The DuckDB adapter/profile is parsed in CI; a full 5M-row local build still depends on the user having the source Parquet/CSV files locally.
+
+## Automated full-data CMS Sample 1 build (GitHub Actions)
+
+The repository includes a manually triggered workflow at **Actions → Full CMS DE-SynPUF DuckDB Build → Run workflow**. It downloads the seven required Sample 1 ZIPs from the CMS download host, validates and extracts their CSVs into the gitignored raw-data directory, builds the unified claims and deterministic simulated denial labels, then runs the same DuckDB/dbt feature pipeline described above.
+
+The run can take several hours and depends on GitHub-hosted runner disk and memory limits. It uploads a 14-day artifact containing the build manifest, processed Parquet files, and DuckDB database. A successful run is the evidence required before marking the full-data path as verified; the regular CI DuckDB fixture tests do not substitute for it.
+
+The source data are CMS DE-SynPUF synthetic public-use files, not real beneficiary claims and not suitable for estimating real-world payer denial performance. See [CMS Sample 1 downloads](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-1).
