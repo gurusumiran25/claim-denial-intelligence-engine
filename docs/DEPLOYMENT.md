@@ -3,7 +3,7 @@
 The repository includes a Render Blueprint at `render.yaml`. It defines two Docker web services:
 
 - **claim-denial-engine-app** — Streamlit UI, checked at `/_stcore/health`.
-- **claim-denial-engine-api** — FastAPI, checked at `/health`.
+- **claim-denial-engine-api** — FastAPI, checked at `/ready` (returns 503 until the model bundle loads).
 
 ## Deploy
 
@@ -24,13 +24,13 @@ No API key or external data connection is required for the bundled demonstration
 
 - Render account authorization and deployment approval must be completed by the repository owner; a GitHub commit cannot create or authorize a Render service.
 - Free web services may sleep when idle and can have limited memory and CPU. The bundled model and dependencies may exceed free-instance resource limits; if a build, startup, or health check fails, inspect the Render service logs and select a larger instance if needed.
-- The API health endpoint confirms that the process responds. Verify `/model` and a test prediction after deployment to confirm the model loaded.
+- The API liveness endpoint `/health` confirms that the process responds; Render uses `/ready` as its health check and receives 503 until the model bundle loads. Verify `/model` and a test prediction after deployment.
 - The project uses simulated denial labels and synthetic claims. It is a portfolio demonstration, not a clinically or operationally validated payer decision system.
 - Local container feedback files are ephemeral on free instances. Do not treat them as durable audit records.
 
 ## Post-deployment verification
 
 - Streamlit: `https://<app-service>/` and `https://<app-service>/_stcore/health`.
-- API: `https://<api-service>/health`, `/model`, and `/docs`.
+- API: `https://<api-service>/health`, `/ready`, `/model`, and `/docs`.
 - Submit a synthetic test request to `POST /predict` using the request schema in the API documentation.
-- Confirm both services report healthy in the Render dashboard.
+- Confirm both services report healthy in the Render dashboard; the API should only pass its readiness check after loading the model.
