@@ -141,6 +141,22 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, in
 | `reports/` | Evaluation tables, figures and generated findings |
 
 
+## Project Documentation
+
+Use these repository-hosted documents for technical review and interview preparation:
+
+| Document | What it covers |
+|---|---|
+| [Agile delivery plan](docs/AGILE_DELIVERY_PLAN.md) | Jira-style epics and stories, proposed four-sprint plan, Scrum events, acceptance criteria, RTM and UAT |
+| [Portfolio pack](docs/PORTFOLIO_PACK.md) | Project overview and portfolio/interview context |
+| [Architecture](docs/ARCHITECTURE.md) | End-to-end system architecture and data flow |
+| [Model card](docs/model_card.md) | Model purpose, evaluation approach, metrics and limitations |
+| [Data dictionary](docs/data_dictionary.md) | Dataset fields and feature definitions |
+| [Runbook](docs/RUNBOOK.md) | Setup, pipeline execution and troubleshooting |
+| [Deployment guide](docs/DEPLOYMENT.md) | Render services and deployment verification |
+
+**Recruiter presentation (PPTX) and Business Requirements Document (BRD):** These prepared files are not currently committed in the GitHub repository, so they are intentionally not linked here rather than adding links that would fail. Once the two binary files are uploaded into `docs/`, add their repository links to this table.
+
 ## Business Analysis, Agile & Scrum
 
 This project is documented using a Business Analyst delivery approach: business problem and scope, current-state/proposed-state process, prioritized functional and non-functional requirements, user stories, acceptance criteria, a Requirements Traceability Matrix (RTM) and UAT scenarios.
