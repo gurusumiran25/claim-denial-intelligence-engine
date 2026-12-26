@@ -140,6 +140,16 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, in
 | `docs/` | Architecture, decisions, model card, data dictionary, runbook and portfolio pack |
 | `reports/` | Evaluation tables, figures and generated findings |
 
+
+## Business Analysis, Agile & Scrum
+
+This project is documented using a Business Analyst delivery approach: business problem and scope, current-state/proposed-state process, prioritized functional and non-functional requirements, user stories, acceptance criteria, a Requirements Traceability Matrix (RTM) and UAT scenarios.
+
+A Jira-style backlog is organized into epics for data foundation, feature engineering, predictive modeling, explainability and prioritization, analytics and ROI, appeal support, serving and delivery, and the offline knowledge assistant. A proposed four-sprint plan moves from data foundation to modeling, decision support and productization. Suggested Scrum events include Sprint Planning, Daily Scrum, Sprint Review and Sprint Retrospective, with a Definition of Done covering committed code, passing tests, updated documentation and recorded limitations.
+
+**Transparency note:** The Jira-style keys and sprint plan are reconstructed portfolio artifacts for interview discussion. They do not imply that a live Jira board or formal Scrum ceremonies were historically used. See the [Agile delivery plan](docs/AGILE_DELIVERY_PLAN.md).
+
+
 ## Limitations and responsible use
 
 - Denial outcomes, filing lag and authorization fields are simulated. The model must not be represented as validated against real payer adjudications.
