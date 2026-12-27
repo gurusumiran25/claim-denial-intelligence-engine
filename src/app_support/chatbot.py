@@ -100,7 +100,7 @@ This is a portfolio decision-support prototype—not a production healthcare ser
 
 The project owner has confirmed that the portfolio website is currently working on Railway. Preserve the existing working Railway service; do not create a replacement or change its configuration just to match documentation. The repository deployment guide deliberately does not assume a public URL, service name, plan, region or start command.
 
-The Streamlit UI is the portfolio-facing application. FastAPI is a separate optional API entry point. For local use, install requirements-dev.txt and requirements-app.txt, then run streamlit run app/streamlit_app.py. The API can be started separately with Uvicorn. See docs/DEPLOYMENT.md for the safe-deployment checklist."""
+The Streamlit UI is the portfolio-facing application. FastAPI is a separate optional API entry point. For local use, install requirements-dev.txt and requirements-app.txt, then run streamlit run app/streamlit_app.py. The API can be started separately with Uvicorn. See docs/DEPLOYMENT.md for the safe-deployment checklist.""",
     ),
     (
         ("resume", "interview", "project summary", "elevator pitch", "pitch"),
