@@ -291,6 +291,14 @@ def answer_question(question: str, assistant=None, context: str | None = None) -
     return {"answer": answer, "evidence": evidence}
 
 
+def latest_user_question(messages: list[dict]) -> str | None:
+    """Return the most recent user prompt, ignoring assistant messages."""
+    return next(
+        (item["content"] for item in reversed(messages) if item.get("role") == "user"),
+        None,
+    )
+
+
 @st.cache_resource(show_spinner="Preparing the offline project knowledge…")
 def _assistant():
     return build_assistant()
@@ -314,10 +322,7 @@ def render_chatbot() -> None:
                 )
                 submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
             if submitted and question.strip():
-                previous_question = next(
-                    (item["content"] for item in reversed(messages) if item["role"] == "user"),
-                    None,
-                )
+                previous_question = latest_user_question(messages)
                 result = answer_question(
                     question,
                     _assistant(),
