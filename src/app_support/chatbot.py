@@ -261,6 +261,20 @@ def answer_question(question: str, assistant=None, context: str | None = None) -
         assistant = build_assistant()
 
     evidence = assistant.answer(retrieval_query, k=3).get("evidence", [])
+    if selected:
+        answer = selected[2]
+    elif evidence:
+        answer = (
+            "I found relevant information in the project's own documentation. "
+            "Here are the most useful source passages."
+        )
+    else:
+        answer = (
+            "I couldn't find enough support for that question in the project knowledge I have. "
+            "Try asking about the business problem, market need, architecture, technology stack, "
+            "data, model results, expected-loss ranking, ROI, Agile delivery or limitations."
+        )
+    return {"answer": answer, "evidence": evidence}
 
 
 @st.cache_resource(show_spinner="Preparing the offline project knowledge…")
