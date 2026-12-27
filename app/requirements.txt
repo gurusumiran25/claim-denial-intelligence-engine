@@ -1,4 +1,1 @@
--r ../requirements.txt
-streamlit>=1.60
-altair>=5
-httpx2>=2.0.0
+-r ../requirements-app.txt
