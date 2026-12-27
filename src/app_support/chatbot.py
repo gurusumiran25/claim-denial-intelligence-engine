@@ -1,5 +1,6 @@
 # ruff: noqa: E501
 """Free, offline conversational project guide for the Streamlit app."""
+
 from __future__ import annotations
 
 import streamlit as st
@@ -149,9 +150,7 @@ def render_chatbot() -> None:
                     placeholder="Why is this project needed in the market?",
                     label_visibility="collapsed",
                 )
-                submitted = st.form_submit_button(
-                    "Send", type="primary", use_container_width=True
-                )
+                submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
             if submitted and question.strip():
                 result = answer_question(question, _assistant())
                 sources = [
