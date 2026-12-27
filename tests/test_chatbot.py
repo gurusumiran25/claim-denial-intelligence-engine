@@ -24,6 +24,15 @@ def test_chatbot_answers_common_project_questions_without_external_ai():
         assert expected in result["answer"]
 
 
+def test_chatbot_explains_its_own_capabilities_and_boundaries():
+    result = answer_question("What can you help me with?", EmptyAssistant())
+    answer = result["answer"]
+    assert "seven dashboard pages" in answer
+    assert "local documentation retrieval" in answer
+    assert "not a general-purpose LLM" in answer
+    assert "may abstain" in answer
+
+
 def test_chatbot_explains_all_seven_dashboard_pages():
     result = answer_question("What pages are in the dashboard?", EmptyAssistant())
     answer = result["answer"]
