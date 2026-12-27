@@ -218,7 +218,7 @@ The data pipeline distinguishes unknown coverage from known inactive coverage. I
 ]
 
 
-def answer_question(question: str, assistant=None) -> dict:
+def answer_question(question: str, assistant=None, context: str | None = None) -> dict:
     """Return a useful FAQ answer plus source-backed repository passages."""
     query = " ".join(question.lower().split())
     if not query:
@@ -230,36 +230,37 @@ def answer_question(question: str, assistant=None) -> dict:
             "evidence": [],
         }
 
-    def phrase_matches(term: str) -> bool:
-        # Match whole words/phrases, not arbitrary substrings (e.g. "tech" in "technicality").
-        return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", query) is not None
+    def select_faq(candidate: str):
+        def phrase_matches(term: str) -> bool:
+            # Match whole words/phrases, not arbitrary substrings (e.g. "tech" in "technicality").
+            return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", candidate) is not None
 
-    scored = []
-    for item in FAQ:
-        matches = [term for term in item[0] if phrase_matches(term)]
-        if matches:
-            # Prefer the most specific matched phrase; use total matched phrase length
-            # as a deterministic tie-breaker for questions containing several intents.
-            scored.append((max(map(len, matches)), sum(map(len, matches)), item))
-    selected = max(scored, key=lambda result: (result[0], result[1]), default=(0, 0, None))[2]
+        scored = []
+        for item in FAQ:
+            matches = [term for term in item[0] if phrase_matches(term)]
+            if matches:
+                # Prefer the most specific matched phrase; use total matched phrase length
+                # as a deterministic tie-breaker for questions containing several intents.
+                scored.append((max(map(len, matches)), sum(map(len, matches)), item))
+        return max(
+            scored,
+            key=lambda result: (result[0], result[1]),
+            default=(0, 0, None),
+        )[2]
+
+    # A new, explicit intent always wins. Use the previous user question only
+    # when the current message is too short or vague to identify an FAQ topic.
+    selected = select_faq(query)
+    retrieval_query = question
+    if context and context.strip():
+        retrieval_query = f"{context.strip()} {question}"
+        if selected is None:
+            selected = select_faq(" ".join(retrieval_query.lower().split()))
+
     if assistant is None:
         assistant = build_assistant()
 
-    evidence = assistant.answer(question, k=3).get("evidence", [])
-    if selected:
-        answer = selected[2]
-    elif evidence:
-        answer = (
-            "I found relevant information in the project's own documentation. "
-            "Here are the most useful source passages."
-        )
-    else:
-        answer = (
-            "I couldn't find enough support for that question in the project knowledge I have. "
-            "Try asking about the business problem, market need, architecture, technology stack, "
-            "data, model results, expected-loss ranking, ROI, Agile delivery or limitations."
-        )
-    return {"answer": answer, "evidence": evidence}
+    evidence = assistant.answer(retrieval_query, k=3).get("evidence", [])
 
 
 @st.cache_resource(show_spinner="Preparing the offline project knowledge…")
@@ -285,7 +286,19 @@ def render_chatbot() -> None:
                 )
                 submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
             if submitted and question.strip():
-                result = answer_question(question, _assistant())
+                previous_question = next(
+                    (
+                        item["content"]
+                        for item in reversed(messages)
+                        if item["role"] == "user"
+                    ),
+                    None,
+                )
+                result = answer_question(
+                    question,
+                    _assistant(),
+                    context=previous_question,
+                )
                 sources = [
                     (item.passage.source, item.passage.heading, item.passage.text[:900])
                     for item in result["evidence"]
