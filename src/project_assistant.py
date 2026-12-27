@@ -110,7 +110,7 @@ class ProjectAssistant:
 
     def search(self, question: str, k: int = 4) -> list[Evidence]:
         query = re.sub(r"\s+", " ", question).strip()
-        if not query:
+        if not query or k <= 0:
             return []
         scores = linear_kernel(self.vectorizer.transform([query]), self.matrix).ravel()
         order = scores.argsort()[::-1]
