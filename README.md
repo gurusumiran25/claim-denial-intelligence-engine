@@ -153,7 +153,7 @@ Use these repository-hosted documents for technical review and interview prepara
 | [Model card](docs/model_card.md) | Model purpose, evaluation approach, metrics and limitations |
 | [Data dictionary](docs/data_dictionary.md) | Dataset fields and feature definitions |
 | [Runbook](docs/RUNBOOK.md) | Setup, pipeline execution and troubleshooting |
-| [Deployment guide](docs/DEPLOYMENT.md) | Render services and deployment verification |
+| [Deployment guide](docs/DEPLOYMENT.md) | Streamlit Community Cloud dashboard deployment and optional API hosting |
 
 **Recruiter presentation (PPTX) and Business Requirements Document (BRD):** These prepared files are not currently committed in the GitHub repository, so they are intentionally not linked here rather than adding links that would fail. Once the two binary files are uploaded into `docs/`, add their repository links to this table.
 
@@ -177,7 +177,7 @@ A Jira-style backlog is organized into epics for data foundation, feature engine
 
 ## Project status
 
-The core data pipeline, modeling, API, seven-page Streamlit application, offline appeal copilot, Docker packaging and automated demo deliverables are implemented. Full CMS DuckDB run #10 built **5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows**; the ~602 MB artifact expires 8 Jan 2027. CI #122 passed on 25 Dec 2026, including Ruff, pytest, Docker/API smoke test, DuckDB/dbt fixture integration and screenshot/video generation. Both Render services have been deployed and manually confirmed Live by the project owner: [Streamlit app](https://claim-denial-engine-app.onrender.com) and [FastAPI](https://claim-denial-engine-api.onrender.com). The Project Assistant documentation-indexing issue was fixed by including README.md and docs/ in the Docker image; the owner confirmed the deployed assistant works after the fix. Denial labels remain simulated; independent validation on real adjudicated payer claims is required before any real-world performance claim. See [project log](docs/PROJECT_LOG.md), [deployment guide](docs/DEPLOYMENT.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
+The core data pipeline, modeling, API, seven-page Streamlit application, offline appeal copilot, Docker packaging and automated demo deliverables are implemented. Full CMS DuckDB run #10 built **5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows**; the ~602 MB artifact expires 8 Jan 2027. CI #122 passed on 25 Dec 2026, including Ruff, pytest, Docker/API smoke test, DuckDB/dbt fixture integration and screenshot/video generation. The previous Render deployment was confirmed Live by the project owner at the 25 Dec 2026 checkpoint. The recommended portfolio-hosting target is now Streamlit Community Cloud for the self-contained dashboard; the FastAPI service is optional because the current Streamlit pages load the bundled demo data and model locally. The Project Assistant documentation-indexing issue was fixed by including README.md and docs/ in the Docker image; the owner confirmed the deployed assistant works after the fix. Denial labels remain simulated; independent validation on real adjudicated payer claims is required before any real-world performance claim. See [project log](docs/PROJECT_LOG.md), [deployment guide](docs/DEPLOYMENT.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
 
 ## License and author
 
@@ -188,4 +188,4 @@ See [LICENSE](LICENSE).
 
 ## Deployment
 
-A Render Blueprint is provided in [`render.yaml`](render.yaml) for separate Streamlit and FastAPI services. Follow the [deployment and verification guide](docs/DEPLOYMENT.md). Deployment requires connecting the repository and approving the Blueprint in your Render account.
+The Streamlit dashboard is designed to run as a single app on [Streamlit Community Cloud](https://share.streamlit.io/). Use `app/streamlit_app.py` as the entrypoint and `app/requirements.txt` for its dependencies. The dashboard reads the committed `demo/` bundle directly; it does not require the FastAPI service to run. The API can be hosted separately if external API access is needed. Follow the [deployment and verification guide](docs/DEPLOYMENT.md). The legacy Render Blueprint remains in [`render.yaml`](render.yaml) for reference.
