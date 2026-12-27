@@ -52,3 +52,5 @@ def test_repository_documentation_is_indexed():
     assert len(passages) > 10
     assert any(p.source == "README.md" for p in passages)
     assert any(p.source == "docs/model_card.md" for p in passages)
+    assert any(p.source == "docs/DEPLOYMENT.md" for p in passages)
+    assert any(p.source == "docs/AGILE_DELIVERY_PLAN.md" for p in passages)
