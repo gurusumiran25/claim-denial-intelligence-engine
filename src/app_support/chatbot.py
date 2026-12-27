@@ -315,7 +315,9 @@ def latest_user_question(messages: list[dict]) -> str | None:
 
 def trim_chat_history(messages: list[dict], limit: int = 12) -> list[dict]:
     """Keep only the newest chat messages so session state stays bounded."""
-    return messages[-max(0, limit) :] if limit else []
+    if limit <= 0:
+        return []
+    return messages[-limit:]
 
 
 def latest_context_question(messages: list[dict]) -> str | None:
