@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Free, offline conversational project guide for the Streamlit app."""
 from __future__ import annotations
 
