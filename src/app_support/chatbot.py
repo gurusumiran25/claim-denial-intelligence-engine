@@ -266,7 +266,7 @@ def answer_question(question: str, assistant=None, context: str | None = None) -
     is_vague_follow_up = query in vague_follow_ups
     selected = None if context and is_vague_follow_up else select_faq(query)
     retrieval_query = question
-    if context and context.strip():
+    if context and context.strip() and is_vague_follow_up:
         retrieval_query = f"{context.strip()} {question}"
         if selected is None:
             selected = select_faq(" ".join(retrieval_query.lower().split()))
