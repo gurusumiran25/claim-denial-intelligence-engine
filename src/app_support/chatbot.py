@@ -32,7 +32,16 @@ Providers and revenue-cycle teams face claim rework, delayed reimbursement, avoi
 On this project's synthetic-label test period, ranking by expected loss captured about 90% of simulated denied dollars in the top 10% of claims, versus about 72% when ranking by denial probability alone. The ROI simulator exposes review-cost and fix-rate assumptions. These are back-test results under simulated labels—not realized savings, payer outcomes, or a guaranteed return.""",
     ),
     (
-        ("technology", "technologies", "tech", "tools", "language", "framework", "libraries", "stack"),
+        (
+            "technology",
+            "technologies",
+            "tech",
+            "tools",
+            "language",
+            "framework",
+            "libraries",
+            "stack",
+        ),
         "technology",
         """## Technology stack
 
