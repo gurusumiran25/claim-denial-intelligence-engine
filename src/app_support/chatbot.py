@@ -313,6 +313,11 @@ def latest_user_question(messages: list[dict]) -> str | None:
     )
 
 
+def trim_chat_history(messages: list[dict], limit: int = 12) -> list[dict]:
+    """Keep only the newest chat messages so session state stays bounded."""
+    return messages[-max(0, limit) :] if limit else []
+
+
 def latest_context_question(messages: list[dict]) -> str | None:
     """Return the latest substantive user prompt, skipping vague follow-ups."""
     for item in reversed(messages):
@@ -362,7 +367,8 @@ def render_chatbot() -> None:
                 messages.append(
                     {"role": "assistant", "content": result["answer"], "sources": sources}
                 )
-            for item in messages[-12:]:
+                messages[:] = trim_chat_history(messages)
+            for item in messages:
                 with st.chat_message(item["role"]):
                     st.markdown(item["content"])
                     if item.get("sources"):
