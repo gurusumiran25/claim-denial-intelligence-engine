@@ -33,7 +33,6 @@ def test_chatbot_falls_back_when_question_is_outside_project_knowledge():
     assert "couldn't find enough support" in result["answer"]
 
 
-
 def test_chatbot_answers_deployment_and_local_run_questions():
     question = "Where is the website deployed and how do I run it locally?"
     result = answer_question(question, EmptyAssistant())
@@ -47,6 +46,7 @@ def test_chatbot_does_not_route_generic_word_used_to_technology_faq():
     result = answer_question(question, EmptyAssistant())
     assert "Technology stack" not in result["answer"]
     assert "couldn't find enough support" in result["answer"]
+
 
 def test_chatbot_explains_expected_loss_claim_prioritization():
     result = answer_question("How does the risk queue prioritize claims?", EmptyAssistant())
