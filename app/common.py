@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 import streamlit as st  # noqa: E402
 
 from src.app_support import data as D  # noqa: E402
+from src.app_support.chatbot import render_chatbot  # noqa: E402
 from src.serving.model_store import load_bundle  # noqa: E402
 
 BANNER = (
@@ -33,6 +34,7 @@ def setup(title: str, icon: str = "🩺") -> Path:
             "(after training), or set APP_DATA_DIR."
         )
         st.stop()
+    render_chatbot()
     return d
 
 
