@@ -9,7 +9,21 @@ import streamlit as st
 
 from src.project_assistant import build_assistant
 
-VAGUE_FOLLOW_UPS = {\n    "why",\n    "why?",\n    "how",\n    "how?",\n    "explain",\n    "explain?",\n    "tell me more",\n    "more",\n    "more?",\n    "can you explain",\n    "what about that",\n}\n\nFAQ = [
+VAGUE_FOLLOW_UPS = {
+    "why",
+    "why?",
+    "how",
+    "how?",
+    "explain",
+    "explain?",
+    "tell me more",
+    "more",
+    "more?",
+    "can you explain",
+    "what about that",
+}
+
+FAQ = [
     (
         ("why", "problem", "purpose", "built", "made", "need"),
         "purpose",
