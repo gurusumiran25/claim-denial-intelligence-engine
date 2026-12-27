@@ -145,7 +145,14 @@ The Streamlit UI is the portfolio-facing application. FastAPI is a separate opti
 “I built an end-to-end healthcare claims analytics prototype that prioritizes claims for pre-submission review. It combines a leakage-aware data pipeline, dbt feature engineering, chronological model evaluation, LightGBM risk scoring, SHAP explanations, expected-loss ranking, root-cause analysis, what-if scenarios, ROI analysis, an evidence-gated appeal copilot, FastAPI and Streamlit. The key demonstration is that expected-loss ranking captures more simulated denied dollars within a constrained review queue than probability-only ranking. The main limitation is that denial labels are simulated, so real-payer validation remains future work.”""",
     ),
     (
-        ("leakage", "data leakage", "temporal split", "time-based split", "lookback", "feedback lag"),
+        (
+            "leakage",
+            "data leakage",
+            "temporal split",
+            "time-based split",
+            "lookback",
+            "feedback lag",
+        ),
         "leakage",
         """## Preventing target leakage
 
@@ -159,21 +166,41 @@ The project uses chronological train, validation and test periods so future clai
 The project assistant uses local TF-IDF retrieval over committed Markdown documentation and returns source passages. The dashboard FAQ uses deterministic templates for common project questions. This avoids paid API usage, external network dependencies and unsupported free-form claims. When retrieval cannot find enough evidence, the documentation assistant abstains. The trade-off is that it is not a general-purpose conversational LLM and its answers are limited by the quality and coverage of project documentation.""",
     ),
     (
-        ("api endpoint", "fastapi", "predict endpoint", "rank endpoint", "whatif endpoint", "http 422"),
+        (
+            "api endpoint",
+            "fastapi",
+            "predict endpoint",
+            "rank endpoint",
+            "whatif endpoint",
+            "http 422",
+        ),
         "api",
         """## API design
 
 FastAPI exposes validated claim-scoring and decision-support endpoints. GET /health reports service/model readiness; GET /model describes the model and feature contract; POST /predict scores one claim and can include explanations; POST /whatif compares hypothetical corrections; and POST /rank sorts batches by expected loss. Pydantic validation rejects invalid field types and ranges. If the model is unavailable, the service reports that state and scoring endpoints return a service-unavailable response. See docs/API.md for request examples and the exact contract.""",
     ),
     (
-        ("ci", "continuous integration", "github actions", "automated tests", "docker smoke", "ruff"),
+        (
+            "ci",
+            "continuous integration",
+            "github actions",
+            "automated tests",
+            "docker smoke",
+            "ruff",
+        ),
         "ci",
         """## Engineering quality and CI
 
 GitHub Actions runs the automated test and lint/format checks, builds the Docker image and performs API smoke checks, captures Streamlit screenshots/demo artifacts, and validates the DuckDB/dbt fixture integration. Pytest covers application and data behavior. These checks improve reproducibility and catch regressions; a green CI run is not equivalent to production security, clinical validation or real-payer acceptance testing.""",
     ),
     (
-        ("unknown coverage", "null coverage", "inactive coverage", "coverage semantics", "missing beneficiary"),
+        (
+            "unknown coverage",
+            "null coverage",
+            "inactive coverage",
+            "coverage semantics",
+            "missing beneficiary",
+        ),
         "coverage",
         """## Handling unknown versus inactive coverage
 
