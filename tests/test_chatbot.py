@@ -94,6 +94,17 @@ def test_chatbot_explains_why_project_assistant_uses_offline_retrieval():
     assert "abstains" in result["answer"]
 
 
+def test_chatbot_routes_how_does_appeal_work_to_appeal_faq():
+    result = answer_question("How does the appeal process work?", EmptyAssistant())
+    assert "Evidence-aware appeal copilot" in result["answer"]
+
+
+def test_chatbot_routes_how_does_api_work_to_api_faq():
+    result = answer_question("How does the API work?", EmptyAssistant())
+    assert "API design" in result["answer"]
+    assert "POST /predict" in result["answer"]
+
+
 def test_chatbot_explains_fastapi_endpoint_contract():
     result = answer_question(
         "What does the FastAPI predict and rank endpoint do?", EmptyAssistant()
