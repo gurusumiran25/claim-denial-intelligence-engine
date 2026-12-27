@@ -2,6 +2,7 @@ from src.app_support.chatbot import (
     answer_question,
     latest_context_question,
     latest_user_question,
+    trim_chat_history,
 )
 
 
@@ -203,3 +204,14 @@ def test_latest_context_question_returns_none_without_substantive_prompt():
         {"role": "assistant", "content": "Please ask a topic-specific question."},
     ]
     assert latest_context_question(messages) is None
+
+
+def test_trim_chat_history_keeps_only_newest_messages():
+    messages = [{"content": str(index)} for index in range(15)]
+    assert trim_chat_history(messages) == messages[-12:]
+
+
+def test_trim_chat_history_supports_custom_limit_and_empty_history():
+    messages = [{"content": str(index)} for index in range(3)]
+    assert trim_chat_history(messages, limit=2) == messages[-2:]
+    assert trim_chat_history(messages, limit=0) == []
