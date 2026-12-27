@@ -47,6 +47,12 @@ def test_blank_question_returns_no_evidence():
     assert assistant.search("   ") == []
 
 
+def test_non_positive_result_limit_returns_no_evidence():
+    assistant = ProjectAssistant([Passage("README.md", "Overview", "Project documentation.")])
+    assert assistant.search("project documentation", k=0) == []
+    assert assistant.search("project documentation", k=-1) == []
+
+
 def test_repository_documentation_is_indexed():
     passages = load_passages(Path(__file__).resolve().parents[1])
     assert len(passages) > 10
