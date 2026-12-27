@@ -31,6 +31,30 @@ jobs:
       - name: Smoke test the image (loads the model and scores through the API code)
         if: hashFiles('demo/manifest.json') != ''
         run: docker run --rm claim-denial-engine python -m src.serving.benchmark --out /tmp/benchmark.md
+      - name: Start Streamlit and verify its HTTP health endpoint
+        if: hashFiles('demo/manifest.json') != ''
+        run: |
+          docker run -d --name claim-denial-engine-health -p 8501:8501 claim-denial-engine
+          trap 'docker logs claim-denial-engine-health || true; docker rm -f claim-denial-engine-health || true' EXIT
+          python - <<'PY'
+          import time
+          import urllib.error
+          import urllib.request
+
+          url = "http://127.0.0.1:8501/_stcore/health"
+          last_error = None
+          for _ in range(30):
+              try:
+                  with urllib.request.urlopen(url, timeout=2) as response:
+                      if response.status == 200:
+                          print("Streamlit health endpoint returned HTTP 200")
+                          break
+              except (OSError, urllib.error.URLError) as exc:
+                  last_error = exc
+              time.sleep(2)
+          else:
+              raise SystemExit(f"Streamlit health endpoint did not become ready: {last_error}")
+          PY
 
   duckdb-parse:
     needs: test
