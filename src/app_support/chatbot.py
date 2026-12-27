@@ -159,7 +159,7 @@ The Streamlit UI is the portfolio-facing application. FastAPI is a separate opti
 The project uses chronological train, validation and test periods so future claims do not inform earlier predictions. Provider-history features use a 90-day lookback that ends 30 days before the claim, and member history excludes the current day. Simulator internals and denial reason codes are excluded from model features. dbt tests check the feature windows and leakage-sensitive fields. These controls reduce known leakage paths; they do not replace independent review of every feature and data dependency.""",
     ),
     (
-        ("why no llm", "no llm", "offline assistant", "tf-idf", "retrieval", "paid api", "api key"),
+        ("why no llm", "no llm", "offline assistant", "tf-idf", "retrieval", "paid llm api", "paid api", "api key"),
         "assistant_design",
         """## Why the assistant is offline and retrieval-based
 
