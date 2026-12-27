@@ -1,4 +1,8 @@
-from src.app_support.chatbot import (\n    answer_question,\n    latest_context_question,\n    latest_user_question,\n)
+from src.app_support.chatbot import (
+    answer_question,
+    latest_context_question,
+    latest_user_question,
+)
 
 
 class EmptyAssistant:
