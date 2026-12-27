@@ -88,6 +88,34 @@ CMS DE-SynPUF Sample 1 files are cleaned into claim-level data. A reproducible s
     ),
     (
         (
+            "dashboard",
+            "dashboard pages",
+            "pages",
+            "tabs",
+            "overview page",
+            "risk queue page",
+            "root causes page",
+            "model and drift page",
+            "roi simulator page",
+            "appeal copilot page",
+            "ask the project page",
+        ),
+        "dashboard_pages",
+        """## Streamlit dashboard pages
+
+The application has seven pages:
+1. **Overview:** portfolio and operational summary.
+2. **Risk queue:** claim-level denial risk, expected-loss prioritization, SHAP explanations and corrective what-if scenarios.
+3. **Root causes:** denial patterns and financial concentration.
+4. **Model and drift:** model evaluation, calibration, feature drivers and drift monitoring.
+5. **ROI simulator:** review-capacity, review-cost and expected-value scenarios.
+6. **Appeal copilot:** policy-note retrieval, evidence checks and guarded appeal drafts.
+7. **Ask the project:** offline documentation search with source passages and cite-or-abstain behavior.
+
+The pages support human review; they do not automatically submit claims or appeals.""",
+    ),
+    (
+        (
             "expected loss",
             "risk queue",
             "prioritize",
