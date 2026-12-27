@@ -74,3 +74,34 @@ def test_chatbot_explains_appeal_copilot_evidence_gate():
     assert "policy support" in result["answer"]
     assert "abstains" in result["answer"]
     assert "not an automatic payer submission" in result["answer"]
+
+def test_chatbot_explains_temporal_leakage_controls():
+    result = answer_question("How did the project prevent data leakage?", EmptyAssistant())
+    assert "chronological train, validation and test periods" in result["answer"]
+    assert "30 days before the claim" in result["answer"]
+    assert "denial reason codes" in result["answer"]
+
+
+def test_chatbot_explains_why_project_assistant_uses_offline_retrieval():
+    result = answer_question("Why did you avoid a paid LLM API?", EmptyAssistant())
+    assert "local TF-IDF retrieval" in result["answer"]
+    assert "abstains" in result["answer"]
+
+
+def test_chatbot_explains_fastapi_endpoint_contract():
+    result = answer_question("What does the FastAPI predict and rank endpoint do?", EmptyAssistant())
+    assert "POST /predict" in result["answer"]
+    assert "POST /rank" in result["answer"]
+    assert "Pydantic validation" in result["answer"]
+
+
+def test_chatbot_explains_ci_coverage():
+    result = answer_question("What does GitHub Actions CI test?", EmptyAssistant())
+    assert "Docker image" in result["answer"]
+    assert "DuckDB/dbt" in result["answer"]
+
+
+def test_chatbot_distinguishes_unknown_from_inactive_coverage():
+    result = answer_question("How is unknown coverage different from inactive coverage?", EmptyAssistant())
+    assert "NULL" in result["answer"]
+    assert "known inactive coverage" in result["answer"]
