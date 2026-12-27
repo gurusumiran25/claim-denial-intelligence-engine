@@ -111,6 +111,7 @@ def test_chatbot_distinguishes_unknown_from_inactive_coverage():
     assert "NULL" in result["answer"]
     assert "known inactive coverage" in result["answer"]
 
+
 def test_chatbot_uses_previous_question_for_vague_follow_up():
     result = answer_question(
         "Why?",
