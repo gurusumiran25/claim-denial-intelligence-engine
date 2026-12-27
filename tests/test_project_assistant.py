@@ -18,6 +18,25 @@ def test_markdown_passages_keep_source_and_heading():
     assert "ROC-AUC" in passages[1].text
 
 
+def test_markdown_headings_inside_fenced_code_do_not_change_section():
+    content = (
+        "# Setup\n"
+        "Example configuration:\n"
+        "```markdown\n"
+        "# This is code, not a heading\n"
+        "## Neither is this\n"
+        "```\n"
+        "\n"
+        "## Actual section\n"
+        "The real section starts here.\n"
+    )
+    passages = _split_markdown("docs/example.md", content)
+    assert passages[0].heading == "Setup"
+    assert "# This is code, not a heading" in passages[0].text
+    assert "## Neither is this" in passages[0].text
+    assert passages[1].heading == "Actual section"
+
+
 def test_assistant_retrieves_evidence_and_abstains():
     passages = [
         Passage(
