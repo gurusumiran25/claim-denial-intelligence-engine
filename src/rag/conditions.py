@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import math
+from numbers import Number
+
 MEDICARE_LIMIT_DAYS = 365
 HUMAN_FLAGS = (
     "documentation_available",
@@ -11,8 +14,29 @@ HUMAN_FLAGS = (
 )
 
 
+def _optional_bool(value: object) -> bool | None:
+    """Parse a nullable boolean without treating missing values as True."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if normalized in {"", "unknown", "null", "none", "nan", "<na>"}:
+            return None
+        if normalized in {"true", "1", "yes", "y"}:
+            return True
+        if normalized in {"false", "0", "no", "n"}:
+            return False
+        raise ValueError(f"Invalid boolean value: {value!r}")
+    if isinstance(value, Number) and math.isnan(float(value)):
+        return None
+    # pandas.NA and similar nullable scalars cannot safely be coerced with bool().
+    if type(value).__name__ == "NAType":
+        return None
+    return bool(value)
+
+
 def normalize_facts(raw: dict) -> dict:
-    """Fill defaults and fix types. Human-supplied flags default to False (never assumed)."""
+    """Fill defaults and fix types. Unknown coverage stays unknown."""
     facts = {
         "claim_id": str(raw["claim_id"]),
         "claim_type": str(raw.get("claim_type", "unknown")),
@@ -21,7 +45,7 @@ def normalize_facts(raw: dict) -> dict:
         "days_to_file": int(raw.get("days_to_file", 0)),
         "auth_required": bool(raw.get("auth_required", False)),
         "auth_on_file": bool(raw.get("auth_on_file", False)),
-        "coverage_active": bool(raw.get("coverage_active", True)),
+        "coverage_active": _optional_bool(raw.get("coverage_active")),
         "n_lines": int(raw.get("n_lines", 1)),
         "procedure_unknown": bool(raw.get("procedure_unknown", False)),
     }
@@ -43,8 +67,8 @@ CONDITIONS = {
     "documentation_available": lambda f: f["documentation_available"],
     "modifier_documented": lambda f: f["modifier_documented"],
     "eligibility_confirmed_active": lambda f: f["eligibility_confirmed_active"],
-    "coverage_active": lambda f: f["coverage_active"],
-    "coverage_inactive": lambda f: not f["coverage_active"],
+    "coverage_active": lambda f: f["coverage_active"] is True,
+    "coverage_inactive": lambda f: f["coverage_active"] is False,
 }
 
 
