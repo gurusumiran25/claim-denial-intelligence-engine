@@ -3,6 +3,7 @@ import common
 import streamlit as st
 
 from src.rag.appeal import draft
+from src.rag.conditions import normalize_facts
 from src.rag.knowledge import load_notes, load_playbook
 from src.rag.retriever import PolicyRetriever
 
@@ -27,18 +28,26 @@ pool = denied[denied["carc_code"] == reason].sort_values("amount", ascending=Fal
 claim_id = st.selectbox("Claim", pool["claim_id"].tolist())
 row = pool[pool["claim_id"] == claim_id].iloc[0]
 
-facts = {
-    "claim_id": row["claim_id"],
-    "claim_type": row["claim_type"],
-    "from_dt": str(row["from_dt"])[:10],
-    "amount": float(row["amount"]),
-    "days_to_file": int(row["days_to_file"]),
-    "auth_required": bool(row["auth_required"]),
-    "auth_on_file": bool(row["auth_on_file"]),
-    "coverage_active": bool(row["coverage_active"]),
-    "n_lines": int(row["n_lines"]),
-    "procedure_unknown": bool(row["procedure_unknown"]),
-}
+facts = normalize_facts(
+    {
+        "claim_id": row["claim_id"],
+        "claim_type": row["claim_type"],
+        "from_dt": str(row["from_dt"])[:10],
+        "amount": row["amount"],
+        "days_to_file": row["days_to_file"],
+        "auth_required": row["auth_required"],
+        "auth_on_file": row["auth_on_file"],
+        "coverage_active": row["coverage_active"],
+        "n_lines": row["n_lines"],
+        "procedure_unknown": row["procedure_unknown"],
+    }
+)
+if facts["coverage_active"] is None:
+    st.warning(
+        "Coverage status is unknown in the available data. Confirm eligibility before "
+        "using coverage as an appeal argument."
+    )
+
 st.subheader("Evidence you actually have")
 st.caption(
     "The copilot never assumes these. Tick only what really exists; each one unlocks an argument."
