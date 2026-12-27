@@ -9,7 +9,7 @@ import streamlit as st
 
 from src.project_assistant import build_assistant
 
-FAQ = [
+VAGUE_FOLLOW_UPS = {\n    "why",\n    "why?",\n    "how",\n    "how?",\n    "explain",\n    "explain?",\n    "tell me more",\n    "more",\n    "more?",\n    "can you explain",\n    "what about that",\n}\n\nFAQ = [
     (
         ("why", "problem", "purpose", "built", "made", "need"),
         "purpose",
@@ -322,7 +322,7 @@ def render_chatbot() -> None:
                 )
                 submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
             if submitted and question.strip():
-                previous_question = latest_user_question(messages)
+                previous_question = latest_context_question(messages)
                 result = answer_question(
                     question,
                     _assistant(),
