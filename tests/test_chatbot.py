@@ -47,8 +47,6 @@ def test_chatbot_does_not_route_generic_word_used_to_technology_faq():
     assert "Technology stack" not in result["answer"]
     assert "couldn't find enough support" in result["answer"]
 
-
-
 def test_chatbot_explains_expected_loss_claim_prioritization():
     result = answer_question("How does the risk queue prioritize claims?", EmptyAssistant())
     assert "predicted denial probability multiplied by claim amount" in result["answer"]
