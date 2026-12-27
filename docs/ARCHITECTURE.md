@@ -12,8 +12,9 @@ flowchart LR
     E --> F
     BY[bene_year.parquet] --> F
     F --> G[dbt: staging, intermediate, marts<br/>48 tests incl. leakage checks]
-    G --> H[fct_claim_features<br/>21 candidate features, target, time split]\n    H --> H2[Model feature selection<br/>19 deployed features; dx_group and drg_code excluded]\n    H2 --> I[train.py<br/>baselines, LightGBM, SHAP, ROI]\n    I --> J[models/ and reports/]
-    H --> I[train.py<br/>baselines, LightGBM, SHAP, ROI]
+    G --> H[fct_claim_features<br/>21 candidate features, target, time split]
+    H --> H2[Model feature selection<br/>19 deployed features; dx_group and drg_code excluded]
+    H2 --> I[train.py<br/>baselines, LightGBM, SHAP, ROI]
     I --> J[models/ and reports/]
     C --> K[root_cause.py]
     E --> K
