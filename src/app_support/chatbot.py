@@ -29,6 +29,7 @@ def is_vague_follow_up(prompt: str) -> bool:
     normalized = re.sub(r"[.!?]+$", "", " ".join(prompt.lower().split())).strip()
     return normalized in VAGUE_FOLLOW_UPS
 
+
 FAQ = [
     (
         ("why", "problem", "purpose", "built", "made", "need"),
