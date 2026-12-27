@@ -209,6 +209,24 @@ def test_latest_context_question_skips_vague_follow_ups():
     assert latest_context_question(messages) == "How does the risk queue prioritize claims?"
 
 
+def test_chatbot_treats_polite_explain_prompt_as_contextual_follow_up():
+    result = answer_question(
+        "Could you explain?",
+        EmptyAssistant(),
+        context="How does the appeal process work?",
+    )
+    assert "Evidence-aware appeal copilot" in result["answer"]
+
+
+def test_latest_context_question_skips_punctuated_polite_follow_ups():
+    messages = [
+        {"role": "user", "content": "How does the API work?"},
+        {"role": "user", "content": "Could you explain?"},
+        {"role": "user", "content": "Please explain!"},
+    ]
+    assert latest_context_question(messages) == "How does the API work?"
+
+
 def test_latest_context_question_returns_none_without_substantive_prompt():
     messages = [
         {"role": "user", "content": "Why?"},
