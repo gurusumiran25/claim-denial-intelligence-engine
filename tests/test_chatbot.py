@@ -1,4 +1,4 @@
-from src.app_support.chatbot import answer_question, latest_user_question
+from src.app_support.chatbot import (\n    answer_question,\n    latest_context_question,\n    latest_user_question,\n)
 
 
 class EmptyAssistant:
@@ -180,3 +180,4 @@ def test_latest_user_question_ignores_assistant_replies():
 def test_latest_user_question_returns_none_without_user_messages():
     messages = [{"role": "assistant", "content": "Welcome to Ask CDE."}]
     assert latest_user_question(messages) is None
+\n\n\ndef test_latest_context_question_skips_vague_follow_ups():\n    messages = [\n        {"role": "user", "content": "How does the risk queue prioritize claims?"},\n        {"role": "assistant", "content": "It ranks by expected loss."},\n        {"role": "user", "content": "Why?"},\n        {"role": "assistant", "content": "Because reviewer capacity is limited."},\n        {"role": "user", "content": "Tell me more"},\n    ]\n    assert latest_context_question(messages) == "How does the risk queue prioritize claims?"\n\n\ndef test_latest_context_question_returns_none_without_substantive_prompt():\n    messages = [\n        {"role": "user", "content": "Why?"},\n        {"role": "assistant", "content": "Please ask a topic-specific question."},\n    ]\n    assert latest_context_question(messages) is None\n
