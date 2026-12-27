@@ -89,7 +89,9 @@ def test_chatbot_explains_why_project_assistant_uses_offline_retrieval():
 
 
 def test_chatbot_explains_fastapi_endpoint_contract():
-    result = answer_question("What does the FastAPI predict and rank endpoint do?", EmptyAssistant())
+    result = answer_question(
+        "What does the FastAPI predict and rank endpoint do?", EmptyAssistant()
+    )
     assert "POST /predict" in result["answer"]
     assert "POST /rank" in result["answer"]
     assert "Pydantic validation" in result["answer"]
@@ -102,6 +104,8 @@ def test_chatbot_explains_ci_coverage():
 
 
 def test_chatbot_distinguishes_unknown_from_inactive_coverage():
-    result = answer_question("How is unknown coverage different from inactive coverage?", EmptyAssistant())
+    result = answer_question(
+        "How is unknown coverage different from inactive coverage?", EmptyAssistant()
+    )
     assert "NULL" in result["answer"]
     assert "known inactive coverage" in result["answer"]
