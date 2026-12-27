@@ -180,4 +180,23 @@ def test_latest_user_question_ignores_assistant_replies():
 def test_latest_user_question_returns_none_without_user_messages():
     messages = [{"role": "assistant", "content": "Welcome to Ask CDE."}]
     assert latest_user_question(messages) is None
-\n\n\ndef test_latest_context_question_skips_vague_follow_ups():\n    messages = [\n        {"role": "user", "content": "How does the risk queue prioritize claims?"},\n        {"role": "assistant", "content": "It ranks by expected loss."},\n        {"role": "user", "content": "Why?"},\n        {"role": "assistant", "content": "Because reviewer capacity is limited."},\n        {"role": "user", "content": "Tell me more"},\n    ]\n    assert latest_context_question(messages) == "How does the risk queue prioritize claims?"\n\n\ndef test_latest_context_question_returns_none_without_substantive_prompt():\n    messages = [\n        {"role": "user", "content": "Why?"},\n        {"role": "assistant", "content": "Please ask a topic-specific question."},\n    ]\n    assert latest_context_question(messages) is None\n
+
+
+
+def test_latest_context_question_skips_vague_follow_ups():
+    messages = [
+        {"role": "user", "content": "How does the risk queue prioritize claims?"},
+        {"role": "assistant", "content": "It ranks by expected loss."},
+        {"role": "user", "content": "Why?"},
+        {"role": "assistant", "content": "Because reviewer capacity is limited."},
+        {"role": "user", "content": "Tell me more"},
+    ]
+    assert latest_context_question(messages) == "How does the risk queue prioritize claims?"
+
+
+def test_latest_context_question_returns_none_without_substantive_prompt():
+    messages = [
+        {"role": "user", "content": "Why?"},
+        {"role": "assistant", "content": "Please ask a topic-specific question."},
+    ]
+    assert latest_context_question(messages) is None
