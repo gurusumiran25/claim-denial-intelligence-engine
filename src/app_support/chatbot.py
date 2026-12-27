@@ -12,7 +12,7 @@ FAQ = [
      "## Market need\n\nProviders and revenue-cycle teams face claim rework, delayed reimbursement, avoidable denials, administrative cost, and limited reviewer capacity. A useful decision-support workflow should prioritize work by financial exposure, explain why a claim is flagged, and keep a human reviewer in control. This project demonstrates that workflow; it does not claim measured customer demand or commercial adoption."),
     (("impact", "value", "benefit", "outcome", "roi", "money", "financial"), "impact",
      "## Demonstrated business impact\n\nOn this project's synthetic-label test period, ranking by expected loss captured about 90% of simulated denied dollars in the top 10% of claims, versus about 72% when ranking by denial probability alone. The ROI simulator exposes review-cost and fix-rate assumptions. These are back-test results under simulated labels—not realized savings, payer outcomes, or a guaranteed return."),
-    (("technology", "tech stack", "tools", "language", "framework", "used"), "technology",
+    (("technology", "tech", "tools", "language", "framework", "used"), "technology",
      "## Technology stack\n\n- **Python:** ingestion, feature engineering, modeling, analytics and application logic.\n- **Pandas / NumPy / PyArrow:** tabular processing and Parquet data.\n- **DuckDB:** local analytical warehouse and reproducible full-data build.\n- **dbt:** staged transformations, feature marts and data-quality/leakage tests.\n- **scikit-learn:** baseline modeling, TF-IDF retrieval and evaluation utilities.\n- **LightGBM:** gradient-boosted denial-risk model.\n- **SHAP:** claim-level model-driver explanations.\n- **FastAPI / Pydantic / Uvicorn:** validated prediction and what-if API.\n- **Streamlit / Altair:** interactive dashboard and visual analytics.\n- **Docker / GitHub Actions / pytest / Ruff:** packaging, automated tests, linting and CI.\n\nThe deployed dashboard runs from its bundled demo assets; it does not need a paid AI API."),
     (("architecture", "flow", "pipeline", "end to end", "workflow", "how does"), "architecture",
      "## End-to-end architecture\n\nCMS DE-SynPUF Sample 1 files are cleaned into claim-level data. A reproducible simulator creates demonstration denial labels and submission fields. DuckDB/dbt builds time-aware, leakage-controlled features. Logistic regression and LightGBM are evaluated chronologically; SHAP and calibration checks support interpretation. A demo bundle feeds the Streamlit dashboard and FastAPI endpoints. Separate modules provide root-cause analysis, ROI scenarios, policy-note retrieval for appeal drafting, and this offline project Q&A assistant."),
@@ -61,6 +61,21 @@ def render_chatbot() -> None:
             st.caption("Free offline project assistant · no API key or internet required")
             st.write("Ask about the project, business case, technologies, model, impact or limitations.")
             messages = st.session_state.setdefault("cde_chat_messages", [])
+            with st.form("cde_chat_form", clear_on_submit=True):
+                question = st.text_input(
+                    "Your question",
+                    placeholder="Why is this project needed in the market?",
+                    label_visibility="collapsed",
+                )
+                submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
+            if submitted and question.strip():
+                result = answer_question(question, _assistant())
+                sources = [
+                    (item.passage.source, item.passage.heading, item.passage.text[:900])
+                    for item in result["evidence"]
+                ]
+                messages.append({"role": "user", "content": question.strip()})
+                messages.append({"role": "assistant", "content": result["answer"], "sources": sources})
             for item in messages[-12:]:
                 with st.chat_message(item["role"]):
                     st.markdown(item["content"])
@@ -69,12 +84,3 @@ def render_chatbot() -> None:
                             for source, heading, excerpt in item["sources"]:
                                 st.markdown(f"**{heading}** · {source}")
                                 st.caption(excerpt)
-            with st.form("cde_chat_form", clear_on_submit=True):
-                question = st.text_input("Your question", placeholder="Why is this project needed in the market?", label_visibility="collapsed")
-                submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
-            if submitted and question.strip():
-                result = answer_question(question, _assistant())
-                sources = [(item.passage.source, item.passage.heading, item.passage.text[:900]) for item in result["evidence"]]
-                messages.append({"role": "user", "content": question.strip()})
-                messages.append({"role": "assistant", "content": result["answer"], "sources": sources})
-                st.rerun()
