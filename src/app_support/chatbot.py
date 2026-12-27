@@ -248,9 +248,23 @@ def answer_question(question: str, assistant=None, context: str | None = None) -
             default=(0, 0, None),
         )[2]
 
-    # A new, explicit intent always wins. Use the previous user question only
-    # when the current message is too short or vague to identify an FAQ topic.
-    selected = select_faq(query)
+    # Short conversational prompts such as "Why?" are follow-ups, not
+    # standalone purpose questions. Let the previous question supply their topic.
+    vague_follow_ups = {
+        "why",
+        "why?",
+        "how",
+        "how?",
+        "explain",
+        "explain?",
+        "tell me more",
+        "more",
+        "more?",
+        "can you explain",
+        "what about that",
+    }
+    is_vague_follow_up = query in vague_follow_ups
+    selected = None if context and is_vague_follow_up else select_faq(query)
     retrieval_query = question
     if context and context.strip():
         retrieval_query = f"{context.strip()} {question}"
