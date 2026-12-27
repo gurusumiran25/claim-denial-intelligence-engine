@@ -11,17 +11,23 @@ from src.project_assistant import build_assistant
 
 VAGUE_FOLLOW_UPS = {
     "why",
-    "why?",
     "how",
-    "how?",
     "explain",
-    "explain?",
     "tell me more",
     "more",
-    "more?",
     "can you explain",
+    "could you explain",
+    "please explain",
     "what about that",
+    "go on",
+    "elaborate",
 }
+
+
+def is_vague_follow_up(prompt: str) -> bool:
+    """Recognize short follow-ups consistently, ignoring case and punctuation."""
+    normalized = re.sub(r"[.!?]+$", "", " ".join(prompt.lower().split())).strip()
+    return normalized in VAGUE_FOLLOW_UPS
 
 FAQ = [
     (
@@ -267,23 +273,10 @@ def answer_question(question: str, assistant=None, context: str | None = None) -
 
     # Short conversational prompts such as "Why?" are follow-ups, not
     # standalone purpose questions. Let the previous question supply their topic.
-    vague_follow_ups = {
-        "why",
-        "why?",
-        "how",
-        "how?",
-        "explain",
-        "explain?",
-        "tell me more",
-        "more",
-        "more?",
-        "can you explain",
-        "what about that",
-    }
-    is_vague_follow_up = query in vague_follow_ups
-    selected = None if context and is_vague_follow_up else select_faq(query)
+    vague_follow_up = is_vague_follow_up(question)
+    selected = None if context and vague_follow_up else select_faq(query)
     retrieval_query = question
-    if context and context.strip() and is_vague_follow_up:
+    if context and context.strip() and vague_follow_up:
         retrieval_query = f"{context.strip()} {question}"
         if selected is None:
             selected = select_faq(" ".join(retrieval_query.lower().split()))
@@ -329,8 +322,7 @@ def latest_context_question(messages: list[dict]) -> str | None:
         if item.get("role") != "user":
             continue
         prompt = item.get("content", "").strip()
-        normalized = re.sub(r"[.!?]+$", "", prompt.lower()).strip()
-        if normalized and normalized not in VAGUE_FOLLOW_UPS:
+        if prompt and not is_vague_follow_up(prompt):
             return prompt
     return None
 
