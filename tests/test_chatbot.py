@@ -46,3 +46,30 @@ def test_chatbot_does_not_route_generic_word_used_to_technology_faq():
     result = answer_question(question, EmptyAssistant())
     assert "Technology stack" not in result["answer"]
     assert "couldn't find enough support" in result["answer"]
+
+
+
+def test_chatbot_explains_expected_loss_claim_prioritization():
+    result = answer_question("How does the risk queue prioritize claims?", EmptyAssistant())
+    assert "predicted denial probability multiplied by claim amount" in result["answer"]
+    assert "about 90%" in result["answer"]
+    assert "synthetic-label" in result["answer"]
+
+
+def test_chatbot_explains_shap_without_claiming_causality():
+    result = answer_question("How do SHAP explanations show claim risk drivers?", EmptyAssistant())
+    assert "TreeSHAP" in result["answer"]
+    assert "not proof of causation" in result["answer"]
+
+
+def test_chatbot_explains_what_if_scenarios_as_estimates():
+    result = answer_question("What happens in a what-if authorization scenario?", EmptyAssistant())
+    assert "/whatif" in result["answer"]
+    assert "not a confirmed payer response" in result["answer"]
+
+
+def test_chatbot_explains_appeal_copilot_evidence_gate():
+    result = answer_question("How does the appeal copilot use supporting records?", EmptyAssistant())
+    assert "policy support" in result["answer"]
+    assert "abstains" in result["answer"]
+    assert "not an automatic payer submission" in result["answer"]
