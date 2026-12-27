@@ -301,11 +301,7 @@ def render_chatbot() -> None:
                 submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
             if submitted and question.strip():
                 previous_question = next(
-                    (
-                        item["content"]
-                        for item in reversed(messages)
-                        if item["role"] == "user"
-                    ),
+                    (item["content"] for item in reversed(messages) if item["role"] == "user"),
                     None,
                 )
                 result = answer_question(
