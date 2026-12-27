@@ -67,13 +67,13 @@ def _split_markdown(source: str, content: str) -> list[Passage]:
         line = raw.strip()
         if fence is not None:
             paragraphs.append(raw.rstrip())
-            if re.match(rf"^{re.escape(fence[0])}{{{len(fence)}}}\\s*$", line):
+            if re.match(rf"^{re.escape(fence[0])}{{{len(fence)}}}\s*$", line):
                 fence = None
             continue
         if re.match(r"^(`{3,}|~{3,})", line):
             paragraphs.append(raw.rstrip())
             fence = line[: len(line) - len(line.lstrip("`~"))]
-        elif re.match(r"^#{1,6}(?:\\s+|$)", line):
+        elif re.match(r"^#{1,6}(?:\s+|$)", line):
             flush()
             heading = line.lstrip("#").strip() or "Overview"
         elif not line:
