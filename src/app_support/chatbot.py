@@ -32,6 +32,27 @@ def is_vague_follow_up(prompt: str) -> bool:
 
 FAQ = [
     (
+        (
+            "what can you do",
+            "what can i ask",
+            "what can you help with",
+            "how can you help",
+            "what questions can i ask",
+            "what do you know about this project",
+        ),
+        "assistant_help",
+        """## What you can ask the project assistant
+
+I can help explain this repository using its documented project facts. Try asking about:
+- **Business purpose:** why the project exists and the revenue-cycle problem it demonstrates.
+- **Product walkthrough:** what each of the seven dashboard pages does.
+- **Technical design:** the data pipeline, feature engineering, model, SHAP explanations, API and deployment.
+- **Evidence and results:** documented test metrics, expected-loss ranking and ROI assumptions.
+- **Controls and limitations:** simulated labels, leakage controls, appeal evidence gates, CI coverage and what is still needed before real-payer use.
+
+I use deterministic FAQ answers and local documentation retrieval, not a general-purpose LLM. I show repository evidence when available and may abstain when the documentation does not support an answer.""",
+    ),
+    (
         ("why", "problem", "purpose", "built", "made", "need"),
         "purpose",
         """## Why this project exists
