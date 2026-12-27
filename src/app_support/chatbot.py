@@ -30,7 +30,7 @@ Providers and revenue-cycle teams face claim rework, delayed reimbursement, avoi
 On this project's synthetic-label test period, ranking by expected loss captured about 90% of simulated denied dollars in the top 10% of claims, versus about 72% when ranking by denial probability alone. The ROI simulator exposes review-cost and fix-rate assumptions. These are back-test results under simulated labels—not realized savings, payer outcomes, or a guaranteed return.""",
     ),
     (
-        ("technology", "tech", "tools", "language", "framework", "used"),
+        ("technology", "tech", "tools", "language", "framework", "libraries", "stack"),
         "technology",
         """## Technology stack
 
@@ -104,11 +104,18 @@ def answer_question(question: str, assistant=None) -> dict:
             "evidence": [],
         }
 
-    selected = max(
-        (item for item in FAQ if any(term in query for term in item[0])),
-        key=lambda item: max(len(term) for term in item[0] if term in query),
-        default=None,
-    )
+    def phrase_matches(term: str) -> bool:
+        # Match whole words/phrases, not arbitrary substrings (e.g. "tech" in "technicality").
+        return re.search(rf"(?<!\\w){re.escape(term)}(?!\\w)", query) is not None
+
+    scored = []
+    for item in FAQ:
+        matches = [term for term in item[0] if phrase_matches(term)]
+        if matches:
+            # Prefer the most specific matched phrase; use total matched phrase length
+            # as a deterministic tie-breaker for questions containing several intents.
+            scored.append((max(map(len, matches)), sum(map(len, matches)), item))
+    selected = max(scored, key=lambda result: (result[0], result[1]), default=(0, 0, None))[2]
     if assistant is None:
         assistant = build_assistant()
 
