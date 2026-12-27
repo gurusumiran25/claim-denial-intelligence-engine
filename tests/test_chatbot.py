@@ -110,3 +110,40 @@ def test_chatbot_distinguishes_unknown_from_inactive_coverage():
     )
     assert "NULL" in result["answer"]
     assert "known inactive coverage" in result["answer"]
+
+def test_chatbot_uses_previous_question_for_vague_follow_up():
+    result = answer_question(
+        "Why?",
+        EmptyAssistant(),
+        context="How does the risk queue prioritize claims?",
+    )
+    assert "Risk queue and expected-loss prioritization" in result["answer"]
+    assert "predicted denial probability multiplied by claim amount" in result["answer"]
+
+
+def test_chatbot_explicit_follow_up_topic_overrides_previous_context():
+    result = answer_question(
+        "What are the production limitations?",
+        EmptyAssistant(),
+        context="How does the risk queue prioritize claims?",
+    )
+    assert "Limitations and next steps" in result["answer"]
+    assert "not a production healthcare service" in result["answer"]
+
+
+def test_chatbot_includes_previous_question_in_retrieval_context():
+    class RecordingAssistant:
+        question = None
+
+        def answer(self, question, k=3):
+            self.question = question
+            return {"evidence": []}
+
+    assistant = RecordingAssistant()
+    answer_question(
+        "Why?",
+        assistant,
+        context="How does the risk queue prioritize claims?",
+    )
+    assert assistant.question == "How does the risk queue prioritize claims? Why?"
+
