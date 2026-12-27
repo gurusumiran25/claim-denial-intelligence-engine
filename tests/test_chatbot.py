@@ -24,6 +24,22 @@ def test_chatbot_answers_common_project_questions_without_external_ai():
         assert expected in result["answer"]
 
 
+def test_chatbot_explains_all_seven_dashboard_pages():
+    result = answer_question("What pages are in the dashboard?", EmptyAssistant())
+    answer = result["answer"]
+    for page in (
+        "Overview",
+        "Risk queue",
+        "Root causes",
+        "Model and drift",
+        "ROI simulator",
+        "Appeal copilot",
+        "Ask the project",
+    ):
+        assert page in answer
+    assert "do not automatically submit claims or appeals" in answer
+
+
 def test_chatbot_is_honest_about_synthetic_labels_and_production_limits():
     result = answer_question(
         "Can this be used with real payer data in production?",
