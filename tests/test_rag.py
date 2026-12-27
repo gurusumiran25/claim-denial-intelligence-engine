@@ -64,6 +64,38 @@ def test_human_flags_default_to_false():
     )
 
 
+@pytest.mark.parametrize("value", [None, float("nan"), "unknown", ""])
+def test_unknown_coverage_stays_unknown(value):
+    f = normalize_facts(facts(coverage_active=value))
+    assert f["coverage_active"] is None
+    assert not evaluate("coverage_active", f)
+    assert not evaluate("coverage_inactive", f)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [(True, True), (False, False), ("true", True), ("false", False), (1, True), (0, False)],
+)
+def test_known_coverage_is_preserved(value, expected):
+    f = normalize_facts(facts(coverage_active=value))
+    assert f["coverage_active"] is expected
+    assert evaluate("coverage_active", f) is expected
+    assert evaluate("coverage_inactive", f) is (not expected)
+
+
+def test_pandas_na_coverage_stays_unknown():
+    pd = pytest.importorskip("pandas")
+    f = normalize_facts(facts(coverage_active=pd.NA))
+    assert f["coverage_active"] is None
+    assert not evaluate("coverage_active", f)
+    assert not evaluate("coverage_inactive", f)
+
+
+def test_invalid_coverage_value_is_rejected():
+    with pytest.raises(ValueError, match="Invalid boolean value"):
+        normalize_facts(facts(coverage_active="maybe"))
+
+
 def test_retriever_finds_the_right_note(kb):
     _, _, rt = kb
     top = rt.search("timely filing limit 12 months after date of service", k=1)[0][0]["id"]
