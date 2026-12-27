@@ -73,7 +73,7 @@ On this project's synthetic-label test period, ranking by expected loss captured
 The deployed dashboard runs from its bundled demo assets; it does not need a paid AI API.""",
     ),
     (
-        ("architecture", "flow", "pipeline", "end to end", "workflow", "how does"),
+        ("architecture", "flow", "pipeline", "end to end", "workflow"),
         "architecture",
         """## End-to-end architecture
 
@@ -190,6 +190,9 @@ The project assistant uses local TF-IDF retrieval over committed Markdown docume
     ),
     (
         (
+            "api",
+            "endpoint",
+            "endpoints",
             "api endpoint",
             "fastapi",
             "predict endpoint",
