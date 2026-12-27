@@ -1,58 +1,62 @@
-# Streamlit Community Cloud deployment
+# Railway deployment and operations
 
-The recommended hosting target for the portfolio dashboard is Streamlit Community Cloud, the same platform used for the PulseForge dashboard.
+## Current deployment status
 
-## Why this is a single-app deployment
+The project owner has confirmed that the portfolio website is currently working on Railway. This guide documents the current hosting direction and safe operating practices; it does not assert an unverified public URL, service name, plan, region, or start command.
 
-The Streamlit pages load the committed `demo/` sample, model bundle, report tables and local policy notes directly. They do not call the FastAPI service. Therefore the seven-page dashboard can run as one Streamlit app; deploying FastAPI is not a prerequisite for the current UI.
+**Important:** do not create a replacement Railway project or change the existing service configuration just to match this document. Preserve the currently working deployment.
 
-The API remains available in the repository and can be hosted separately if external clients need `/predict`, `/whatif` or `/rank`. Do not try to start Streamlit and Uvicorn as two long-running processes inside one Community Cloud app.
+## Application components
 
-## Repository configuration
+- **Streamlit UI:** the portfolio-facing application, with seven pages and the offline project assistant.
+- **FastAPI:** a separate API entry point for clients that need prediction, what-if and ranking endpoints. The Streamlit pages can load the committed `demo/` bundle locally and do not inherently require the API service.
+- **Demo assets:** the committed `demo/` directory contains the smaller offline sample, model bundle and report data. The full CMS build artifact is not intended to be copied into a small hosted web service.
 
-- Entrypoint: `app/streamlit_app.py`
-- Dependencies: `app/requirements.txt` (includes the root runtime requirements)
-- Streamlit configuration: `.streamlit/config.toml`
-- Bundled data and model: `demo/`
-- No secrets or external database credentials are required for the offline demo.
+## Safe deployment maintenance
 
-Community Cloud initializes the app from the repository root. Keep the root `.streamlit/config.toml` in place and use forward-slash paths.
+Before changing Railway:
 
-## Deploy
+1. Open the existing Railway project and identify the service currently serving the working website.
+2. Record its current GitHub repository, branch, root directory, build method, start command, environment variables and health-check path.
+3. Confirm the deployed commit and inspect the latest successful GitHub Actions run.
+4. Make code changes on GitHub and wait for CI to pass.
+5. Deploy only through the existing service's established deployment flow. Do not change the start command, Dockerfile, root directory or health check unless a verified failure requires it.
+6. After deployment, open the public website and verify the Overview, Risk queue, Root causes, Model and drift, ROI simulator, Appeal copilot and Ask the Project pages.
+7. If the service fails, use Railway's deployment logs and roll back to the last known-good deployment rather than repeatedly changing settings.
 
-1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with the GitHub account that owns this repository.
-2. Connect/authorize GitHub access if prompted. The repository is public, but Streamlit still needs permission to read it.
-3. Choose **Create app**.
-4. Set repository to `gurusumiran25/claim-denial-intelligence-engine`.
-5. Set branch to `main` after the deployment-preparation pull request is merged.
-6. Set the main file path to `app/streamlit_app.py`.
-7. In **Advanced settings**, choose **Python 3.11** to match the project's tested container runtime.
-8. Leave Secrets empty; the offline demo does not require API keys.
-9. Deploy and wait for dependency installation and app startup.
+## Health and smoke checks
 
-Streamlit assigns a `.streamlit.app` URL (or lets the owner choose an available subdomain). The actual URL is only known after the owner deploys the app.
+The API exposes `/health` for liveness and `/ready` for readiness, along with `/model`, `/predict`, `/whatif` and `/rank`. Confirm the actual configured Railway health-check path before changing it. The Streamlit application should be checked by loading its public root URL and navigating through its pages; do not assume an API health endpoint is also a valid Streamlit health check.
 
-## Verify the deployment
+## Local run
 
-- The app opens without a Python import or missing-file error.
-- The Overview page shows the claims represented, demo sample size and model version.
-- Open all seven pages: Overview, Risk queue, Root causes, Model and drift, ROI simulator, Appeal copilot, and Ask the project.
-- On Risk queue, confirm the claim table and what-if scenarios load.
-- On Appeal copilot, confirm the evidence checkboxes and cite-or-abstain behavior work.
-- On Ask the project, confirm retrieved answers include source sections.
-- Confirm the synthetic-data disclaimer remains visible.
+From the repository root with Python 3.11+:
 
-## Resource and data notes
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements-dev.txt -r requirements-app.txt
 
-- Community Cloud is a shared free hosting service with resource limits that may change. Large dependency installs or model/data loading can still fail if the app exceeds available resources; a successful deployment is not guaranteed solely by configuration.
-- The UI uses the smaller committed `demo/` bundle, not the ~602 MB full-data build artifact. Do not add the full CMS training dataset to the hosted app.
-- The app's feedback CSV is local to the running instance and should be treated as ephemeral, not as a durable audit log.
-- This is a synthetic portfolio demo. Do not upload real patient information or present simulated-label metrics as validated payer performance.
+# Streamlit UI
+streamlit run app/streamlit_app.py
 
-## Optional FastAPI deployment
+# Optional API in a second terminal
+uvicorn src.serving.api:app --host 127.0.0.1 --port 8000
+```
 
-The FastAPI service is independent of the Streamlit UI. If API hosting is later required, deploy `src.serving.api:app` as its own web service using Uvicorn and set `APP_DATA_DIR=demo` and `MODELS_DIR=demo/model`. Verify `/health`, `/ready`, `/model` and `/docs`. A separate API host may have different sleep, quota and availability behavior; it is not required for the Streamlit dashboard.
+The UI normally opens at `http://localhost:8501`; API documentation is at `http://127.0.0.1:8000/docs`.
 
-## Previous Render setup
+## Configuration and data cautions
 
-`render.yaml` and the earlier Render configuration are retained for reference and rollback. They are not needed for Streamlit Community Cloud.
+- Keep secrets in Railway's environment-variable facility; never commit credentials.
+- Do not upload real patient information or PHI to this portfolio application.
+- Use the small committed `demo/` bundle for the hosted demo. Do not include the ~602 MB full-data build artifact in the web image.
+- Feedback written to a local container filesystem may be ephemeral. Do not describe it as durable audit storage unless a persistent database has been configured and verified.
+- Railway plan limits, sleeping behavior, pricing and quotas can change; check the current Railway project settings rather than relying on historical assumptions.
+
+## Other hosting configuration
+
+The repository retains legacy `render.yaml` configuration for reference. It is not the source of truth for the current Railway deployment. Streamlit Community Cloud instructions from earlier experiments are not the current deployment guide.
+
+## Production limitations
+
+This remains a synthetic portfolio demonstration. Denial labels are simulated, and CMS DE-SynPUF is synthetic. Real adjudicated-payer validation, security/privacy review, access control, durable audit logging, monitoring and operational governance are required before any real-world use.
