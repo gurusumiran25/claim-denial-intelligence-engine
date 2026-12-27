@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SOURCES = (
     "README.md",
     "docs/ARCHITECTURE.md",
+    "docs/DEPLOYMENT.md",
+    "docs/AGILE_DELIVERY_PLAN.md",
+    "docs/PORTFOLIO_PACK.md",
     "docs/API.md",
     "docs/PROJECT_LOG.md",
     "docs/RUNBOOK.md",
