@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import re
+
 import streamlit as st
 
 from src.project_assistant import build_assistant
@@ -106,7 +108,7 @@ def answer_question(question: str, assistant=None) -> dict:
 
     def phrase_matches(term: str) -> bool:
         # Match whole words/phrases, not arbitrary substrings (e.g. "tech" in "technicality").
-        return re.search(rf"(?<!\\w){re.escape(term)}(?!\\w)", query) is not None
+        return re.search(rf"(?<!\w){re.escape(term)}(?!\w)", query) is not None
 
     scored = []
     for item in FAQ:
