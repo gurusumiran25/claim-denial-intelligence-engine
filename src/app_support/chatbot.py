@@ -66,6 +66,34 @@ The deployed dashboard runs from its bundled demo assets; it does not need a pai
 CMS DE-SynPUF Sample 1 files are cleaned into claim-level data. A reproducible simulator creates demonstration denial labels and submission fields. DuckDB/dbt builds time-aware, leakage-controlled features. Logistic regression and LightGBM are evaluated chronologically; SHAP and calibration checks support interpretation. A demo bundle feeds the Streamlit dashboard and FastAPI endpoints. Separate modules provide root-cause analysis, ROI scenarios, policy-note retrieval for appeal drafting, and this offline project Q&A assistant.""",
     ),
     (
+        ("expected loss", "risk queue", "prioritize", "prioritization", "claim ranking", "rank claims"),
+        "risk_queue",
+        """## Risk queue and expected-loss prioritization
+
+The risk queue estimates denial probability and expected financial exposure. Expected loss is calculated as predicted denial probability multiplied by claim amount. This helps reviewers prioritize potentially expensive claims instead of sorting by probability alone. In the documented synthetic-label test period, the top 10% by expected loss captured about 90% of simulated denied dollars, compared with about 72% for probability-only ranking. These are back-test results, not guaranteed savings or real-payer outcomes.""",
+    ),
+    (
+        ("shap", "feature driver", "risk driver", "explainability", "explain a claim"),
+        "shap",
+        """## SHAP explanations and claim drivers
+
+The project uses TreeSHAP to explain the LightGBM prediction for an individual claim. The explanation identifies model features that push the score higher or lower and helps a reviewer inspect why a claim was flagged. These are contributions to the model prediction, not proof of causation, a clinical judgment, or a guarantee that changing a feature will change the payer's decision.""",
+    ),
+    (
+        ("what-if", "what if", "scenario", "authorization correction", "test a correction"),
+        "what_if",
+        """## What-if analysis
+
+The what-if workflow lets a reviewer compare the model's current claim-risk estimate with a scenario in which a selected submission field is corrected, such as authorization status. The API exposes this through the /whatif endpoint. It is a model-based scenario, not a confirmed payer response or a promise that the correction will prevent a denial. Reviewers must verify the underlying facts before acting.""",
+    ),
+    (
+        ("appeal copilot", "appeal letter", "appeal draft", "supporting records", "appeal"),
+        "appeal",
+        """## Evidence-aware appeal copilot
+
+The appeal copilot combines a rule-based playbook with offline retrieval over policy notes. It only drafts arguments when relevant policy support is retrieved and the user confirms that supporting records are available. If evidence is missing or retrieval is insufficient, it abstains rather than inventing citations or clinical facts. The output is a draft for human review—not legal or clinical advice and not an automatic payer submission.""",
+    ),
+    (
         ("model", "lightgbm", "accuracy", "roc", "auc", "metrics", "performance"),
         "model",
         """## Model and evaluation
