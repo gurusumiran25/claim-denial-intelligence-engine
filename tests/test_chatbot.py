@@ -1,4 +1,4 @@
-from src.app_support.chatbot import answer_question
+from src.app_support.chatbot import answer_question, latest_user_question
 
 
 class EmptyAssistant:
@@ -147,3 +147,19 @@ def test_chatbot_includes_previous_question_in_retrieval_context():
         context="How does the risk queue prioritize claims?",
     )
     assert assistant.question == "How does the risk queue prioritize claims? Why?"
+
+
+
+def test_latest_user_question_ignores_assistant_replies():
+    messages = [
+        {"role": "user", "content": "How does the risk queue work?"},
+        {"role": "assistant", "content": "It ranks by expected loss."},
+        {"role": "user", "content": "Why?"},
+        {"role": "assistant", "content": "Because reviewer capacity is limited."},
+    ]
+    assert latest_user_question(messages) == "Why?"
+
+
+def test_latest_user_question_returns_none_without_user_messages():
+    messages = [{"role": "assistant", "content": "Welcome to Ask CDE."}]
+    assert latest_user_question(messages) is None
