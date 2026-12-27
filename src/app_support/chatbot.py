@@ -66,7 +66,14 @@ The deployed dashboard runs from its bundled demo assets; it does not need a pai
 CMS DE-SynPUF Sample 1 files are cleaned into claim-level data. A reproducible simulator creates demonstration denial labels and submission fields. DuckDB/dbt builds time-aware, leakage-controlled features. Logistic regression and LightGBM are evaluated chronologically; SHAP and calibration checks support interpretation. A demo bundle feeds the Streamlit dashboard and FastAPI endpoints. Separate modules provide root-cause analysis, ROI scenarios, policy-note retrieval for appeal drafting, and this offline project Q&A assistant.""",
     ),
     (
-        ("expected loss", "risk queue", "prioritize", "prioritization", "claim ranking", "rank claims"),
+        (
+            "expected loss",
+            "risk queue",
+            "prioritize",
+            "prioritization",
+            "claim ranking",
+            "rank claims",
+        ),
         "risk_queue",
         """## Risk queue and expected-loss prioritization
 
