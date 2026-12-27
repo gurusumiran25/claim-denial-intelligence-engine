@@ -146,4 +146,3 @@ def test_chatbot_includes_previous_question_in_retrieval_context():
         context="How does the risk queue prioritize claims?",
     )
     assert assistant.question == "How does the risk queue prioritize claims? Why?"
-
