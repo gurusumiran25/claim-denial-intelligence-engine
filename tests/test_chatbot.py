@@ -215,3 +215,4 @@ def test_trim_chat_history_supports_custom_limit_and_empty_history():
     messages = [{"content": str(index)} for index in range(3)]
     assert trim_chat_history(messages, limit=2) == messages[-2:]
     assert trim_chat_history(messages, limit=0) == []
+    assert trim_chat_history(messages, limit=-1) == []
