@@ -1,0 +1,171 @@
+"""Free, offline conversational project guide for the Streamlit app."""
+from __future__ import annotations
+
+import streamlit as st
+
+from src.project_assistant import build_assistant
+
+FAQ = [
+    (
+        ("why", "problem", "purpose", "built", "made", "need"),
+        "purpose",
+        """## Why this project exists
+
+Healthcare revenue-cycle teams cannot manually investigate every claim before submission. A queue sorted only by denial probability can overlook high-value claims. This prototype helps reviewers focus limited time on claims with the greatest estimated financial exposure, understand risk drivers, test possible corrections, investigate denial patterns, and prepare evidence-aware appeal drafts.""",
+    ),
+    (
+        ("market", "industry", "required", "business need", "revenue cycle"),
+        "market",
+        """## Market need
+
+Providers and revenue-cycle teams face claim rework, delayed reimbursement, avoidable denials, administrative cost, and limited reviewer capacity. A useful decision-support workflow should prioritize work by financial exposure, explain why a claim is flagged, and keep a human reviewer in control. This project demonstrates that workflow; it does not claim measured customer demand or commercial adoption.""",
+    ),
+    (
+        ("impact", "value", "benefit", "outcome", "roi", "money", "financial"),
+        "impact",
+        """## Demonstrated business impact
+
+On this project's synthetic-label test period, ranking by expected loss captured about 90% of simulated denied dollars in the top 10% of claims, versus about 72% when ranking by denial probability alone. The ROI simulator exposes review-cost and fix-rate assumptions. These are back-test results under simulated labels—not realized savings, payer outcomes, or a guaranteed return.""",
+    ),
+    (
+        ("technology", "tech", "tools", "language", "framework", "used"),
+        "technology",
+        """## Technology stack
+
+- **Python:** ingestion, feature engineering, modeling, analytics and application logic.
+- **Pandas / NumPy / PyArrow:** tabular processing and Parquet data.
+- **DuckDB:** local analytical warehouse and reproducible full-data build.
+- **dbt:** staged transformations, feature marts and data-quality/leakage tests.
+- **scikit-learn:** baseline modeling, TF-IDF retrieval and evaluation utilities.
+- **LightGBM:** gradient-boosted denial-risk model.
+- **SHAP:** claim-level model-driver explanations.
+- **FastAPI / Pydantic / Uvicorn:** validated prediction and what-if API.
+- **Streamlit / Altair:** interactive dashboard and visual analytics.
+- **Docker / GitHub Actions / pytest / Ruff:** packaging, automated tests, linting and CI.
+
+The deployed dashboard runs from its bundled demo assets; it does not need a paid AI API.""",
+    ),
+    (
+        ("architecture", "flow", "pipeline", "end to end", "workflow", "how does"),
+        "architecture",
+        """## End-to-end architecture
+
+CMS DE-SynPUF Sample 1 files are cleaned into claim-level data. A reproducible simulator creates demonstration denial labels and submission fields. DuckDB/dbt builds time-aware, leakage-controlled features. Logistic regression and LightGBM are evaluated chronologically; SHAP and calibration checks support interpretation. A demo bundle feeds the Streamlit dashboard and FastAPI endpoints. Separate modules provide root-cause analysis, ROI scenarios, policy-note retrieval for appeal drafting, and this offline project Q&A assistant.""",
+    ),
+    (
+        ("model", "lightgbm", "accuracy", "roc", "auc", "metrics", "performance"),
+        "model",
+        """## Model and evaluation
+
+The project compares a logistic-regression baseline with LightGBM using chronological train, validation and test periods. The documented LightGBM test ROC-AUC is 0.783 and PR-AUC is 0.497 on simulated labels. Expected-loss ranking is probability multiplied by claim amount. SHAP explains drivers; calibration and drift views help assess model behavior. Because the labels are simulated, these metrics do not estimate real-payer performance.""",
+    ),
+    (
+        ("data", "cms", "synpuf", "synthetic", "label"),
+        "data",
+        """## Data and important caveat
+
+The project uses public CMS DE-SynPUF Sample 1 claims. The data is synthetic, and denial outcomes plus filing-lag and authorization fields are simulated because the public source does not provide the target outcome needed for this exercise. The full-data pipeline processed about 5.07 million cleaned claims. This is suitable for demonstrating engineering and methodology, not validating performance on real adjudicated claims.""",
+    ),
+    (
+        ("agile", "jira", "scrum", "sprint", "user story", "brd"),
+        "delivery",
+        """## Business analysis and Agile delivery
+
+The repository includes a BRD/portfolio-oriented requirements story, a Jira-style epic and user-story plan, acceptance criteria, traceability and UAT scenarios. The delivery plan is documented as a reconstructed/proposed Scrum framework for a solo portfolio project. Do not present proposed ceremonies or Jira tickets as proof that a live team Jira board or formal Scrum ceremonies took place.""",
+    ),
+    (
+        ("limitation", "production", "real world", "real payer", "privacy", "security", "future"),
+        "limitations",
+        """## Limitations and next steps
+
+This is a portfolio decision-support prototype—not a production healthcare service. Labels are simulated; CMS DE-SynPUF is synthetic; policy notes are summaries; ROI assumptions are illustrative; and the appeal tool is a drafting aid, not legal/clinical advice or an automatic submission system. Before real use, validate on adjudicated payer data, replace generic notes with payer-specific contracts, complete privacy/security controls for PHI, add audit and durable feedback workflows, independently evaluate the model, and integrate with reviewer operations.""",
+    ),
+    (
+        ("resume", "interview", "explain", "tell me", "pitch", "summary"),
+        "pitch",
+        """## Interview-ready summary
+
+“I built an end-to-end healthcare claims analytics prototype that prioritizes claims for pre-submission review. It combines a leakage-aware data pipeline, dbt feature engineering, chronological model evaluation, LightGBM risk scoring, SHAP explanations, expected-loss ranking, root-cause analysis, what-if scenarios, ROI analysis, an evidence-gated appeal copilot, FastAPI and Streamlit. The key demonstration is that expected-loss ranking captures more simulated denied dollars within a constrained review queue than probability-only ranking. The main limitation is that denial labels are simulated, so real-payer validation remains future work.”""",
+    ),
+]
+
+
+def answer_question(question: str, assistant=None) -> dict:
+    """Return a useful FAQ answer plus source-backed repository passages."""
+    query = " ".join(question.lower().split())
+    if not query:
+        return {
+            "answer": (
+                "Ask about the project, business purpose, market need, data, model, "
+                "technology, impact or limitations."
+            ),
+            "evidence": [],
+        }
+
+    selected = max(
+        (item for item in FAQ if any(term in query for term in item[0])),
+        key=lambda item: max(len(term) for term in item[0] if term in query),
+        default=None,
+    )
+    if assistant is None:
+        assistant = build_assistant()
+
+    evidence = assistant.answer(question, k=3).get("evidence", [])
+    if selected:
+        answer = selected[2]
+    elif evidence:
+        answer = (
+            "I found relevant information in the project's own documentation. "
+            "Here are the most useful source passages."
+        )
+    else:
+        answer = (
+            "I couldn't find enough support for that question in the project knowledge I have. "
+            "Try asking about the business problem, market need, architecture, technology stack, "
+            "data, model results, expected-loss ranking, ROI, Agile delivery or limitations."
+        )
+    return {"answer": answer, "evidence": evidence}
+
+
+@st.cache_resource(show_spinner="Preparing the offline project knowledge…")
+def _assistant():
+    return build_assistant()
+
+
+def render_chatbot() -> None:
+    """Render a compact chat popover on every dashboard page."""
+    _, right = st.columns([5, 1])
+    with right:
+        with st.popover("💬 Ask CDE", use_container_width=True):
+            st.caption("Free offline project assistant · no API key or internet required")
+            st.write(
+                "Ask about the project, business case, technologies, model, impact or limitations."
+            )
+            messages = st.session_state.setdefault("cde_chat_messages", [])
+            with st.form("cde_chat_form", clear_on_submit=True):
+                question = st.text_input(
+                    "Your question",
+                    placeholder="Why is this project needed in the market?",
+                    label_visibility="collapsed",
+                )
+                submitted = st.form_submit_button(
+                    "Send", type="primary", use_container_width=True
+                )
+            if submitted and question.strip():
+                result = answer_question(question, _assistant())
+                sources = [
+                    (item.passage.source, item.passage.heading, item.passage.text[:900])
+                    for item in result["evidence"]
+                ]
+                messages.append({"role": "user", "content": question.strip()})
+                messages.append(
+                    {"role": "assistant", "content": result["answer"], "sources": sources}
+                )
+            for item in messages[-12:]:
+                with st.chat_message(item["role"]):
+                    st.markdown(item["content"])
+                    if item.get("sources"):
+                        with st.expander("Repository evidence"):
+                            for source, heading, excerpt in item["sources"]:
+                                st.markdown(f"**{heading}** · {source}")
+                                st.caption(excerpt)
