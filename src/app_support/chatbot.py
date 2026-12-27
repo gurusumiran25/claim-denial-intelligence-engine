@@ -83,7 +83,7 @@ The repository includes a BRD/portfolio-oriented requirements story, a Jira-styl
 This is a portfolio decision-support prototype—not a production healthcare service. Labels are simulated; CMS DE-SynPUF is synthetic; policy notes are summaries; ROI assumptions are illustrative; and the appeal tool is a drafting aid, not legal/clinical advice or an automatic submission system. Before real use, validate on adjudicated payer data, replace generic notes with payer-specific contracts, complete privacy/security controls for PHI, add audit and durable feedback workflows, independently evaluate the model, and integrate with reviewer operations.""",
     ),
     (
-        ("resume", "interview", "explain", "tell me", "pitch", "summary"),
+        ("resume", "interview", "project summary", "elevator pitch", "pitch"),
         "pitch",
         """## Interview-ready summary
 
