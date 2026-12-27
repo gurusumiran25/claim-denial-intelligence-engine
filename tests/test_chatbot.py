@@ -75,6 +75,7 @@ def test_chatbot_explains_appeal_copilot_evidence_gate():
     assert "abstains" in result["answer"]
     assert "not an automatic payer submission" in result["answer"]
 
+
 def test_chatbot_explains_temporal_leakage_controls():
     result = answer_question("How did the project prevent data leakage?", EmptyAssistant())
     assert "chronological train, validation and test periods" in result["answer"]
