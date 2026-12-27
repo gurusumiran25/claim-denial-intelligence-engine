@@ -149,6 +149,24 @@ def test_chatbot_includes_previous_question_in_retrieval_context():
     assert assistant.question == "How does the risk queue prioritize claims? Why?"
 
 
+def test_chatbot_does_not_mix_previous_topic_into_new_faq_retrieval():
+    class RecordingAssistant:
+        question = None
+
+        def answer(self, question, k=3):
+            self.question = question
+            return {"evidence": []}
+
+    assistant = RecordingAssistant()
+    result = answer_question(
+        "What are the production limitations?",
+        assistant,
+        context="How does the risk queue prioritize claims?",
+    )
+    assert "Limitations and next steps" in result["answer"]
+    assert assistant.question == "What are the production limitations?"
+
+
 def test_latest_user_question_ignores_assistant_replies():
     messages = [
         {"role": "user", "content": "How does the risk queue work?"},
