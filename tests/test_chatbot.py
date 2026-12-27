@@ -69,7 +69,9 @@ def test_chatbot_explains_what_if_scenarios_as_estimates():
 
 
 def test_chatbot_explains_appeal_copilot_evidence_gate():
-    result = answer_question("How does the appeal copilot use supporting records?", EmptyAssistant())
+    result = answer_question(
+        "How does the appeal copilot use supporting records?", EmptyAssistant()
+    )
     assert "policy support" in result["answer"]
     assert "abstains" in result["answer"]
     assert "not an automatic payer submission" in result["answer"]
