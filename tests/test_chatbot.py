@@ -33,6 +33,7 @@ def test_chatbot_falls_back_when_question_is_outside_project_knowledge():
     assert "couldn't find enough support" in result["answer"]
 
 
+
 def test_chatbot_answers_deployment_and_local_run_questions():
     question = "Where is the website deployed and how do I run it locally?"
     result = answer_question(question, EmptyAssistant())
