@@ -149,7 +149,6 @@ def test_chatbot_includes_previous_question_in_retrieval_context():
     assert assistant.question == "How does the risk queue prioritize claims? Why?"
 
 
-
 def test_latest_user_question_ignores_assistant_replies():
     messages = [
         {"role": "user", "content": "How does the risk queue work?"},
