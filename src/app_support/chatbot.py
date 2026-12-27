@@ -313,6 +313,18 @@ def latest_user_question(messages: list[dict]) -> str | None:
     )
 
 
+def latest_context_question(messages: list[dict]) -> str | None:
+    """Return the latest substantive user prompt, skipping vague follow-ups."""
+    for item in reversed(messages):
+        if item.get("role") != "user":
+            continue
+        prompt = item.get("content", "").strip()
+        normalized = re.sub(r"[.!?]+$", "", prompt.lower()).strip()
+        if normalized and normalized not in VAGUE_FOLLOW_UPS:
+            return prompt
+    return None
+
+
 @st.cache_resource(show_spinner="Preparing the offline project knowledge…")
 def _assistant():
     return build_assistant()
