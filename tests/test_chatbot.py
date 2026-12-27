@@ -186,7 +186,6 @@ def test_latest_user_question_returns_none_without_user_messages():
     assert latest_user_question(messages) is None
 
 
-
 def test_latest_context_question_skips_vague_follow_ups():
     messages = [
         {"role": "user", "content": "How does the risk queue prioritize claims?"},
