@@ -32,7 +32,7 @@ Providers and revenue-cycle teams face claim rework, delayed reimbursement, avoi
 On this project's synthetic-label test period, ranking by expected loss captured about 90% of simulated denied dollars in the top 10% of claims, versus about 72% when ranking by denial probability alone. The ROI simulator exposes review-cost and fix-rate assumptions. These are back-test results under simulated labels—not realized savings, payer outcomes, or a guaranteed return.""",
     ),
     (
-        ("technology", "tech", "tools", "language", "framework", "libraries", "stack"),
+        ("technology", "technologies", "tech", "tools", "language", "framework", "libraries", "stack"),
         "technology",
         """## Technology stack
 
@@ -83,6 +83,15 @@ The repository includes a BRD/portfolio-oriented requirements story, a Jira-styl
         """## Limitations and next steps
 
 This is a portfolio decision-support prototype—not a production healthcare service. Labels are simulated; CMS DE-SynPUF is synthetic; policy notes are summaries; ROI assumptions are illustrative; and the appeal tool is a drafting aid, not legal/clinical advice or an automatic submission system. Before real use, validate on adjudicated payer data, replace generic notes with payer-specific contracts, complete privacy/security controls for PHI, add audit and durable feedback workflows, independently evaluate the model, and integrate with reviewer operations.""",
+    ),
+    (
+        ("deployment", "deployed", "hosting", "railway", "run locally", "start locally"),
+        "deployment",
+        """## Hosting and running the project
+
+The project owner has confirmed that the portfolio website is currently working on Railway. Preserve the existing working Railway service; do not create a replacement or change its configuration just to match documentation. The repository deployment guide deliberately does not assume a public URL, service name, plan, region or start command.
+
+The Streamlit UI is the portfolio-facing application. FastAPI is a separate optional API entry point. For local use, install requirements-dev.txt and requirements-app.txt, then run streamlit run app/streamlit_app.py. The API can be started separately with Uvicorn. See docs/DEPLOYMENT.md for the safe-deployment checklist."""
     ),
     (
         ("resume", "interview", "project summary", "elevator pitch", "pitch"),
