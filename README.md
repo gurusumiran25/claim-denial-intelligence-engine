@@ -149,6 +149,7 @@ Use these repository-hosted documents for technical review and interview prepara
 |---|---|
 | [Agile delivery plan](docs/AGILE_DELIVERY_PLAN.md) | Jira-style epics and stories, proposed four-sprint plan, Scrum events, acceptance criteria, RTM and UAT |
 | [Portfolio pack](docs/PORTFOLIO_PACK.md) | Project overview and portfolio/interview context |
+| [Interview guide](docs/INTERVIEW_GUIDE.md) | 60-second explanation, resume bullets, technical Q&A and demo checklist |
 | [Architecture](docs/ARCHITECTURE.md) | End-to-end system architecture and data flow |
 | [Model card](docs/model_card.md) | Model purpose, evaluation approach, metrics and limitations |
 | [ML and business-validation audit](docs/ml_business_validation_audit.md) | Temporal validation, leakage, metric and ROI audit; external validation gates |
