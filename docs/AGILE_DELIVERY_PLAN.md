@@ -68,3 +68,15 @@ Requirements are mapped to evidence such as pipeline tests, dbt tests, the model
 ## Important project limitation
 
 The project uses public CMS DE-SynPUF synthetic claims and simulated denial labels. Model metrics and business scenarios are demonstrative only and must not be represented as validated real-payer performance or realized operational savings.
+
+## User story examples in standard format
+
+The following examples make the user value explicit; the existing Jira-style story IDs and acceptance criteria remain the planning references.
+
+- **CDE-101 — Claims data foundation:** As a revenue-cycle analyst, I want cleaned claim records with documented missing-value handling so that I can review a consistent dataset without confusing unknown coverage with inactive coverage.
+- **CDE-301 — Denial-risk prediction:** As a claims operations manager, I want a claim-level denial-risk estimate so that I can prioritize records for human review.
+- **CDE-401 — Expected-loss prioritization:** As a claims reviewer, I want claims ranked by estimated expected loss so that I can focus attention on financially material cases.
+- **CDE-601 — Evidence-gated appeal drafting:** As an appeal specialist, I want draft generation to use only declared supporting evidence so that unsupported assertions are not introduced into an appeal.
+- **CDE-701 — Operational access:** As a reviewer, I want the dashboard and API to expose the same documented risk and explanation outputs so that I can inspect results through the supported interfaces.
+
+Each story should be refined with the relevant acceptance criteria, dependencies and verification evidence before being selected for a sprint.
