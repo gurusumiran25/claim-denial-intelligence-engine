@@ -1,4 +1,4 @@
-"""Load and check the policy notes and the appeal playbook (plain YAML files in `knowledge/`)."""
+"""Load and validate the policy notes, appeal playbook and governance registry."""
 
 from __future__ import annotations
 
@@ -12,6 +12,17 @@ KNOWLEDGE_DIR = Path(__file__).resolve().parents[2] / "knowledge"
 ACTIONS = {"appeal", "corrected_claim", "no_appeal"}
 NOTE_FIELDS = ("id", "title", "keywords", "text", "sources", "accessed")
 ENTRY_FIELDS = ("title", "meaning", "default_action", "root_cause", "guidance")
+REGISTRY_FIELDS = (
+    "policy_set_id",
+    "version",
+    "jurisdiction",
+    "payer_scope",
+    "status",
+    "approved_for_claim_submission",
+    "reviewed_date",
+    "owner",
+    "governance",
+)
 
 
 def load_notes(path: Path | None = None) -> list[dict]:
@@ -22,6 +33,37 @@ def load_notes(path: Path | None = None) -> list[dict]:
 def load_playbook(path: Path | None = None) -> dict:
     with open(path or KNOWLEDGE_DIR / "appeal_playbook.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def load_registry(path: Path | None = None) -> dict:
+    with open(path or KNOWLEDGE_DIR / "policy_registry.yaml", encoding="utf-8") as f:
+        registry = yaml.safe_load(f)
+    problems = validate_registry(registry)
+    if problems:
+        raise ValueError("Invalid policy registry: " + "; ".join(problems))
+    return registry
+
+
+def validate_registry(registry: dict) -> list[str]:
+    problems = []
+    for field in REGISTRY_FIELDS:
+        if field not in registry or registry[field] in (None, ""):
+            problems.append(f"registry is missing '{field}'")
+    governance = registry.get("governance", {})
+    for field in (
+        "require_human_policy_verification",
+        "require_payer_contract_match",
+        "require_effective_date_check",
+        "prohibit_automated_submission",
+        "prohibit_patient_care_or_coverage_decisions",
+    ):
+        if field not in governance or not isinstance(governance[field], bool):
+            problems.append(f"registry governance is missing boolean '{field}'")
+    if registry.get("approved_for_claim_submission") is not False:
+        problems.append("demo policy registry must not authorize claim submission")
+    if registry.get("status") != "demonstration_only":
+        problems.append("demo policy registry status must be demonstration_only")
+    return problems
 
 
 def _condition_names(cond) -> list[str]:
