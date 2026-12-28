@@ -84,7 +84,7 @@ with right:
         st.caption("Model estimates under the simulated rules, not guarantees about a real payer.")
 
 st.subheader("Reviewer feedback")
-path = Path(os.getenv("FEEDBACK_PATH", "feedback/feedback.csv"))
+path = Path(os.getenv("FEEDBACK_PATH", "feedback/feedback.sqlite3"))
 note = st.text_input("Note (optional)", key="fb_note")
 b1, b2 = st.columns(2)
 if b1.button("Correct alert"):
@@ -100,7 +100,9 @@ if b2.button("False alarm"):
 summary = feedback.summarize(feedback.load_feedback(path))
 if summary.empty:
     st.caption(
-        "No feedback yet. Verdicts are saved locally and used to track real precision by risk band."
+        "No feedback yet. Feedback is stored locally. Configure FEEDBACK_PATH on a persistent mounted volume to retain it across redeploys."
     )
 else:
     st.dataframe(summary, hide_index=True)
+
+st.caption("Reviewer verdict summaries are not adjudicated model precision. SQLite improves local storage, but hosted deployments need a persistent volume configured through FEEDBACK_PATH; otherwise records may be lost on redeploy.")
