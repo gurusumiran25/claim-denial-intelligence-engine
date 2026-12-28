@@ -68,7 +68,19 @@ I use deterministic FAQ answers and local documentation retrieval, not a general
 Healthcare revenue-cycle teams cannot manually investigate every claim before submission. A queue sorted only by denial probability can overlook high-value claims. This prototype helps reviewers focus limited time on claims with the greatest estimated financial exposure, understand risk drivers, test possible corrections, investigate denial patterns, and prepare evidence-aware appeal drafts.""",
     ),
     (
-        ("market", "industry", "required", "business need", "revenue cycle"),
+        (
+            "market",
+            "industry",
+            "required",
+            "business need",
+            "revenue cycle",
+            "help hospitals",
+            "reduce denials",
+            "reduce rework",
+            "claim rework",
+            "improve reimbursement",
+            "provider teams",
+        ),
         "market",
         """## Market need
 
