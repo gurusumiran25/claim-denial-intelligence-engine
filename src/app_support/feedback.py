@@ -7,6 +7,7 @@ persistent mounted volume (FEEDBACK_PATH) to survive container replacement.
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -56,13 +57,14 @@ def append_feedback(
     _validate(claim_id, probability, verdict)
     timestamp = datetime.now(UTC).isoformat(timespec="microseconds")
     if _is_sqlite(path):
-        with _connect(path) as connection:
-            connection.execute(
-                """INSERT INTO reviewer_feedback
-                (timestamp, claim_id, risk_band, probability, verdict, reviewer_note)
-                VALUES (?, ?, ?, ?, ?, ?)""",
-                (timestamp, str(claim_id), str(risk_band), float(probability), verdict, str(note)),
-            )
+        with closing(_connect(path)) as connection:
+            with connection:
+                connection.execute(
+                    """INSERT INTO reviewer_feedback
+                    (timestamp, claim_id, risk_band, probability, verdict, reviewer_note)
+                    VALUES (?, ?, ?, ?, ?, ?)""",
+                    (timestamp, str(claim_id), str(risk_band), float(probability), verdict, str(note)),
+                )
         return
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -76,7 +78,7 @@ def load_feedback(path: Path) -> pd.DataFrame:
     if _is_sqlite(path):
         if not path.exists():
             return pd.DataFrame(columns=COLUMNS)
-        with _connect(path) as connection:
+        with closing(_connect(path)) as connection:
             df = pd.read_sql_query(
                 "SELECT timestamp, claim_id, risk_band, probability, verdict, reviewer_note "
                 "FROM reviewer_feedback ORDER BY timestamp, id",
