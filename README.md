@@ -207,6 +207,8 @@ Use these repository-hosted documents for technical review and interview prepara
 | Document | What it covers |
 |---|---|
 | [Agile delivery plan](docs/AGILE_DELIVERY_PLAN.md) | Jira-style epics and stories, proposed four-sprint plan, Scrum events, acceptance criteria, RTM and UAT |
+| [Business Requirements Document](docs/BRD.md) | Business problem, scope, stakeholders, requirements, assumptions and success measures |
+| [Requirements Traceability Matrix](docs/RTM.md) | Requirement-to-implementation mapping, UAT scenarios and validation gaps |
 | [Portfolio pack](docs/PORTFOLIO_PACK.md) | Project overview and portfolio/interview context |
 | [Interview guide](docs/INTERVIEW_GUIDE.md) | 60-second explanation, resume bullets, technical Q&A and demo checklist |
 | [Architecture](docs/ARCHITECTURE.md) | End-to-end system architecture and data flow |
@@ -216,8 +218,6 @@ Use these repository-hosted documents for technical review and interview prepara
 | [Data dictionary](docs/data_dictionary.md) | Dataset fields and feature definitions |
 | [Runbook](docs/RUNBOOK.md) | Setup, pipeline execution and troubleshooting |
 | [Deployment guide](docs/DEPLOYMENT.md) | Railway deployment notes, service boundaries, health checks and safe update procedure |
-
-**Recruiter presentation (PPTX) and Business Requirements Document (BRD):** These prepared files are not currently committed in the GitHub repository, so they are intentionally not linked here rather than adding links that would fail. Once the two binary files are uploaded into `docs/`, add their repository links to this table.
 
 ## Business Analysis, Agile & Scrum
 
