@@ -42,9 +42,7 @@ def safe_name(value: str) -> str:
 
 def wait_for_page_content(page) -> None:
     """Wait until Streamlit has rendered the selected page, not just its shell."""
-    page.locator('[data-testid="stAppViewContainer"]').wait_for(
-        state="visible", timeout=30_000
-    )
+    page.locator('[data-testid="stAppViewContainer"]').wait_for(state="visible", timeout=30_000)
     page.wait_for_function(
         """() => {
             const content = document.querySelector(
