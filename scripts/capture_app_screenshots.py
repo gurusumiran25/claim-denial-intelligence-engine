@@ -42,11 +42,11 @@ def safe_name(value: str) -> str:
 
 def wait_for_page_content(page) -> None:
     """Wait until Streamlit has rendered the selected page, not just its shell."""
-    page.locator('[data-testid="stAppViewContainer"]').wait_for(state="visible", timeout=30_000)
+    page.locator('[data-testid="stMain"]').wait_for(state="visible", timeout=30_000)
     page.wait_for_function(
         """() => {
             const content = document.querySelector(
-                '[data-testid="stAppViewContainer"]'
+                '[data-testid="stMain"]'
             );
             return Boolean(content && content.innerText.trim().length > 80);
         }""",
@@ -88,6 +88,8 @@ def main() -> None:
             for index in range(count):
                 link = nav.nth(index)
                 label = (link.inner_text() or f"page-{index + 1}").strip()
+                if label.lower() == "streamlit app":
+                    continue
                 href = link.get_attribute("href")
                 if not href:
                     continue
