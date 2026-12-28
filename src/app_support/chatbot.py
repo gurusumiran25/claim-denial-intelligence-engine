@@ -144,6 +144,10 @@ The pages support human review; they do not automatically submit claims or appea
             "prioritization",
             "claim ranking",
             "rank claims",
+            "risk score",
+            "denial probability",
+            "claim amount",
+            "financial exposure",
         ),
         "risk_queue",
         """## Risk queue and expected-loss prioritization
