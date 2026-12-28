@@ -1,4 +1,5 @@
 from src.app_support.chatbot import (
+    EXAMPLE_QUESTIONS,
     answer_question,
     latest_context_question,
     latest_user_question,
@@ -9,6 +10,18 @@ from src.app_support.chatbot import (
 class EmptyAssistant:
     def answer(self, question, k=3):
         return {"status": "abstain", "evidence": []}
+
+
+def test_example_prompts_are_covered_by_chatbot_faqs():
+    expected_sections = (
+        "End-to-end architecture",
+        "Risk queue and expected-loss prioritization",
+        "Limitations and next steps",
+    )
+    assert len(EXAMPLE_QUESTIONS) == len(expected_sections)
+    for question, expected in zip(EXAMPLE_QUESTIONS, expected_sections, strict=True):
+        result = answer_question(question, EmptyAssistant())
+        assert expected in result["answer"]
 
 
 def test_chatbot_answers_common_project_questions_without_external_ai():
