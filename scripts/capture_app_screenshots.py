@@ -40,6 +40,22 @@ def safe_name(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-") or "page"
 
 
+def wait_for_page_content(page) -> None:
+    """Wait until Streamlit has rendered the selected page, not just its shell."""
+    main = page.locator('[data-testid="stAppViewContainer"] section.main')
+    main.wait_for(state="visible", timeout=30_000)
+    page.wait_for_function(
+        """() => {
+            const content = document.querySelector(
+                '[data-testid="stAppViewContainer"] section.main'
+            );
+            return Boolean(content && content.innerText.trim().length > 80);
+        }""",
+        timeout=30_000,
+    )
+    page.wait_for_timeout(800)
+
+
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     process = subprocess.Popen(
@@ -77,7 +93,7 @@ def main() -> None:
                 if not href:
                     continue
                 page.goto(urljoin(f"{URL}/", href), wait_until="domcontentloaded", timeout=60_000)
-                page.wait_for_timeout(1200)
+                wait_for_page_content(page)
                 page.screenshot(
                     path=str(OUTPUT / f"{captured:02d}-{safe_name(label)}.png"),
                     full_page=True,
