@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -87,6 +90,20 @@ jobs:
         run: python scripts/capture_app_screenshots.py
       - name: Record captioned portfolio walkthrough
         run: python scripts/record_app_demo.py
+      - name: Publish permanent screenshot gallery
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p docs/assets/screenshots
+          cp artifacts/screenshots/*.png docs/assets/screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/assets/screenshots/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: publish latest verified app screenshots"
+            git push
+          else
+            echo "Screenshot gallery is already up to date."
+          fi
       - name: Upload portfolio screenshots
         uses: actions/upload-artifact@v4
         with:
