@@ -5,12 +5,12 @@ Running record of what was built, what was found, what was decided and what went
 - **Owner:** M Guru Sumiran
 - **Repo:** github.com/gurusumiran25/claim-denial-intelligence-engine
 - **Started:** 24 Oct 2026
-- **Last updated:** 25 Dec 2026
+- **Last updated:** 28 Dec 2026
 - **Overall progress:** core implementation and launch documentation substantially complete; see the current status table below.
 
 ## 1. Status
 
-**Current delivery state (25 Dec 2026):** the full CMS Sample 1 DuckDB build is now green (run #10, commit `8810480`) and the latest CI is green (run #107, commit `f9c4f49`). CI passed 87 pytest tests (3 skipped), Ruff lint/format, Docker/API smoke, DuckDB/dbt fixture integration and automated app screenshots/walkthrough jobs. The full-data run built 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows; its 602,050,576-byte artifact is retained through 8 Jan 2027. Coverage is nullable: 55.87% unknown, 0.45% known inactive, and 1.03% inactive among known-coverage claims. Unknown coverage is not treated as inactive. The full build is complete; real adjudicated-payer validation remains outside this synthetic portfolio build and is required before any real-world performance claim.
+**Current delivery state (28 Dec 2026):** full CMS Sample 1 DuckDB build #10 remains verified: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Latest CI #244 passed all four jobs (Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshots and captioned demo recording). The ML/business-validation audit is complete and documented in `docs/ml_business_validation_audit.md`. Coverage is nullable: 55.87% unknown, 0.45% known inactive, and 1.03% inactive among known-coverage claims. Unknown coverage is not treated as inactive. Real adjudicated-payer validation, privacy/security review and production governance remain external prerequisites; no real-payer performance or production-readiness claim is made.
 
 | Phase | Status |
 |---|---|
@@ -20,7 +20,7 @@ Running record of what was built, what was found, what was decided and what went
 | Week 4: baselines, LightGBM, calibration, SHAP, ROI | Done |
 | Week 5: RAG appeal copilot, root-cause analysis | Done |
 | Week 6: API, seven-page Streamlit app, Docker, CI and packaging | Done (local deployment/demo verified through CI; no public hosting claimed) |
-| Week 7: documentation, project assistant, local DuckDB option and portfolio prep | Mostly done; full local DuckDB run and recorded demo remain |
+| Week 7: documentation, project assistant, local DuckDB option and portfolio prep | Done for portfolio scope; full-data DuckDB run, automated screenshots/demo, ML/business audit and final documentation verified |
 
 ## 2. Timeline
 
@@ -261,3 +261,13 @@ At each milestone the log gets an appended block (a short entry for the findings
 - The fix was verified by CI #122 on commit `594c707`: test, screenshots/demo recording, DuckDB/dbt fixture integration, and Docker build/API smoke-test jobs all passed. CI #121 failed on the intermediate commit before the `.dockerignore` correction; CI #122 is the succeeding verification.
 - The project owner subsequently refreshed and tested the deployed Project Assistant and confirmed that it works.
 - Remaining limitations: the denial labels are simulated and the CMS DE-SynPUF source is synthetic. Real adjudicated-payer validation, security/privacy review, production-grade persistence/monitoring and operational governance remain future requirements before real-world use.
+
+
+## Update 28 Dec 2026: ML/business audit and final readiness checkpoint
+
+- Added `docs/ml_business_validation_audit.md` after reviewing the training split, feature preparation, dbt feature windows, simulator leakage columns, evaluation metrics, calibration and expected-loss/ROI calculations.
+- Audit finding: the checked training path uses chronological train/validation/test data; category levels are learned on training rows; early stopping and Platt calibration use validation; test metrics and SHAP examples use the held-out test split; dbt feature construction excludes simulator internals and denial reason codes. No code change was warranted by the reviewed evidence.
+- Clarified that the top-10% expected-loss dollar-capture and net-benefit figures are retrospective synthetic-label results. Review cost ($10/claim) and fix rate (50%) are assumptions, not measured operational outcomes.
+- Refreshed the README and portfolio pack to link the audit and reflect the current CI verification rather than stale run numbers.
+- CI #243 and #244 both passed all four jobs. CI #244 verified Ruff lint/format and pytest, Docker build plus API/model smoke and Streamlit health, DuckDB/dbt synthetic-fixture integration, and automated screenshots plus captioned demo recording. [Run #244](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52276601330).
+- Project-side portfolio delivery is complete. External gates remain: independent validation on authorized real adjudicated-payer data, privacy/security review, payer-specific governance and prospective operational evaluation. Railway was not changed during this checkpoint.
