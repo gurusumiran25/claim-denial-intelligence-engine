@@ -102,7 +102,18 @@ On this project's synthetic-label test period, ranking by expected loss captured
 The deployed dashboard runs from its bundled demo assets; it does not need a paid AI API.""",
     ),
     (
-        ("architecture", "flow", "pipeline", "end to end", "workflow"),
+        (
+            "architecture",
+            "flow",
+            "pipeline",
+            "end to end",
+            "workflow",
+            "what is this project",
+            "what does this project do",
+            "what does the system do",
+            "explain this project",
+            "project overview",
+        ),
         "architecture",
         """## End-to-end architecture
 
