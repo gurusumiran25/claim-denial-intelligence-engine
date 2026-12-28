@@ -42,6 +42,7 @@ Evaluation uses a chronological split: train on 2008–2009, validate on the fir
 Additional evaluation and methodology:
 - [Model card](docs/model_card.md)
 - [Full model report](reports/model_report.md)
+- [ML and business-validation audit](docs/ml_business_validation_audit.md)
 - [Root-cause and EDA findings](docs/eda_findings.md)
 - [RAG evaluation](reports/rag_eval.md)
 
@@ -140,7 +141,6 @@ See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, in
 | `docs/` | Architecture, decisions, model card, data dictionary, runbook and portfolio pack |
 | `reports/` | Evaluation tables, figures and generated findings |
 
-
 ## Project Documentation
 
 Use these repository-hosted documents for technical review and interview preparation:
@@ -151,6 +151,7 @@ Use these repository-hosted documents for technical review and interview prepara
 | [Portfolio pack](docs/PORTFOLIO_PACK.md) | Project overview and portfolio/interview context |
 | [Architecture](docs/ARCHITECTURE.md) | End-to-end system architecture and data flow |
 | [Model card](docs/model_card.md) | Model purpose, evaluation approach, metrics and limitations |
+| [ML and business-validation audit](docs/ml_business_validation_audit.md) | Temporal validation, leakage, metric and ROI audit; external validation gates |
 | [Data dictionary](docs/data_dictionary.md) | Dataset fields and feature definitions |
 | [Runbook](docs/RUNBOOK.md) | Setup, pipeline execution and troubleshooting |
 | [Deployment guide](docs/DEPLOYMENT.md) | Railway deployment notes, service boundaries, health checks and safe update procedure |
@@ -163,29 +164,4 @@ This project is documented using a Business Analyst delivery approach: business 
 
 A Jira-style backlog is organized into epics for data foundation, feature engineering, predictive modeling, explainability and prioritization, analytics and ROI, appeal support, serving and delivery, and the offline knowledge assistant. A proposed four-sprint plan moves from data foundation to modeling, decision support and productization. Suggested Scrum events include Sprint Planning, Daily Scrum, Sprint Review and Sprint Retrospective, with a Definition of Done covering committed code, passing tests, updated documentation and recorded limitations.
 
-**Transparency note:** The Jira-style keys and sprint plan are reconstructed portfolio artifacts for interview discussion. They do not imply that a live Jira board or formal Scrum ceremonies were historically used. See the [Agile delivery plan](docs/AGILE_DELIVERY_PLAN.md).
-
-
-## Limitations and responsible use
-
-- Denial outcomes, filing lag and authorization fields are simulated. The model must not be represented as validated against real payer adjudications.
-- CMS DE-SynPUF is synthetic and does not reproduce all real billing workflows, payer policies or provider behavior.
-- Policy notes are summaries for a demonstration. A qualified revenue-cycle professional must verify current payer rules and source documents before use.
-- The copilot is a drafting aid, not an autonomous appeal submitter. It should not invent clinical facts or citations and must abstain when evidence is insufficient.
-- This is not a production healthcare system. Real PHI would require appropriate legal basis, access controls, encryption, audit trails, security review, validation and operational governance.
-- The demo sample is intentionally smaller than the full cleaned dataset.
-
-## Project status
-
-The core data pipeline, modeling, API, seven-page Streamlit application, offline appeal copilot, Docker packaging and automated demo deliverables are implemented. Full CMS DuckDB run #10 built **5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows**; the ~602 MB artifact expires 8 Jan 2027. This full-data ETL count is distinct from the model-card training/evaluation cohort of **5,072,824 claims** and its documented chronological split; do not treat these as competing counts from the same run. The model uses **19 deployed features**; 21 candidate features were evaluated before diagnosis group and DRG were removed. CI #142 passed on 27 Dec 2026, including Ruff, pytest, Docker/API smoke test, DuckDB/dbt fixture integration and screenshot/video generation. The project owner has confirmed the portfolio website is currently working on Railway. No deployment settings or live services were changed as part of this documentation update. The Project Assistant documentation-indexing issue was fixed by including README.md and docs/ in the Docker image; the owner confirmed the deployed assistant works after the fix. Denial labels remain simulated; independent validation on real adjudicated payer claims is required before any real-world performance claim. See [project log](docs/PROJECT_LOG.md), [deployment guide](docs/DEPLOYMENT.md) and [portfolio pack](docs/PORTFOLIO_PACK.md).
-
-## License and author
-
-See [LICENSE](LICENSE).
-
-**M. Guru Sumiran** · [GitHub](https://github.com/gurusumiran25) · [LinkedIn](https://linkedin.com/in/m-guru-sumiran-2a3a6a291)
-
-
-## Deployment
-
-The portfolio website is currently hosted on Railway (confirmed by the project owner). The app can also run locally from `app/streamlit_app.py`; the FastAPI service is available separately for API consumers. Keep the existing Railway service configuration as the deployment source of truth: do not recreate services, change start commands, or redeploy solely to follow this README. For the current service layout, health checks and a cautious update procedure, see the [deployment guide](docs/DEPLOYMENT.md). The legacy `render.yaml` is retained for reference only.
+**Transparency note:** The Jira-style keys and sprint plan are portfolio documentation, not records of work performed in an actual Jira instance or Scrum team.
