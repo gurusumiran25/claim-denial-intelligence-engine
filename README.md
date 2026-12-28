@@ -10,9 +10,9 @@
 
 ## Demo and engineering evidence
 
-- **Latest CI:** [Run #283 — all four jobs passed](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52333557569), including tests, Docker/API/Streamlit smoke checks, DuckDB/dbt integration, browser screenshots and walkthrough capture.
+- **Latest CI:** [Run #285 — all four jobs passed](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52334860364), including tests, Docker/API/Streamlit smoke checks, DuckDB/dbt integration, browser screenshots and walkthrough capture.
 - **UI screenshots:** eight meaningful browser captures are shown below and stored in [`docs/assets/screenshots/`](docs/assets/screenshots/).
-- **Walkthrough video:** available from the [CI #283 run artifacts](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52333557569).
+- **Walkthrough video:** available from the [CI #285 run artifacts](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52334860364).
 
 The committed screenshot gallery is permanent repository content. The walkthrough video is a temporary GitHub Actions artifact; the linked run page contains the current video download. GitHub Actions artifact availability and access are subject to repository settings and the configured retention period.
 
