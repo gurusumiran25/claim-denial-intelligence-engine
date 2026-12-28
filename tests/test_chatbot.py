@@ -148,7 +148,6 @@ def test_chatbot_warns_against_entering_real_patient_information():
         assert "synthetic" in result["answer"]
 
 
-
 def test_generic_upload_question_does_not_trigger_patient_privacy_warning():
     result = answer_question("Can I upload a CSV?", EmptyAssistant())
     assert "Patient data and privacy boundary" not in result["answer"]
