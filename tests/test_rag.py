@@ -3,7 +3,7 @@ import pytest
 from src.rag import evaluate as ev
 from src.rag.appeal import check_letter, draft
 from src.rag.conditions import evaluate, normalize_facts
-from src.rag.knowledge import load_notes, load_playbook, validate
+from src.rag.knowledge import load_notes, load_playbook, load_registry, validate, validate_registry
 from src.rag.llm import polish_letter
 from src.rag.retriever import PolicyRetriever
 
@@ -250,3 +250,17 @@ def test_demo_writes_one_draft_per_reason(tmp_path):
     assert (out / "index.md").exists()
     texts = [p.read_text() for p in out.glob("CO-*.md")]
     assert all(t.startswith("DEMO ONLY") for t in texts)
+
+
+
+def test_policy_registry_is_explicitly_demo_only():
+    registry = load_registry()
+    assert registry["status"] == "demonstration_only"
+    assert registry["approved_for_claim_submission"] is False
+    assert registry["governance"]["require_human_policy_verification"] is True
+
+
+def test_policy_registry_rejects_submission_approval():
+    registry = load_registry()
+    registry["approved_for_claim_submission"] = True
+    assert any("must not authorize" in problem for problem in validate_registry(registry))
