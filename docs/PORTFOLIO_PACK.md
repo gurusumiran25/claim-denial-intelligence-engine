@@ -4,8 +4,8 @@ This pack is written for a portfolio walkthrough and interviews. Keep the synthe
 
 ## Latest verification (28 Dec 2026)
 
-- Latest CI run #246 passed all four jobs: Ruff lint/format and pytest; Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #246](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52277707149).
-- CI #245 also passed all four jobs. The ML and business-validation audit is documented in `docs/ml_business_validation_audit.md`.
+- Latest CI run #250 passed all four jobs: Ruff lint/format and pytest; Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #250](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52283283125).
+- CI #249 also passed all four jobs. The ML and business-validation audit is documented in `docs/ml_business_validation_audit.md`.
 - Full CMS DuckDB run #10 passed and uploaded a 602 MB artifact: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Artifact expires 8 Jan 2027.
 - Coverage semantics are now explicit: 55.87% unknown, 0.45% known inactive and 1.03% inactive among known-coverage claims. Unknown coverage is NULL and does not trigger the inactive-coverage denial rule.
 - CMS currently exposes seven retrievable Sample 1 CSVs. The 2010 Sample 1 beneficiary file is unavailable; Sample 20 was not mixed into Sample 1.
@@ -35,13 +35,13 @@ Claim Denial Intelligence Engine is a pre-submission decision-support prototype.
 - 5,073,307 cleaned claim rows from public CMS DE-SynPUF Sample 1 (full-data DuckDB build).
 - LightGBM test ROC-AUC 0.783 and PR-AUC 0.497 on a chronological holdout.
 - Expected-loss ranking captures about 90% of denied dollars in the top 10% of the test queue, compared with about 72% for probability-only ranking.
-- 48 dbt tests, including leakage checks; GitHub Actions CI #246 passed all four jobs: Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, and automated screenshots plus captioned browser-video artifacts.
+- 48 dbt tests, including leakage checks; GitHub Actions CI #250 passed all four jobs: Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, and automated screenshots plus captioned browser-video artifacts.
 
 ### Trust and limitations
 Denial labels, filing lag and authorization status are simulated. DE-SynPUF is synthetic. Results show recovery of patterns in this simulator, not real-payer performance. Policy notes are summaries, and the appeal copilot is a drafting aid—not a submission system or legal/clinical authority. A human must verify current payer policy and all supporting records.
 
 ### Current delivery
-FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. Latest CI #246 passed all four jobs, including lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshot capture and captioned walkthrough recording. The latest screenshot and video artifacts are retained by GitHub Actions for 30 days. See the README, model card and ML/business audit for methodology and limitations.
+FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. Latest CI #250 passed all four jobs, including lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshot capture and captioned walkthrough recording. The latest screenshot and video artifacts are retained by GitHub Actions for 30 days. See the README, model card and ML/business audit for methodology and limitations.
 
 ## Three-minute demo script
 
@@ -64,7 +64,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 "This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
 
 **2:45–3:00 — Engineering close**
-"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. Latest CI #246 passed all four jobs. The full CMS DuckDB run #10 separately processed 5,073,307 claims, labels and feature rows. The code-side ML/business audit is complete; real-world use remains blocked on independent adjudicated-payer validation and payer-specific governance."
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. Latest CI #250 passed all four jobs. The full CMS DuckDB run #10 separately processed 5,073,307 claims, labels and feature rows. The code-side ML/business audit is complete; real-world use remains blocked on independent adjudicated-payer validation and payer-specific governance."
 
 ## Interview Q&A
 
@@ -136,3 +136,21 @@ The project owner confirmed that the Railway deployment is working. Railway rema
 The local Docker/CI smoke checks independently verify that the packaged API and Streamlit application start and pass their health checks. A passing CI check is not a substitute for live production monitoring.
 
 This is a portfolio deployment, not production healthcare validation. Denial labels remain simulated and CMS DE-SynPUF is synthetic. Real adjudicated-payer validation, security/privacy review, durable feedback storage, production monitoring and operational governance remain outside the verified scope.
+
+
+## Reliability and governance update (28 Dec 2026)
+
+- The main README contains a standalone revenue-cycle claim reviewer user story and acceptance journey.
+- The Streamlit shell exposes the demo bundle creation date, sample/source row counts, manifest model version, loaded model-file fingerprint and feature count.
+- Reviewer feedback uses SQLite by default (CSV remains supported for local compatibility). A hosted container still requires FEEDBACK_PATH to point to a persistent mounted volume; without one, feedback can be lost on replacement/redeploy. Reviewer verdicts are not adjudicated outcomes.
+- The drift page is explicitly labelled retrospective analysis of the bundled synthetic sample, not live operational monitoring.
+- The appeal copilot displays a versioned policy registry. The current Medicare FFS public-guidance summary set is demonstration-only, not payer-approved, has no effective date or approval authority, and prohibits automated claim submission. Human verification against the current payer policy and contract is required.
+- A formal external validation protocol is documented in docs/REAL_PAYER_VALIDATION_GATE.md. Real payer validation remains blocked until authorized adjudicated data, governance approvals and prospective shadow evidence exist.
+
+### Dataset-count reconciliation
+
+The model card's training/evaluation cohort is 5,072,824 rows; its documented train/validation/test split sums to that count. The later full-data DuckDB/dbt run is reported as 5,073,307 rows, a difference of 483. The retained repository evidence does not prove the reason for the difference. These are therefore documented as distinct run/cohort counts, not a single reconciled dataset size. Do not quote 5,073,307 as the model's training cohort without a new run-level lineage artifact that reconciles the 483 rows.
+
+### Verification status for this upgrade
+
+CI #250 passed before the reliability/governance code changes. The subsequent commits in this upgrade have triggered new CI runs; their final results must be checked before this upgrade is described as verified. Railway configuration and services have not been changed.
