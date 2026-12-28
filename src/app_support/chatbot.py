@@ -415,6 +415,18 @@ def render_chatbot() -> None:
                     label_visibility="collapsed",
                 )
                 submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
+            st.caption("Not sure where to start? Try one:")
+            examples = [
+                "What does this project do?",
+                "How are claims prioritized?",
+                "What are the project limitations?",
+            ]
+            example_columns = st.columns(len(examples))
+            for column, example in zip(example_columns, examples, strict=True):
+                with column:
+                    if st.button(example, key=f"cde_example_{example}", use_container_width=True):
+                        question = example
+                        submitted = True
             if submitted and question.strip():
                 previous_question = latest_context_question(messages)
                 result = answer_question(
