@@ -9,6 +9,13 @@ import streamlit as st
 
 from src.project_assistant import build_assistant
 
+EXAMPLE_QUESTIONS = (
+    "What does this project do?",
+    "How are claims prioritized?",
+    "What are the project limitations?",
+)
+
+
 VAGUE_FOLLOW_UPS = {
     "why",
     "how",
@@ -416,13 +423,8 @@ def render_chatbot() -> None:
                 )
                 submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
             st.caption("Not sure where to start? Try one:")
-            examples = [
-                "What does this project do?",
-                "How are claims prioritized?",
-                "What are the project limitations?",
-            ]
-            example_columns = st.columns(len(examples))
-            for column, example in zip(example_columns, examples, strict=True):
+            example_columns = st.columns(len(EXAMPLE_QUESTIONS))
+            for column, example in zip(example_columns, EXAMPLE_QUESTIONS, strict=True):
                 with column:
                     if st.button(example, key=f"cde_example_{example}", use_container_width=True):
                         question = example
