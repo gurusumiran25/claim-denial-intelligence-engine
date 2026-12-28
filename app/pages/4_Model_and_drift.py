@@ -68,5 +68,7 @@ if flagged.empty:
         "No month crosses the configured retrospective trigger in this demo sample; this does not establish live service health."
     )
 else:
-    st.warning(f"{len(flagged)} month(s) cross a retrospective trigger in the demo sample and would warrant investigation in a governed monitoring workflow.")
+    st.warning(
+        f"{len(flagged)} month(s) cross a retrospective trigger in the demo sample and would warrant investigation in a governed monitoring workflow."
+    )
     st.dataframe(flagged, hide_index=True)
