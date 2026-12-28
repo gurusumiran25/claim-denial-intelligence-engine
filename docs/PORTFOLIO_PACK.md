@@ -4,7 +4,7 @@ This pack is written for a portfolio walkthrough and interviews. Keep the synthe
 
 ## Latest verification (28 Dec 2026)
 
-- Latest CI run #250 passed all four jobs: Ruff lint/format and pytest; Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #275](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52287444195).
+- Latest CI run #275 passed all four jobs on 28 Dec 2026: Ruff lint/format and pytest (147 passed, 3 skipped); Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #275](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52287444195). The screenshot and demo-video artifacts were available at verification time and are retained until 27 Jan 2027.
 - CI #249 also passed all four jobs. The ML and business-validation audit is documented in `docs/ml_business_validation_audit.md`.
 - Full CMS DuckDB run #10 passed and uploaded a 602 MB artifact: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Artifact expires 8 Jan 2027.
 - Coverage semantics are now explicit: 55.87% unknown, 0.45% known inactive and 1.03% inactive among known-coverage claims. Unknown coverage is NULL and does not trigger the inactive-coverage denial rule.
