@@ -37,6 +37,20 @@ def test_chatbot_answers_common_project_questions_without_external_ai():
         assert expected in result["answer"]
 
 
+def test_chatbot_explains_intended_users_and_their_workflows():
+    for question in (
+        "Who is this project for?",
+        "Who are the intended users?",
+        "Would claim analysts and appeals staff use this?",
+    ):
+        result = answer_question(question, EmptyAssistant())
+        assert "Intended users" in result["answer"]
+        assert "Revenue-cycle managers" in result["answer"]
+        assert "Claim analysts" in result["answer"]
+        assert "Appeals staff" in result["answer"]
+        assert "human-in-the-loop" in result["answer"]
+
+
 def test_chatbot_routes_business_value_and_adoption_questions_to_differentiators():
     for question in (
         "Why should a hospital use this?",
