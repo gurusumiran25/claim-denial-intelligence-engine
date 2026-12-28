@@ -37,6 +37,18 @@ def test_chatbot_answers_common_project_questions_without_external_ai():
         assert expected in result["answer"]
 
 
+def test_chatbot_routes_business_value_and_adoption_questions_to_differentiators():
+    for question in (
+        "Why should a hospital use this?",
+        "How is this useful to providers?",
+        "What is the business value of this project?",
+        "How does this save time?",
+    ):
+        result = answer_question(question, EmptyAssistant())
+        assert "What distinguishes this prototype" in result["answer"]
+        assert "not a claim" in result["answer"]
+
+
 def test_chatbot_routes_plain_language_provider_benefit_questions_to_market_need():
     for question in (
         "How does this help providers?",
