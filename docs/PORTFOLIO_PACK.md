@@ -153,4 +153,4 @@ The model card's training/evaluation cohort is 5,072,824 rows; its documented tr
 
 ### Verification status for this upgrade
 
-CI #250 passed before the reliability/governance code changes. The subsequent commits in this upgrade have triggered new CI runs; their final results must be checked before this upgrade is described as verified. Railway configuration and services have not been changed.
+The reliability/governance upgrade is verified by CI #273, which passed all four jobs on 28 Dec 2026: Ruff lint/format and 147 tests (3 skipped), Docker build and API/model plus Streamlit health smoke checks, DuckDB/dbt synthetic-fixture integration, and seven-page screenshots plus captioned demo recording. [View CI #273](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52286245559). Railway configuration and services were not changed.
