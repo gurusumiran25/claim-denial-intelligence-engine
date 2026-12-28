@@ -83,7 +83,7 @@ Key engineering choices:
 - Historical provider features use a 30-day feedback lag.
 - dbt tests include leakage checks and reconciliation assertions.
 - Expected-loss ranking prioritizes dollars at risk, not probability alone.
-- The appeal copilot abstains when required supporting evidence is missing.
+- The appeal copilot abstains when required supporting evidence is missing. Its offline knowledge base has a versioned, demonstration-only policy registry and is not payer-approved.
 - Docker packages the offline demo; GitHub Actions runs lint, format, tests, a container smoke test, DuckDB/dbt fixture integration, and automated Playwright screenshots.
 
 See [architecture](docs/ARCHITECTURE.md), [decision log](docs/decisions.md), [data dictionary](docs/data_dictionary.md), [runbook](docs/RUNBOOK.md) and the [portfolio pack](docs/PORTFOLIO_PACK.md).
@@ -133,7 +133,7 @@ ruff format --check .
 python -m pytest -q
 ```
 
-To capture the seven-page Streamlit walkthrough locally, install Playwright and Chromium, then run `python scripts/capture_app_screenshots.py`. To record a silent, captioned browser walkthrough, run `python scripts/record_app_demo.py`; it writes `artifacts/demo/claim-denial-engine-walkthrough.webm`. GitHub Actions runs both automatically and uploads the screenshot and video artifacts.
+To capture the seven-page Streamlit walkthrough locally, install Playwright and Chromium, then run `python scripts/capture_app_screenshots.py`. To record a silent, captioned browser walkthrough, run `python scripts/record_app_demo.py`; it writes `artifacts/demo/claim-denial-engine-walkthrough.webm`. GitHub Actions runs both automatically and uploads the screenshot and video artifacts. The app exposes demo/model provenance; reviewer feedback uses SQLite locally, but hosted persistence requires a mounted volume.
 
 See [RUNBOOK.md](docs/RUNBOOK.md) for rebuilding the data and model pipeline, including the optional local DuckDB/dbt target, environment setup and troubleshooting.
 
@@ -168,6 +168,7 @@ Use these repository-hosted documents for technical review and interview prepara
 | [Architecture](docs/ARCHITECTURE.md) | End-to-end system architecture and data flow |
 | [Model card](docs/model_card.md) | Model purpose, evaluation approach, metrics and limitations |
 | [ML and business-validation audit](docs/ml_business_validation_audit.md) | Temporal validation, leakage, metric and ROI audit; external validation gates |
+| [Real payer validation gate](docs/REAL_PAYER_VALIDATION_GATE.md) | Required authorization, data, evaluation, shadow-pilot and governance evidence before real-world claims |
 | [Data dictionary](docs/data_dictionary.md) | Dataset fields and feature definitions |
 | [Runbook](docs/RUNBOOK.md) | Setup, pipeline execution and troubleshooting |
 | [Deployment guide](docs/DEPLOYMENT.md) | Railway deployment notes, service boundaries, health checks and safe update procedure |
