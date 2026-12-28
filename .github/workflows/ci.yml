@@ -7,6 +7,11 @@ on:
 permissions:
   contents: write
 
+# Prevent concurrent main-branch runs from racing while publishing screenshots.
+concurrency:
+  group: claim-denial-ci-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -79,6 +84,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -93,15 +100,16 @@ jobs:
       - name: Publish permanent screenshot gallery
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
+          git fetch origin main
+          git switch -C ci-screenshot-publish origin/main
           mkdir -p docs/assets/screenshots
           cp artifacts/screenshots/*.png docs/assets/screenshots/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/assets/screenshots/*.png
           if ! git diff --cached --quiet; then
-            git commit -m "docs: publish latest verified app screenshots"
-            git pull --rebase -X theirs origin main
-            git push
+            git commit -m "docs: publish latest verified app screenshots [skip ci]"
+            git push origin HEAD:main
           else
             echo "Screenshot gallery is already up to date."
           fi
