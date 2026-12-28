@@ -105,4 +105,6 @@ if summary.empty:
 else:
     st.dataframe(summary, hide_index=True)
 
-st.caption("Reviewer verdict summaries are not adjudicated model precision. SQLite improves local storage, but hosted deployments need a persistent volume configured through FEEDBACK_PATH; otherwise records may be lost on redeploy.")
+st.caption(
+    "Reviewer verdict summaries are not adjudicated model precision. SQLite improves local storage, but hosted deployments need a persistent volume configured through FEEDBACK_PATH; otherwise records may be lost on redeploy."
+)
