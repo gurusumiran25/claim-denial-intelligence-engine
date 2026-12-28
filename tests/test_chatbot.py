@@ -24,6 +24,18 @@ def test_chatbot_answers_common_project_questions_without_external_ai():
         assert expected in result["answer"]
 
 
+def test_chatbot_answers_broad_project_overview_questions():
+    for question in (
+        "What does this project do?",
+        "What does the system do?",
+        "Can you explain this project?",
+        "Give me a project overview.",
+    ):
+        result = answer_question(question, EmptyAssistant())
+        assert "End-to-end architecture" in result["answer"]
+        assert "Streamlit dashboard" in result["answer"]
+
+
 def test_chatbot_explains_its_own_capabilities_and_boundaries():
     result = answer_question("What can you help me with?", EmptyAssistant())
     answer = result["answer"]
