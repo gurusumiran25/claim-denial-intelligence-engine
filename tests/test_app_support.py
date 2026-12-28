@@ -67,3 +67,20 @@ def test_feedback_roundtrip_and_latest_verdict_wins(tmp_path):
     assert s.loc["high", "precision"] == 1.0 and s.loc["medium", "reviewed"] == 1
     with pytest.raises(ValueError):
         feedback.append_feedback(path, "C9", "low", 0.1, "maybe")
+
+
+
+def test_sqlite_feedback_persists_and_latest_verdict_wins(tmp_path):
+    path = tmp_path / "feedback" / "feedback.sqlite3"
+    feedback.append_feedback(path, "C1", "high", 0.7, "false_alarm", "first review")
+    feedback.append_feedback(path, "C1", "high", 0.7, "correct_alert", "review corrected")
+    feedback.append_feedback(path, "C2", "medium", 0.3, "correct_alert")
+    loaded = feedback.load_feedback(path)
+    assert len(loaded) == 2
+    assert loaded.set_index("claim_id").loc["C1", "verdict"] == "correct_alert"
+    assert feedback.summarize(loaded).set_index("risk_band").loc["high", "precision"] == 1.0
+
+
+def test_feedback_rejects_invalid_probability(tmp_path):
+    with pytest.raises(ValueError, match="probability"):
+        feedback.append_feedback(tmp_path / "feedback.sqlite3", "C1", "high", 1.2, "correct_alert")
