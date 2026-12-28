@@ -4,9 +4,8 @@ This pack is written for a portfolio walkthrough and interviews. Keep the synthe
 
 ## Latest verification (28 Dec 2026)
 
-- Latest CI run #244 passed all four jobs: Ruff lint/format and pytest; Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #244](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52276601330).
-- CI #243 also passed all four jobs. The ML and business-validation audit is documented in `docs/ml_business_validation_audit.md`.
-- Full CMS DuckDB run #10 remains the verified full-data milestone: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Its approximately 602 MB artifact is retained through 8 Jan 2027.
+- Latest CI run #246 passed all four jobs: Ruff lint/format and pytest; Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #246](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52277707149).
+- CI #245 also passed all four jobs. The ML and business-validation audit is documented in `docs/ml_business_validation_audit.md`.
 - Full CMS DuckDB run #10 passed and uploaded a 602 MB artifact: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Artifact expires 8 Jan 2027.
 - Coverage semantics are now explicit: 55.87% unknown, 0.45% known inactive and 1.03% inactive among known-coverage claims. Unknown coverage is NULL and does not trigger the inactive-coverage denial rule.
 - CMS currently exposes seven retrievable Sample 1 CSVs. The 2010 Sample 1 beneficiary file is unavailable; Sample 20 was not mixed into Sample 1.
@@ -36,13 +35,13 @@ Claim Denial Intelligence Engine is a pre-submission decision-support prototype.
 - 5,073,307 cleaned claim rows from public CMS DE-SynPUF Sample 1 (full-data DuckDB build).
 - LightGBM test ROC-AUC 0.783 and PR-AUC 0.497 on a chronological holdout.
 - Expected-loss ranking captures about 90% of denied dollars in the top 10% of the test queue, compared with about 72% for probability-only ranking.
-- 48 dbt tests, including leakage checks; GitHub Actions CI #244 passed all four jobs: Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, and automated screenshots plus captioned browser-video artifacts.
+- 48 dbt tests, including leakage checks; GitHub Actions CI #246 passed all four jobs: Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, and automated screenshots plus captioned browser-video artifacts.
 
 ### Trust and limitations
 Denial labels, filing lag and authorization status are simulated. DE-SynPUF is synthetic. Results show recovery of patterns in this simulator, not real-payer performance. Policy notes are summaries, and the appeal copilot is a drafting aid—not a submission system or legal/clinical authority. A human must verify current payer policy and all supporting records.
 
 ### Current delivery
-FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. Latest CI #244 passed all four jobs, including lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshot capture and captioned walkthrough recording. The latest screenshot and video artifacts are retained by GitHub Actions for 30 days. See the README, model card and ML/business audit for methodology and limitations.
+FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. Latest CI #246 passed all four jobs, including lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshot capture and captioned walkthrough recording. The latest screenshot and video artifacts are retained by GitHub Actions for 30 days. See the README, model card and ML/business audit for methodology and limitations.
 
 ## Three-minute demo script
 
@@ -65,7 +64,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 "This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
 
 **2:45–3:00 — Engineering close**
-"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. Latest CI #244 passed all four jobs. The full CMS DuckDB run #10 separately processed 5,073,307 claims, labels and feature rows. The code-side ML/business audit is complete; real-world use remains blocked on independent adjudicated-payer validation and payer-specific governance."
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. Latest CI #246 passed all four jobs. The full CMS DuckDB run #10 separately processed 5,073,307 claims, labels and feature rows. The code-side ML/business audit is complete; real-world use remains blocked on independent adjudicated-payer validation and payer-specific governance."
 
 ## Interview Q&A
 
@@ -130,13 +129,10 @@ Repository: https://github.com/gurusumiran25/claim-denial-intelligence-engine
 10. The largest remaining credibility improvement is independent validation on real adjudicated payer data, not adding a more complex model.
 
 
-## Live deployment verification — 25 Dec 2026
+## Live deployment status — 28 Dec 2026
 
-The project owner deployed and manually verified both Render services as Live:
+The project owner confirmed that the Railway deployment is working. Railway remains the active hosting target; this portfolio update does not modify service settings, trigger a redeployment or create additional services.
 
-- Streamlit application: https://claim-denial-engine-app.onrender.com
-- FastAPI service: https://claim-denial-engine-api.onrender.com
+The local Docker/CI smoke checks independently verify that the packaged API and Streamlit application start and pass their health checks. A passing CI check is not a substitute for live production monitoring.
 
-The Project Assistant initially failed because the container image did not include its Markdown documentation corpus. The Dockerfile was corrected to copy `README.md` and `docs/`, and `.dockerignore` was corrected so documentation is included in the Docker build context. GitHub Actions CI #122 passed on commit `594c707` (test, Docker/API smoke, DuckDB/dbt fixture integration, screenshots and demo recording). The project owner then confirmed that the deployed Project Assistant works.
-
-This establishes a working portfolio deployment, not production validation. Denial labels remain simulated and CMS DE-SynPUF is synthetic. Real adjudicated-payer validation, security/privacy review, durable feedback storage, production monitoring and operational governance remain outside the verified scope.
+This is a portfolio deployment, not production healthcare validation. Denial labels remain simulated and CMS DE-SynPUF is synthetic. Real adjudicated-payer validation, security/privacy review, durable feedback storage, production monitoring and operational governance remain outside the verified scope.
