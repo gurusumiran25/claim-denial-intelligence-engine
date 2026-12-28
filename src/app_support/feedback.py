@@ -7,7 +7,7 @@ persistent mounted volume (FEEDBACK_PATH) to survive container replacement.
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -54,7 +54,7 @@ def append_feedback(
     path: Path, claim_id: str, risk_band: str, probability: float, verdict: str, note: str = ""
 ) -> None:
     _validate(claim_id, probability, verdict)
-    timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    timestamp = datetime.now(UTC).isoformat(timespec="microseconds")
     if _is_sqlite(path):
         with _connect(path) as connection:
             connection.execute(
