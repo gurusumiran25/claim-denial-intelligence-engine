@@ -240,7 +240,19 @@ The project uses public CMS DE-SynPUF Sample 1 claims. The data is synthetic, an
 The repository includes a BRD/portfolio-oriented requirements story, a Jira-style epic and user-story plan, acceptance criteria, traceability and UAT scenarios. The delivery plan is documented as a reconstructed/proposed Scrum framework for a solo portfolio project. Do not present proposed ceremonies or Jira tickets as proof that a live team Jira board or formal Scrum ceremonies took place.""",
     ),
     (
-        ("limitation", "production", "real world", "real payer", "privacy", "security", "future"),
+        (
+            "limitation",
+            "limitations",
+            "project limitations",
+            "what are the project limitations",
+            "what are its limitations",
+            "production",
+            "real world",
+            "real payer",
+            "privacy",
+            "security",
+            "future",
+        ),
         "limitations",
         """## Limitations and next steps
 
