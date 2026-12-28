@@ -1,0 +1,20 @@
+# Registry for the offline demonstration knowledge base.
+# This is not an approved payer policy configuration.
+policy_set_id: medicare-ffs-demo
+version: 1.0.0
+jurisdiction: United States
+payer_scope: Original Medicare fee-for-service public guidance summaries
+status: demonstration_only
+approved_for_claim_submission: false
+effective_date: null
+reviewed_date: "2026-12-28"
+next_review_date: null
+owner: project-maintainer
+approval_authority: null
+source_policy_note_file: policy_notes.yaml
+governance:
+  require_human_policy_verification: true
+  require_payer_contract_match: true
+  require_effective_date_check: true
+  prohibit_automated_submission: true
+  prohibit_patient_care_or_coverage_decisions: true
