@@ -4,7 +4,7 @@ This pack is written for a portfolio walkthrough and interviews. Keep the synthe
 
 ## Latest verification (28 Dec 2026)
 
-- Latest CI run #250 passed all four jobs: Ruff lint/format and pytest; Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #250](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52283283125).
+- Latest CI run #250 passed all four jobs: Ruff lint/format and pytest; Docker build, API/model smoke and Streamlit health check; DuckDB/dbt synthetic-fixture integration; and seven-page screenshots plus captioned demo recording. [View CI #275](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52287444195).
 - CI #249 also passed all four jobs. The ML and business-validation audit is documented in `docs/ml_business_validation_audit.md`.
 - Full CMS DuckDB run #10 passed and uploaded a 602 MB artifact: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Artifact expires 8 Jan 2027.
 - Coverage semantics are now explicit: 55.87% unknown, 0.45% known inactive and 1.03% inactive among known-coverage claims. Unknown coverage is NULL and does not trigger the inactive-coverage denial rule.
@@ -35,13 +35,13 @@ Claim Denial Intelligence Engine is a pre-submission decision-support prototype.
 - 5,073,307 cleaned claim rows from public CMS DE-SynPUF Sample 1 (full-data DuckDB build).
 - LightGBM test ROC-AUC 0.783 and PR-AUC 0.497 on a chronological holdout.
 - Expected-loss ranking captures about 90% of denied dollars in the top 10% of the test queue, compared with about 72% for probability-only ranking.
-- 48 dbt tests, including leakage checks; GitHub Actions CI #250 passed all four jobs: Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, and automated screenshots plus captioned browser-video artifacts.
+- 48 dbt tests, including leakage checks; GitHub Actions CI #275 passed all four jobs: Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, and automated screenshots plus captioned browser-video artifacts.
 
 ### Trust and limitations
 Denial labels, filing lag and authorization status are simulated. DE-SynPUF is synthetic. Results show recovery of patterns in this simulator, not real-payer performance. Policy notes are summaries, and the appeal copilot is a drafting aid—not a submission system or legal/clinical authority. A human must verify current payer policy and all supporting records.
 
 ### Current delivery
-FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. Latest CI #250 passed all four jobs, including lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshot capture and captioned walkthrough recording. The latest screenshot and video artifacts are retained by GitHub Actions for 30 days. See the README, model card and ML/business audit for methodology and limitations.
+FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker packaging, GitHub Actions CI and automated Playwright screenshots. Latest CI #275 passed all four jobs, including lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshot capture and captioned walkthrough recording. The latest screenshot and video artifacts are retained by GitHub Actions for 30 days. See the README, model card and ML/business audit for methodology and limitations.
 
 ## Three-minute demo script
 
@@ -64,7 +64,7 @@ FastAPI, a seven-page Streamlit application, offline policy retrieval, Docker pa
 "This final page retrieves passages from the README, model card, architecture, decision log and reports. It is deliberately extractive and source-linked rather than a free-form LLM that could invent project facts."
 
 **2:45–3:00 — Engineering close**
-"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. Latest CI #250 passed all four jobs. The full CMS DuckDB run #10 separately processed 5,073,307 claims, labels and feature rows. The code-side ML/business audit is complete; real-world use remains blocked on independent adjudicated-payer validation and payer-specific governance."
+"The repository includes time-based validation, dbt leakage tests, an API, Docker and CI. Latest CI #275 passed all four jobs. The full CMS DuckDB run #10 separately processed 5,073,307 claims, labels and feature rows. The code-side ML/business audit is complete; real-world use remains blocked on independent adjudicated-payer validation and payer-specific governance."
 
 ## Interview Q&A
 
