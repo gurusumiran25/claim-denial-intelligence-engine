@@ -83,6 +83,27 @@ On this project's synthetic-label test period, ranking by expected loss captured
     ),
     (
         (
+            "what makes this project different",
+            "what makes this different",
+            "what sets this project apart",
+            "what is unique about this project",
+            "what makes it stand out",
+            "project differentiator",
+        ),
+        "differentiators",
+        """## What distinguishes this prototype
+
+The project connects several steps into one review workflow rather than presenting a risk score alone:
+- **Financial prioritization:** expected-loss ranking considers both denial probability and claim amount.
+- **Reviewable explanations:** SHAP drivers and what-if scenarios help analysts investigate flagged claims.
+- **Operational context:** root-cause analysis and an ROI simulator connect model outputs to review capacity and financial assumptions.
+- **Evidence controls:** the appeal copilot requires policy support and confirmed records, and abstains when evidence is insufficient.
+- **Reproducible delivery:** chronological evaluation, leakage checks, an offline demo, API, Docker and automated CI support repeatable review.
+
+These are integrated design choices in this portfolio prototype, not a claim that the features are unique in the market or validated in real payer operations. Denial labels are simulated.""",
+    ),
+    (
+        (
             "technology",
             "technologies",
             "tech",
