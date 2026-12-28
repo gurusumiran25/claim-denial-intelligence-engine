@@ -69,7 +69,6 @@ def test_feedback_roundtrip_and_latest_verdict_wins(tmp_path):
         feedback.append_feedback(path, "C9", "low", 0.1, "maybe")
 
 
-
 def test_sqlite_feedback_persists_and_latest_verdict_wins(tmp_path):
     path = tmp_path / "feedback" / "feedback.sqlite3"
     feedback.append_feedback(path, "C1", "high", 0.7, "false_alarm", "first review")
