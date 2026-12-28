@@ -63,7 +63,14 @@ def append_feedback(
                     """INSERT INTO reviewer_feedback
                     (timestamp, claim_id, risk_band, probability, verdict, reviewer_note)
                     VALUES (?, ?, ?, ?, ?, ?)""",
-                    (timestamp, str(claim_id), str(risk_band), float(probability), verdict, str(note)),
+                    (
+                        timestamp,
+                        str(claim_id),
+                        str(risk_band),
+                        float(probability),
+                        verdict,
+                        str(note),
+                    ),
                 )
         return
 
