@@ -22,6 +22,21 @@ The Streamlit application has seven pages:
 
 The FastAPI service exposes `/health`, `/ready`, `/model`, `/predict`, `/whatif` and `/rank`. The committed `demo/` bundle supports an offline-first local demo without cloud credentials or API keys. The Ask the Project page searches the repository's Markdown documentation locally and does not require an LLM or network access.
 
+## User story — revenue-cycle claim reviewer
+
+> **As a** revenue-cycle claim analyst who has limited time to review claims before submission, **I want** a prioritized queue that shows each claim's estimated denial risk, potential financial exposure, and the main contributing factors, **so that** I can focus my review on claims where an early correction may prevent avoidable rework or revenue delay.
+
+### User journey and acceptance outcomes
+
+1. I open the risk queue and see claims ranked by expected financial exposure, not just denial probability.
+2. I select a claim and can inspect its risk band, predicted probability, expected-loss proxy and key model drivers.
+3. I test supported what-if corrections and compare the model score before and after each scenario.
+4. I use root-cause and ROI views to understand patterns and review-capacity trade-offs, with assumptions visible.
+5. If an appeal draft is relevant, I check that the required supporting records are available; the copilot abstains when evidence is missing or policy support is insufficient.
+6. I can ask questions about the project and inspect the retrieved documentation sources.
+
+**Success criteria for this prototype:** reviewers can inspect why a claim was prioritized, compare a scenario, and see the evidence or assumptions behind an output. These are prototype acceptance goals, not proof of improved payer outcomes or realized savings.
+
 ## Results
 
 Evaluation uses a chronological split: train on 2008–2009, validate on the first half of 2010, and test on the second half of 2010.
