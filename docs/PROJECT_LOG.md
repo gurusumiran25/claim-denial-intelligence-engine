@@ -282,7 +282,7 @@ At each milestone the log gets an appended block (a short entry for the findings
 - Added tests for SQLite feedback behavior and policy registry safeguards.
 - Added docs/REAL_PAYER_VALIDATION_GATE.md with data authorization, label definition, prediction-time leakage, independent evaluation, prospective shadow testing and governance sign-off requirements.
 - Reconciled documentation language: the model evaluation cohort is 5,072,824 rows; the later full-data DuckDB/dbt run is reported as 5,073,307 rows. The 483-row difference is unresolved in retained artifacts and must not be silently merged or described as the same cohort.
-- Railway was not modified. CI #250 is the last completed green baseline before this upgrade; follow-up runs must pass before the upgrade is marked verified.
+- Railway was not modified. CI #273 passed after the reliability/governance upgrade, covering Ruff lint/format, 147 tests (3 skipped), Docker/API/model and Streamlit health smoke checks, DuckDB/dbt synthetic-fixture integration, and screenshot/demo generation. [Run #273](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52286245559).
 
 ## 11. Remaining external blockers
 
