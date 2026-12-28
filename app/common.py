@@ -37,7 +37,7 @@ def setup(title: str, icon: str = "🩺") -> Path:
 
     manifest = D.load_manifest(d)
     try:
-        model = load_bundle(d / "model")
+        model = bundle(str(d))
         with st.sidebar.expander("Data and model provenance", expanded=False):
             st.caption("Demo bundle metadata")
             st.write(f"Bundle created: {manifest.get('created', 'not recorded')}")
