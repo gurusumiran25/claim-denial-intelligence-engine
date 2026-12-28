@@ -95,6 +95,28 @@ Healthcare revenue-cycle teams cannot manually investigate every claim before su
 Providers and revenue-cycle teams face claim rework, delayed reimbursement, avoidable denials, administrative cost, and limited reviewer capacity. A useful decision-support workflow should prioritize work by financial exposure, explain why a claim is flagged, and keep a human reviewer in control. This project demonstrates that workflow; it does not claim measured customer demand or commercial adoption.""",
     ),
     (
+        (
+            "who is this for",
+            "who is this project for",
+            "who are the users",
+            "intended users",
+            "target users",
+            "who would use this",
+            "revenue-cycle managers",
+            "claim analysts",
+            "appeals staff",
+        ),
+        "audience",
+        """## Intended users
+
+This prototype is designed to demonstrate support for three revenue-cycle roles:
+- **Revenue-cycle managers:** decide where to focus limited pre-submission review capacity.
+- **Claim analysts:** investigate claim-level risk drivers, root-cause patterns and possible corrections.
+- **Appeals staff:** prepare an initial evidence-aware appeal draft after verifying the supporting records and payer policy.
+
+It is a human-in-the-loop decision-support prototype, not an autonomous claims or appeals system. Its simulated denial labels mean the workflow still needs validation on real adjudicated payer data before operational use.""",
+    ),
+    (
         ("impact", "value", "benefit", "outcome", "roi", "money", "financial"),
         "impact",
         """## Demonstrated business impact
