@@ -252,7 +252,6 @@ def test_demo_writes_one_draft_per_reason(tmp_path):
     assert all(t.startswith("DEMO ONLY") for t in texts)
 
 
-
 def test_policy_registry_is_explicitly_demo_only():
     registry = load_registry()
     assert registry["status"] == "demonstration_only"
