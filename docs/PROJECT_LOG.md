@@ -10,7 +10,7 @@ Running record of what was built, what was found, what was decided and what went
 
 ## 1. Status
 
-**Current delivery state (28 Dec 2026):** full CMS Sample 1 DuckDB build #10 remains verified: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Latest CI #244 passed all four jobs (Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshots and captioned demo recording). The ML/business-validation audit is complete and documented in `docs/ml_business_validation_audit.md`. Coverage is nullable: 55.87% unknown, 0.45% known inactive, and 1.03% inactive among known-coverage claims. Unknown coverage is not treated as inactive. Real adjudicated-payer validation, privacy/security review and production governance remain external prerequisites; no real-payer performance or production-readiness claim is made.
+**Current delivery state (28 Dec 2026):** full CMS Sample 1 DuckDB build #10 remains verified: 5,073,307 cleaned claims, 5,073,307 simulated labels and 5,073,307 dbt feature rows. Latest completed baseline CI #250 passed all four jobs (Python lint/format/tests, Docker/API and Streamlit health smoke checks, DuckDB/dbt fixture integration, screenshots and captioned demo recording). The ML/business-validation audit is complete and documented in `docs/ml_business_validation_audit.md`. Coverage is nullable: 55.87% unknown, 0.45% known inactive, and 1.03% inactive among known-coverage claims. Unknown coverage is not treated as inactive. Real adjudicated-payer validation, privacy/security review and production governance remain external prerequisites; no real-payer performance or production-readiness claim is made.
 
 | Phase | Status |
 |---|---|
@@ -271,3 +271,19 @@ At each milestone the log gets an appended block (a short entry for the findings
 - Refreshed the README and portfolio pack to link the audit and reflect the current CI verification rather than stale run numbers.
 - CI #243 and #244 both passed all four jobs. CI #244 verified Ruff lint/format and pytest, Docker build plus API/model smoke and Streamlit health, DuckDB/dbt synthetic-fixture integration, and automated screenshots plus captioned demo recording. [Run #244](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52276601330).
 - Project-side portfolio delivery is complete. External gates remain: independent validation on authorized real adjudicated-payer data, privacy/security review, payer-specific governance and prospective operational evaluation. Railway was not changed during this checkpoint.
+
+
+## 10. Reliability and governance upgrade — 28 Dec 2026
+
+- Added a visible data/model provenance panel in the Streamlit sidebar using the demo manifest and loaded model fingerprint.
+- Changed reviewer feedback default storage to SQLite while retaining CSV compatibility. Hosted durability remains conditional on an explicitly mounted persistent volume configured with FEEDBACK_PATH.
+- Clarified that feedback verdict summaries are not adjudicated model precision and that the bundled drift analysis is retrospective, not live production monitoring.
+- Added a versioned policy registry for the offline appeal knowledge base. It is demonstration-only, not payer-approved, and explicitly prohibits automated claim submission.
+- Added tests for SQLite feedback behavior and policy registry safeguards.
+- Added docs/REAL_PAYER_VALIDATION_GATE.md with data authorization, label definition, prediction-time leakage, independent evaluation, prospective shadow testing and governance sign-off requirements.
+- Reconciled documentation language: the model evaluation cohort is 5,072,824 rows; the later full-data DuckDB/dbt run is reported as 5,073,307 rows. The 483-row difference is unresolved in retained artifacts and must not be silently merged or described as the same cohort.
+- Railway was not modified. CI #250 is the last completed green baseline before this upgrade; follow-up runs must pass before the upgrade is marked verified.
+
+## 11. Remaining external blockers
+
+Real payer validation, privacy/security review, payer policy approval, prospective shadow evaluation, and production monitoring remain blocked on an authorized partner/data environment and named organizational approvers. Repository code and documentation cannot independently satisfy those external requirements.
