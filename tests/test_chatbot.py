@@ -37,6 +37,18 @@ def test_chatbot_answers_common_project_questions_without_external_ai():
         assert expected in result["answer"]
 
 
+def test_chatbot_routes_plain_language_provider_benefit_questions_to_market_need():
+    for question in (
+        "How does this help providers?",
+        "How can this help?",
+        "Can it prevent denials and speed up reimbursement?",
+        "What does denial management improve for hospitals?",
+    ):
+        result = answer_question(question, EmptyAssistant())
+        assert "Market need" in result["answer"]
+        assert "does not claim measured customer demand" in result["answer"]
+
+
 def test_chatbot_routes_provider_business_value_questions_to_market_need():
     for question in (
         "How can this help hospitals reduce denials?",
