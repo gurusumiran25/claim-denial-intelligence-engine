@@ -277,6 +277,25 @@ The appeal copilot combines a rule-based playbook with offline retrieval over po
 The project compares a logistic-regression baseline with LightGBM using chronological train, validation and test periods. The documented LightGBM test ROC-AUC is 0.783 and PR-AUC is 0.497 on simulated labels. Expected-loss ranking is probability multiplied by claim amount. SHAP explains drivers; calibration and drift views help assess model behavior. Because the labels are simulated, these metrics do not estimate real-payer performance.""",
     ),
     (
+        (
+            "phi",
+            "protected health information",
+            "patient information",
+            "patient data",
+            "real patient data",
+            "real patient records",
+            "upload medical records",
+            "hipaa",
+            "hipaa compliant",
+            "is my data safe",
+            "can i upload",
+        ),
+        "privacy_safety",
+        """## Patient data and privacy boundary
+
+Do not enter, upload or process real patient information (PHI) in this portfolio demo. The project is built around public synthetic CMS DE-SynPUF data and simulated denial labels; it has not been assessed or certified for HIPAA compliance and is not approved for handling production patient records. Before any real-world use, an organization would need an appropriately secured environment, access controls, encryption, audit logging, retention rules, contractual approvals and a formal privacy/security assessment. Use only synthetic or properly de-identified data in this demonstration.""",
+    ),
+    (
         ("data", "cms", "synpuf", "synthetic", "label"),
         "data",
         """## Data and important caveat
