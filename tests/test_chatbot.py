@@ -85,6 +85,18 @@ def test_chatbot_explains_expected_loss_claim_prioritization():
     assert "synthetic-label" in result["answer"]
 
 
+def test_chatbot_routes_natural_risk_score_question_to_expected_loss_explanation():
+    result = answer_question("What does a claim risk score mean?", EmptyAssistant())
+    assert "Risk queue and expected-loss prioritization" in result["answer"]
+    assert "predicted denial probability multiplied by claim amount" in result["answer"]
+
+
+def test_chatbot_routes_financial_exposure_question_to_expected_loss_explanation():
+    result = answer_question("How is financial exposure estimated for a claim?", EmptyAssistant())
+    assert "Risk queue and expected-loss prioritization" in result["answer"]
+    assert "predicted denial probability multiplied by claim amount" in result["answer"]
+
+
 def test_chatbot_explains_shap_without_claiming_causality():
     result = answer_question("How do SHAP explanations show claim risk drivers?", EmptyAssistant())
     assert "TreeSHAP" in result["answer"]
