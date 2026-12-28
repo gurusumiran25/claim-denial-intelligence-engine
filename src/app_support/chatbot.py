@@ -288,7 +288,9 @@ The project compares a logistic-regression baseline with LightGBM using chronolo
             "hipaa",
             "hipaa compliant",
             "is my data safe",
-            "can i upload",
+            "can i upload patient data",
+            "can i upload real patient data",
+            "can i upload real records",
         ),
         "privacy_safety",
         """## Patient data and privacy boundary
