@@ -10,7 +10,7 @@
 
 ## Demo and engineering evidence
 
-- **Latest CI:** [Run #294 — all four jobs passed](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52343421213), including tests, Docker/API/Streamlit smoke checks, DuckDB/dbt integration, browser screenshots and walkthrough capture.
+- **CI status:** [View the live GitHub Actions workflow and latest run](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/workflows/ci.yml). The workflow checks lint, formatting, tests, Docker/API/Streamlit smoke behavior, DuckDB/dbt integration, browser screenshots and walkthrough capture.
 - **UI screenshots:** eight meaningful browser captures are shown below and stored in [`docs/assets/screenshots/`](docs/assets/screenshots/).
 - **Walkthrough video:** available from the [CI #294 run artifacts](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52343421213).
 
