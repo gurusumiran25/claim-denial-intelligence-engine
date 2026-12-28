@@ -4,7 +4,7 @@ import streamlit as st
 
 from src.rag.appeal import draft
 from src.rag.conditions import normalize_facts
-from src.rag.knowledge import load_notes, load_playbook
+from src.rag.knowledge import load_notes, load_playbook, load_registry
 from src.rag.retriever import PolicyRetriever
 
 d = common.setup("Appeal copilot", "✉️")
@@ -18,6 +18,20 @@ def knowledge():
 
 
 playbook, retriever = knowledge()
+registry = load_registry()
+st.warning(
+    f"Policy registry: {registry['policy_set_id']} v{registry['version']} "
+    f"({registry['status']}). This demo knowledge base is not approved for claim submission. "
+    "Verify current payer-specific policy, contract terms and effective dates with an authorized reviewer."
+)
+with st.expander("Policy governance and provenance"):
+    st.write(f"Jurisdiction: {registry['jurisdiction']}")
+    st.write(f"Scope: {registry['payer_scope']}")
+    st.write(f"Reviewed date: {registry['reviewed_date']}")
+    st.write(f"Next review date: {registry.get('next_review_date') or 'Not scheduled'}")
+    st.write("Approval authority: not assigned")
+    st.write("Automated claim submission: prohibited")
+    st.write("Human policy verification: required")
 denied = df[(df["is_denied"] == 1) & df["carc_code"].isin(playbook)]
 reason = st.selectbox(
     "Denial reason",
@@ -85,5 +99,5 @@ if result.arguments_skipped:
         for s in result.arguments_skipped:
             st.write(f"{s['id']}: {s['reason']}")
 st.caption(
-    "Letters are built only from the claim's facts and paraphrased public Medicare guidance. Check the payer's own terms."
+    "Letters are built only from claim facts and paraphrased public Medicare guidance. This demo policy set is not payer-approved; verify the current payer contract and policy before relying on any draft."
 )
