@@ -81,3 +81,29 @@ python -m src.training.export_features
 python -m src.training.train --drop "dx_group,drg_code"
 ```
 Outputs: `reports/model_report.md`, tables, `reports/figures/`, and model files in `models/` (not committed).
+
+
+## 13. Dataset-count reconciliation and artifact provenance
+
+Two distinct row counts are present in the project history and must not be treated as interchangeable:
+
+- **5,072,824 claims** is the modeling cohort recorded in this model card and the documented train/validation/test split. The split counts (3,844,106 + 807,486 + 421,232) sum to 5,072,824.
+- **5,073,307 rows** is the later full-data DuckDB/dbt run reported in the portfolio/project log for cleaned claims, simulated labels and feature rows.
+
+The difference is **483 rows**. The repository does not currently contain sufficient retained run-level lineage to prove whether this comes from a changed source snapshot, filtering/coverage semantics, or a pipeline revision. Therefore, this model card retains 5,072,824 as the model-evaluation cohort count and does not claim that the 5,073,307-row full-data artifact is the exact training cohort. Before publishing a unified count, preserve the source checksums, pipeline commit, exclusion counts, split manifest and row-count reconciliation output.
+
+The shipped demo manifest records sample row count, source feature row count, bundle creation date and model version. The app additionally displays the loaded model-file fingerprint and feature count. These identify the demo bundle/model artifact; they do not independently prove the upstream raw-data provenance.
+
+## 14. Operational monitoring and feedback boundary
+
+The Streamlit drift page is a retrospective analysis of the bundled historical sample. It is not a live monitoring service, does not ingest current payer outcomes, and does not automatically alert an operator or retrain a model.
+
+Reviewer feedback is stored in SQLite by default in the app, with CSV compatibility for existing local workflows. SQLite is more robust for local concurrent writes, but the database remains ephemeral on a hosted container unless FEEDBACK_PATH is explicitly mapped to a persistent mounted volume. Feedback verdicts are human annotations, not adjudicated denial outcomes and not a substitute for measured model precision.
+
+The API and CI health checks verify that packaged services start and respond in the test environment. They are not production uptime monitoring, incident response or durable audit logging.
+
+## 15. Policy knowledge governance
+
+The appeal copilot's current knowledge base is registered as a demonstration-only Medicare FFS public-guidance summary set (knowledge/policy_registry.yaml, version 1.0.0). It has no payer approval authority, no active effective date and no authorization for claim submission. Human verification against the current payer contract and effective policy is mandatory. The registry is a governance safeguard for the demo, not evidence that a real payer policy library has been implemented.
+
+See [Real payer validation and production-readiness gate](REAL_PAYER_VALIDATION_GATE.md) for the external evidence required before any real-world validation or operational claim.
