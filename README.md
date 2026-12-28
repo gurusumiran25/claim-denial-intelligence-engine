@@ -10,12 +10,12 @@
 
 ## Demo and engineering evidence
 
-- **Latest CI:** [Run #276 — all four jobs passed](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52298182870). The workflow checks Python lint/format/tests, Docker and API/model smoke tests, Streamlit health, DuckDB/dbt fixture integration, and automated browser capture.
+- **Latest CI:** [Run #278 — all four jobs passed](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52300078988). The workflow checks Python lint/format/tests, Docker and API/model smoke tests, Streamlit health, DuckDB/dbt fixture integration, and automated browser capture.
 - **UI screenshots:** available in the [CI #276 screenshot artifact](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52298182870).
 - **Walkthrough video:** available in the [CI #276 demo-video artifact](https://github.com/gurusumiran25/claim-denial-intelligence-engine/actions/runs/52298182870).
 - **Interview preparation:** [Portfolio pack](docs/PORTFOLIO_PACK.md) · [Interview guide](docs/INTERVIEW_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md) · [Model card](docs/model_card.md).
 
-GitHub Actions artifacts are temporary and require access to the repository; the current screenshot and video artifacts are retained until 27 Jan 2027. The linked run page contains both downloads.
+GitHub Actions artifacts are temporary and require access to the repository; the current screenshot and video artifacts from CI #278 are retained until 27 Jan 2027. The linked run page contains both downloads.
 
 ## Product walkthrough
 
