@@ -38,7 +38,11 @@ def drift(path: str):
 
 summary, signals = drift(str(d))
 summary["month"] = pd.to_datetime(summary["month"])
-st.subheader("Is the model drifting?")
+st.subheader("Retrospective drift analysis (demo sample)")
+st.info(
+    "This page analyzes the bundled historical synthetic sample. It is not a live production "
+    "monitor, does not ingest live payer outcomes, and does not automatically retrain or alert an operator."
+)
 st.caption(
     "Training months (2008 and 2009) are in-sample, so judge calibration on 2010. "
     f"PSI above {PSI_ALERT} (dashed line) means a feature has shifted a lot."
@@ -60,7 +64,7 @@ st.markdown(
 )
 flagged = signals[signals["retrain_review"]]
 if flagged.empty:
-    st.success("No month crosses a trigger in this sample.")
+    st.success("No month crosses the configured retrospective trigger in this demo sample; this does not establish live service health.")
 else:
-    st.warning(f"{len(flagged)} month(s) cross a trigger and should be reviewed.")
+    st.warning(f"{len(flagged)} month(s) cross a retrospective trigger in the demo sample and would warrant investigation in a governed monitoring workflow.")
     st.dataframe(flagged, hide_index=True)
