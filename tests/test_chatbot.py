@@ -136,6 +136,18 @@ def test_chatbot_explains_all_seven_dashboard_pages():
     assert "do not automatically submit claims or appeals" in answer
 
 
+def test_chatbot_warns_against_entering_real_patient_information():
+    for question in (
+        "Can I upload real patient data?",
+        "Is this HIPAA compliant?",
+        "Can I use PHI in this demo?",
+    ):
+        result = answer_question(question, EmptyAssistant())
+        assert "Do not enter, upload or process real patient information" in result["answer"]
+        assert "has not been assessed or certified for HIPAA compliance" in result["answer"]
+        assert "synthetic" in result["answer"]
+
+
 def test_chatbot_is_honest_about_synthetic_labels_and_production_limits():
     result = answer_question(
         "Can this be used with real payer data in production?",
