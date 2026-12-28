@@ -36,6 +36,7 @@ FAQ = [
             "what can you do",
             "what can i ask",
             "what can you help with",
+            "what can you help me with",
             "how can you help",
             "what questions can i ask",
             "what do you know about this project",
