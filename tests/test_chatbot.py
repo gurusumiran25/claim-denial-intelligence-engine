@@ -37,6 +37,19 @@ def test_chatbot_answers_common_project_questions_without_external_ai():
         assert expected in result["answer"]
 
 
+def test_chatbot_explains_project_differentiators_without_claiming_market_uniqueness():
+    for question in (
+        "What makes this project different?",
+        "What sets this project apart?",
+        "What makes it stand out?",
+    ):
+        result = answer_question(question, EmptyAssistant())
+        assert "Financial prioritization" in result["answer"]
+        assert "Evidence controls" in result["answer"]
+        assert "not a claim" in result["answer"]
+        assert "simulated" in result["answer"]
+
+
 def test_chatbot_answers_broad_project_overview_questions():
     for question in (
         "What does this project do?",
